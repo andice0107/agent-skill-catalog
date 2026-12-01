@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：91c9302936fd56cb98371df763fbf312d0b97aae
-- 產生時間：2026-12-01 08:54
+- 來源版本：aec52ef56a58ec0d8a1f5eab77186cb7491ade6f
+- 產生時間：2026-12-01 09:00
 - 目錄技能數：61 筆
 - 全文收錄：67 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -3221,7 +3221,7 @@ description: 沒有內建生圖能力的 agent，透過使用者的 Gemini 生�
 | 順序 | 環境 | 管道 | 分檔 |
 |---|---|---|---|
 | 1 | 能在使用者電腦跑 shell 與 Playwright（本機 agent，或 Claude 透過 Remote Control） | Gemini「圖片生成器」自動化模式：進得到網頁內部，可選模型／比例、填完回讀驗證、直接抓圖 | `references/gemini-image-generator.md` A |
-| 2 | 只有能點座標、打字的瀏覽器（Claude 內建瀏覽器、Claude in Chrome） | Gemini「圖片生成器」點擊模式：只能用預設模型與 4:3，下載 zip | `references/gemini-image-generator.md` B |
+| 2 | 只有能點座標、打字的瀏覽器（Claude 內建瀏覽器、Claude in Chrome） | Gemini「圖片生成器」點擊模式：下拉選單要「先點開、再按鍵盤上下鍵加 Enter」才選得到（2026-12-01 實測可選 Gemini 3.1 Flash 與 16:9），下載 zip | `references/gemini-image-generator.md` B |
 | 3 | 有 Canva 連接器（`generate-image`） | Canva：適合要放參考圖固定角色；原圖要經瀏覽器下載 | `references/canva.md` |
 | 4 | 要畫面上直接出繁中短字、且只要一般情境圖 | Gemini「教材圖片產生器」 | `references/gemini-material-generator.md` |
 | 5 | 以上都不行 | 回報並問使用者 | 第五節 |
@@ -3254,7 +3254,7 @@ no speech bubbles, no signs with words, no watermark. Blank signs, plain book co
 - 提示詞的畫風要**依用途與對象年齡決定**，不可無腦套「兒童繪本、柔和色彩」。給高年級、國中或資優生、雜誌／百科／簡報用的圖，用成熟的漫畫、插畫風（見 `references/rich-prompts.md`）。
 - 每一行寫成完整的鏡頭描述：構圖與視角、主體與動作與情緒、前中後景細節、光線與色盤、媒材與品質詞、留白位置；**不要每張都「角色置中」**，相鄰張換視角。
 - 先出 2 張「風格試圖」給使用者確認精緻度，通過才批次。
-- 點擊模式選不到風格／模型／比例，預設風格可能偏繪本：需要精緻圖時，優先用自動化模式或 Canva，並在共用指令與每行用風格句壓過預設；仍達不到要如實回報工具限制。
+- 點擊模式（內建瀏覽器）直接點下拉選項無效，但「點開下拉後按上下鍵加 Enter」可選模型與比例（風格下拉未測）；預設風格偏繪本，要靠共用指令與每行風格句壓過。自動化模式與 Canva 仍是更穩的選擇：需要精緻圖時，優先用自動化模式或 Canva，並在共用指令與每行用風格句壓過預設；仍達不到要如實回報工具限制。
 - 詳細配方與範例見 `references/rich-prompts.md`。
 
 ### 3.2.1 角色一致性（只在「同一批角色跨多張圖出現」時才做）
@@ -4240,7 +4240,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 3. **不同用途的圖用不同比例**：主圖 16:9；直式側欄圖或人物 9:16、3:4；小圖與圖示拼圖 1:1。比例要寫進企劃分鏡表。
 4. **共用指令框**（角色卡＋風格）寫完整風格與色盤，並加一句 `Do not use a children's picture-book or storybook style; do not center every character; vary camera angles`，用來壓掉工具預設風格。
 5. **工具能力限制要先確認**：
-   - 點擊模式（Claude 內建瀏覽器、Claude in Chrome）**選不到風格、模型、比例下拉，只能用預設（約 4:3）**，預設風格偏繪本。做簡報**優先用自動化模式**（桌面版有 Playwright，可選 Gemini 3.1 Flash 與比例），或 Canva；只能點擊模式時，風格全靠共用指令與每行的風格句壓過，並告訴老師畫面可能受限。
+   - 點擊模式（Claude 內建瀏覽器、Claude in Chrome）直接點下拉選項沒反應，但**先點開下拉、再按鍵盤上下鍵加 Enter 可選模型與比例**（2026-12-01 實測：可選 Gemini 3.1 Flash、16:9）；風格下拉未測，預設風格偏繪本。做簡報優先用自動化模式或 Canva；點擊模式也可用，風格靠共用指令與每行的風格句壓過（實測 3 張 L4 日系漫畫風提示詞，出圖成熟、無字）。
    - 第一次先生 2 張「風格試圖」（一張主圖、一張小圖拼圖）給老師確認畫風精緻度，通過才批次；沒達到老師要的精緻度，就回報工具限制、換管道或改提示詞，不要硬交。
 6. **每張驗收看精緻度**：細節夠不夠、構圖是否單調（一排都是正面置中）、色彩是否一致、有沒有幼稚感；不合格只重生那一張並加強描述，最多 2 次。
 
