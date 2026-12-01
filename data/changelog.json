@@ -413,6 +413,15 @@
         "whiteboard-comic-slides"
       ],
       "summary": "主題式漫畫簡報技能改版：每次重新規劃風格、角色與 IP，不固定沿用參考圖，並新增流行 IP 類型清單。"
+    },
+    {
+      "date": "2026-12-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-comic-slides"
+      ],
+      "summary": "簡報技能影片頁改版：影片形式讓老師確認，影片須有語音與字幕，不採純程式動畫與點讀網頁。"
     }
   ]
 }
