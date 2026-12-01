@@ -422,6 +422,16 @@
         "whiteboard-comic-slides"
       ],
       "summary": "簡報技能影片頁改版：影片形式讓老師確認，影片須有語音與字幕，不採純程式動畫與點讀網頁。"
+    },
+    {
+      "date": "2026-12-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-comic-slides",
+        "web-image-gen"
+      ],
+      "summary": "簡報技能新增內容成熟度 L1～L5、雜誌式版面與每頁小提醒；web-image-gen 新增精緻提示詞配方，並實測老師的 Gemini 生圖網站可出成熟日系漫畫風。"
     }
   ]
 }
