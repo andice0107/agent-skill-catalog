@@ -2392,8 +2392,8 @@
    ],
    "status": "啟用",
    "updated": "2026-12-01",
-   "notes": "2026-12-01 建立（codex-worklogs PR 261，合併後上架）。底層格式先讀「共用畫板教材生成通則」，生圖用 web-image-gen；影片頁可用 animate（只在桌面版跑得了）。檢查程式 validate_wbproj.py 新增簡報模式 --deck 人數。"
+   "notes": "2026-12-01 建立（codex-worklogs PR 261，合併後上架）。底層格式先讀「共用畫板教材生成通則」，生圖用 web-image-gen；影片頁可用 animate（只在桌面版跑得了）。檢查程式 validate_wbproj.py 新增簡報模式 --deck 人數。 2026-12-01 改版：風格、角色、IP 類型每次重新規劃（不固定用參考圖的貓頭鷹），提案提 3 個不同組合，新增流行 IP 類型清單（codex-worklogs PR 262）。"
   }
  ],
- "savedAt": "2026-12-01T03:24:46.785Z"
+ "savedAt": "2026-12-01T06:59:28.597Z"
 }
