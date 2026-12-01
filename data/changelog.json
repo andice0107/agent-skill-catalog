@@ -404,6 +404,15 @@
         "whiteboard-comic-slides"
       ],
       "summary": "新增「共用畫板-主題式漫畫簡報技能」：漫畫／插圖搭配畫板文字方塊的教學簡報，每頁開放式思考題，可貼影片或用 animate 做情境動畫。"
+    },
+    {
+      "date": "2026-12-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-comic-slides"
+      ],
+      "summary": "主題式漫畫簡報技能改版：每次重新規劃風格、角色與 IP，不固定沿用參考圖，並新增流行 IP 類型清單。"
     }
   ]
 }
