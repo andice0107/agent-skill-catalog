@@ -432,6 +432,15 @@
         "web-image-gen"
       ],
       "summary": "簡報技能新增內容成熟度 L1～L5、雜誌式版面與每頁小提醒；web-image-gen 新增精緻提示詞配方，並實測老師的 Gemini 生圖網站可出成熟日系漫畫風。"
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "claude-setup-msi",
+      "action": "更新",
+      "skills": [
+        "whiteboard-guoyu-hanzi-idiom"
+      ],
+      "summary": "生字字音字形成語技能教學頁改為一詞一框（無框線、目標字前綴與唸讀停頓、同頁一致標色），新增 one_box.py；造句維持約 40 字。"
     }
   ]
 }
