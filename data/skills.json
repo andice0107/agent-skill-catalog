@@ -25,6 +25,10 @@
     "codex-local": {
       "label": "Codex 本機",
       "where": "~/.codex 或 ~/.agents 的本機技能"
+    },
+    "antigravity": {
+      "label": "Antigravity",
+      "where": "GitHub codex-worklogs/agents/antigravity/skills/"
     }
   },
   "categories": [
@@ -258,7 +262,7 @@
       "agents": [
         {
           "agent": "shared",
-          "name": "guoyu-review-worksheet",
+          "name": "國小國語期中期末複習學習單生成技能",
           "status": "啟用"
         },
         {
@@ -2409,6 +2413,93 @@
       "status": "啟用",
       "updated": "2026-11-28",
       "notes": "2026-11-28 改版：新增四種切分模式與字量／語詞量對照、文言文／格言／詩版型、背景與賞析頁、唸讀符號設定與專案內讀音修正（pron）。字型 id 已取得。 2026-11-28 再補：學生程度規則（照實際年級、綜合評估、最多下調一個年段）與文體小卡。 2026-11-28 情境圖加入角色一致性流程（同角色跨頁才做設定圖，內容正確優先）。 2026-11-28 生圖前新增「選生圖管道」：agent 有自己的生圖模組時先問老師用內建模組或預設 Gemini 圖片生成器網站。 2026-11-28 選生圖管道補上：AI 額度不足時讓老師選 Gemini 網站或 Canva；提 Canva 前先確認 Canva 額度，不足就直接用 Gemini 網站。"
+    },
+    {
+      "id": "context-compact",
+      "zh": "上下文壓縮與新對話交接",
+      "en": "context-compact",
+      "category": "工作流程與電腦維護",
+      "functions": [
+        "對話摘要",
+        "交接",
+        "新對話接續"
+      ],
+      "scenarios": [
+        "對話太長",
+        "討論串變慢",
+        "換新對話",
+        "換新討論串"
+      ],
+      "purpose": "對話或討論串太長時，把目前的目標、已完成事項、關鍵決策與限制、相關檔案、未完成與下一步，壓縮成一份精簡的交接摘要，放在單一 Markdown 區塊，可直接貼到新對話接續工作；摘要保留精確路徑、PR 編號與指令，並遵守隱私紅線（不寫學生個資、帳密、金鑰）。",
+      "when": "對話或討論串過長、回應變慢、準備換新對話或新討論串，或使用者說「壓縮上下文」「整理交接摘要」「context compact」「換新對話接續」時。需要跨裝置、跨 agent 永久保存進度時，改用收工或工作日誌技能。",
+      "effect": "一份可複製貼上的上下文交接摘要（任務目標、已完成事項、關鍵決策與限制、相關檔案與資源、未完成與下一步）。",
+      "audience": "教師與各 agent（換新對話時使用）",
+      "triggers": [
+        "壓縮上下文",
+        "整理交接摘要",
+        "context compact",
+        "換新對話接續",
+        "換新討論串"
+      ],
+      "agents": [
+        {
+          "agent": "antigravity",
+          "name": "context-compact",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "wrap-up",
+        "cross-device-worklog"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-02",
+      "notes": "2026-12-02 由 Antigravity 建立（PR #283），目前放在 agents/antigravity/skills/context-compact/，尚未搬到共用庫 skills/。"
+    },
+    {
+      "id": "whiteboard-special-ed-lesson-planner",
+      "zh": "共用畫板-特需課程設計規劃技能",
+      "en": "whiteboard-special-ed-lesson-planner",
+      "enNote": "原無英文名，此為建議英文名",
+      "category": "特教：社會技巧、溝通訓練與 IEP",
+      "functions": [
+        "課程規劃",
+        "時事融入",
+        "共用畫板",
+        "交棒簡報教材"
+      ],
+      "scenarios": [
+        "臨時排一節社會技巧課",
+        "排溝通訓練課",
+        "生活管理課",
+        "依筆記本設計課程"
+      ],
+      "purpose": "臨時為國小資源班規劃社會技巧、溝通訓練、生活管理的一節課或一系列課：讀取老師 Google Notebook 裡學生的特質與需求（產出一律去識別用代號）、必要時經同意執行研究，融入近期時事與生活事件，提出課程方向給老師選，寫成課程設計書後，交棒給共用畫板簡報／教材技能生成上課內容；簡報要有故事主線與深度題，頁面只標題號不標學生代號。",
+      "when": "老師說「幫我排一節課」「依 notebook 設計課程」「這週有什麼時事可以上」，要先規劃特需課程再做教材時。題組遊戲改用特需社會技巧／溝通訓練互動遊戲題組生成器。",
+      "effect": "去識別的學生需求卡、課程提案、課程設計書，以及交棒給共用畫板簡報或教材技能的指示。",
+      "audience": "國小資源班教師（備課用）；學生資料一律去識別",
+      "triggers": [
+        "幫我排一節課",
+        "依 notebook 設計課程",
+        "這週有什麼時事可以上",
+        "特需課程規劃",
+        "社會技巧課程設計"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "共用畫板-特需課程設計規劃技能",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "whiteboard-comic-slides",
+        "whiteboard-material-common",
+        "social-scenario-animated-reader"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-02",
+      "notes": "2026-12-01 由「特需課程設計規劃技能」改名；畫板遮蔽改用黃色遮板。2026-12-02 補登目錄。"
     }
   ]
 }
