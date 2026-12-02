@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：b87fd89781ff17d2327daba7eff1374f70149237
-- 產生時間：2026-12-02 13:34
-- 目錄技能數：61 筆
-- 全文收錄：68 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：e8cd9e0419f279983592c5c0c3d61ca281491d7e
+- 產生時間：2026-12-02 12:44
+- 目錄技能數：62 筆
+- 全文收錄：69 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（61 筆）
+# 第一部分：技能目錄（62 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -74,10 +74,11 @@
 | 59 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | shared | whiteboard-comic-slides |
 | 60 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-hanzi-idiom |
 | 61 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-lesson-text |
+| 62 | 上下文壓縮與新對話交接 | 工作流程與電腦維護 | antigravity | context-compact |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
-共 9 筆。這些技能的完整內容不在本檔，遇到時不可假裝讀過。
+共 10 筆。這些技能的完整內容不在本檔，遇到時不可假裝讀過。
 
 | 技能 | 持有 Agent |
 |---|---|
@@ -90,6 +91,7 @@
 | 本機檔案整理 | codex-local |
 | 程式化動畫短片（animate） | claude-local、opencode |
 | 免費生圖（draw-free） | opencode |
+| 上下文壓縮與新對話交接 | antigravity |
 
 ## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 1 筆）
 
@@ -156,7 +158,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 47 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 48 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -209,10 +211,11 @@
 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | Python、本機檔案 |  |
 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | PowerShell、Python、本機檔案 |  |
+| 上下文壓縮與新對話交接 | 工作流程與電腦維護 | （無共用庫檔案，見缺口清單） |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（68 份）
+# 第三部分：SKILL.md 全文（69 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -4957,6 +4960,15 @@ description: 用「Andice的共用畫板」（class-whiteboard）出任何教材
 - 產生前先讀同資料夾（`/mnt/project-files/…`、Drive 專案資料夾）既有的同課專案檔，把用過的句子列成黑名單避開。
 - 還是要**以教材庫為準**（見各科技能），不可憑記憶亂編教材內容。
 
+## 5.5 法條與法律內容一定要先查核（老師 2026-12-02 規定）
+
+- 教材只要寫到**法條、條號、年齡門檻、罰則或其他法律效果**（例如「恐嚇」「刑法第 305 條」「未滿 12 歲不送法院」），放上頁面之前**一定要查核過**：對照全國法規資料庫（https://law.moj.gov.tw/）的條文原文；涉及兒少時，一併確認少年事件處理法、兒童及少年福利與權益保障法等相關規定。
+- **沒查核過就不能放上來**。不可以先放上去，交件時才提醒老師自己查。
+- 查不到、查不清楚，或找不到可靠的官方來源時，就先拿掉這段，或在規劃階段先問老師。
+- 給孩子看的白話說明可以簡化，但不能改變條文的意思；條號、年齡、罰則一定要跟原文一致。
+- 回覆老師時寫出查了哪幾條、查核的來源連結。
+- 其他事實性內容（統計數字、醫學或心理學說法、歷史年代等）也比照辦理：用可靠來源查核後再放。
+
 ## 6. 產出與檢查流程
 
 1. 讀教材 → 規劃題型表與題數 → 用 `wb_lib.py` 寫產生程式 → 產出 `.wbproj.json`。
@@ -5948,7 +5960,63 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ## 【Agent 專區】
 
-### 55. family-pet-sticker-generator-OPENCODE版-v1
+### 55. context-compact
+
+> 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
+
+---
+name: context-compact
+description: 當對話或討論串過長、回應變慢、準備切換新對話或新討論串，或使用者說「壓縮上下文」「整理交接摘要」「context compact」「換新對話接續」時使用。將目前對話的核心目標、已完成事項、關鍵決策、修改檔案、待辦與下一步，壓縮成一份精簡、可直接貼入新對話接續工作的交接摘要。
+---
+
+# 上下文壓縮與新對話交接（Context Compact）
+
+將冗長的對話或線上討論串，濃縮成一份高密度、低雜訊的交接摘要，方便使用者直接複製貼到新對話或新討論串無縫接續工作。
+
+## 使用時機
+
+- 使用者明確要求「壓縮上下文」「整理交接摘要」「換新對話接續」或呼叫 `context-compact`。
+- 對話或討論串已累積大量試錯、長篇工具輸出或重複討論，使用者準備開新串繼續時。
+
+## 壓縮原則
+
+1. **去蕪存菁**：刪除寒暄、已作廢的嘗試、冗長的工具原始輸出與重複確認，只保留最終有效狀態。
+2. **保留精確識別資訊**：保留確切的檔案路徑、Repo／分支／PR 編號、函式與符號名稱、指令、環境限制與已拍板的規格，不可模糊帶過。
+3. **遵守隱私紅線**：絕不寫入學生姓名／個資、帳號密碼、Token、API 金鑰或教材原始檔內容。
+4. **便於貼上接續**：整體篇幅力求精簡，並放在單一 Markdown 區塊中，讓使用者可一鍵複製到新對話。
+
+## 輸出格式
+
+請直接產出以下格式的摘要（放在 `markdown` 程式碼區塊中）：
+
+```markdown
+## 上下文交接摘要
+
+### 任務目標
+- （1～2 句說明本次任務最終要達成的目標）
+
+### 已完成事項
+- （條列已完成的項目、產出與驗證結果，附精確路徑／PR／網址）
+
+### 關鍵決策與限制
+- （條列已拍板的做法、使用者偏好、環境限制或不可違反的條件）
+
+### 相關檔案與資源
+- （條列目前任務直接相關的檔案路徑、Repo、分支、Drive 位置等）
+
+### 未完成與下一步
+- （條列待辦事項與建議的下一步；若無則寫「無，待使用者指示」）
+```
+
+## 收尾提醒
+
+產出摘要後，簡短提醒使用者：
+- 可直接複製上方摘要貼到新對話／新討論串繼續工作。
+- 若需跨裝置／跨 agent 永久保存進度，請另行告知「收工」或「更新工作日誌」。
+
+---
+
+### 56. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -6116,7 +6184,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 56. chengyu-four-panel-comic
+### 57. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -6237,7 +6305,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 57. exam-board-html
+### 58. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -6311,7 +6379,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 58. zhuyin-hanzi-tracing-pdf
+### 59. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -6377,7 +6445,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 59. 國小國語期中期末複習學習單生成技能
+### 60. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -6456,7 +6524,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 60. 國小國語期中期末試卷命題技能
+### 61. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -6655,7 +6723,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 61. 國小國語生字語詞習寫單技能
+### 62. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -6720,7 +6788,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 62. chinese-word-card-data
+### 63. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -6791,7 +6859,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 63. cross-device-worklog
+### 64. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -6848,7 +6916,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 64. idiom-layered-teaching-presentation
+### 65. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -6936,7 +7004,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 65. kahoot-quiz-creator
+### 66. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -6991,7 +7059,7 @@ metadata:
 
 ---
 
-### 66. kahoot-cli
+### 67. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -7076,7 +7144,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 67. shutdown-sync
+### 68. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -7109,7 +7177,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 68. startup-sync
+### 69. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 

@@ -25,6 +25,10 @@
     "codex-local": {
       "label": "Codex 本機",
       "where": "~/.codex 或 ~/.agents 的本機技能"
+    },
+    "antigravity": {
+      "label": "Antigravity",
+      "where": "GitHub codex-worklogs/agents/antigravity/skills/"
     }
   },
   "categories": [
@@ -2409,6 +2413,48 @@
       "status": "啟用",
       "updated": "2026-11-28",
       "notes": "2026-11-28 改版：新增四種切分模式與字量／語詞量對照、文言文／格言／詩版型、背景與賞析頁、唸讀符號設定與專案內讀音修正（pron）。字型 id 已取得。 2026-11-28 再補：學生程度規則（照實際年級、綜合評估、最多下調一個年段）與文體小卡。 2026-11-28 情境圖加入角色一致性流程（同角色跨頁才做設定圖，內容正確優先）。 2026-11-28 生圖前新增「選生圖管道」：agent 有自己的生圖模組時先問老師用內建模組或預設 Gemini 圖片生成器網站。 2026-11-28 選生圖管道補上：AI 額度不足時讓老師選 Gemini 網站或 Canva；提 Canva 前先確認 Canva 額度，不足就直接用 Gemini 網站。"
+    },
+    {
+      "id": "context-compact",
+      "zh": "上下文壓縮與新對話交接",
+      "en": "context-compact",
+      "category": "工作流程與電腦維護",
+      "functions": [
+        "對話摘要",
+        "交接",
+        "新對話接續"
+      ],
+      "scenarios": [
+        "對話太長",
+        "討論串變慢",
+        "換新對話",
+        "換新討論串"
+      ],
+      "purpose": "對話或討論串太長時，把目前的目標、已完成事項、關鍵決策與限制、相關檔案、未完成與下一步，壓縮成一份精簡的交接摘要，放在單一 Markdown 區塊，可直接貼到新對話接續工作；摘要保留精確路徑、PR 編號與指令，並遵守隱私紅線（不寫學生個資、帳密、金鑰）。",
+      "when": "對話或討論串過長、回應變慢、準備換新對話或新討論串，或使用者說「壓縮上下文」「整理交接摘要」「context compact」「換新對話接續」時。需要跨裝置、跨 agent 永久保存進度時，改用收工或工作日誌技能。",
+      "effect": "一份可複製貼上的上下文交接摘要（任務目標、已完成事項、關鍵決策與限制、相關檔案與資源、未完成與下一步）。",
+      "audience": "教師與各 agent（換新對話時使用）",
+      "triggers": [
+        "壓縮上下文",
+        "整理交接摘要",
+        "context compact",
+        "換新對話接續",
+        "換新討論串"
+      ],
+      "agents": [
+        {
+          "agent": "antigravity",
+          "name": "context-compact",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "wrap-up",
+        "cross-device-worklog"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-02",
+      "notes": "2026-12-02 由 Antigravity 建立（PR #283），目前放在 agents/antigravity/skills/context-compact/，尚未搬到共用庫 skills/。"
     }
   ]
 }

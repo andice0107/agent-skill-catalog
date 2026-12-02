@@ -441,6 +441,15 @@
         "whiteboard-guoyu-hanzi-idiom"
       ],
       "summary": "生字字音字形成語技能教學頁改為一詞一框（無框線、目標字前綴與唸讀停頓、同頁一致標色），新增 one_box.py；造句維持約 40 字。"
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "claude-projects",
+      "action": "新增",
+      "skills": [
+        "context-compact"
+      ],
+      "summary": "登錄 Antigravity 新建的上下文壓縮與新對話交接技能，並新增 Antigravity 為 agent。"
     }
   ]
 }
