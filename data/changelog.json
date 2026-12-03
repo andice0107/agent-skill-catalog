@@ -511,6 +511,27 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "新增「填入正確的語詞學習單」與「填入正確的成語學習單」（規格同填入正確的國字；成語範圍可選生字延伸成語或本課全部成語，每個成語至少出一題），並加入一課全套學習單清單。"
+    },
+    {
+      "date": "2026-12-03",
+      "agent": "claude-projects",
+      "action": "更新",
+      "skills": [
+        "character-typo-detective-worksheet",
+        "correct-hanzi-worksheet",
+        "idiom-word-cloud-worksheet",
+        "vocab-word-cloud-worksheet",
+        "sentence-comic-worksheet",
+        "hanzi-component-detective-worksheet",
+        "hanzi-hide-seek-worksheet",
+        "hanzi-trio-worksheet",
+        "guoyu-writing-practice-sheet",
+        "correct-word-worksheet",
+        "correct-idiom-worksheet",
+        "hanzi-similar-cloze-worksheet",
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "summary": "所有平時作業學習單每頁頁首右側加 9pt 灰色小字「〈學年〉學年〈學期〉學期〈校名〉〈資源班名稱〉國語科學習單」（例：115學年上學期志清國小個學乙班國語科學習單），各技能附 add_page_header.py。"
     }
   ]
 }
