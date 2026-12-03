@@ -477,6 +477,17 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "新增「一課全套平時作業學習單」總指揮技能：指定一課就依當下技能清單把所有平時作業學習單各生成一份，開工先列清單請老師確認。"
+    },
+    {
+      "date": "2026-12-03",
+      "agent": "claude-projects",
+      "action": "新增",
+      "skills": [
+        "vocab-word-cloud-worksheet",
+        "idiom-word-cloud-worksheet",
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "summary": "新增「生字語詞文字雲學習單」（2～5 字語詞，與成語文字雲分開），並加入一課全套學習單清單；成語文字雲行距加大為 2 倍、空格加寬。"
     }
   ]
 }

@@ -440,7 +440,7 @@
       ],
       "purpose": "把指定成語做成彩色文字雲成語池，加上約 400 字的挖空短文，讓學生選成語填入。",
       "when": "說成語文字雲、或提供成語要做挖空文章時；一般詞語不適用。",
-      "effect": "可編輯的 Word 文字雲學習單。",
+      "effect": "可編輯的 Word 文字雲學習單（文章行距 2 倍、每格【　　】）。",
       "audience": "國小學生；教師出題使用",
       "triggers": [
         "成語文字雲"
@@ -458,10 +458,47 @@
         }
       ],
       "related": [
-        "chengyu-sentence-material"
+        "chengyu-sentence-material",
+        "vocab-word-cloud-worksheet"
       ],
       "status": "啟用",
-      "updated": "2026-11-10"
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "vocab-word-cloud-worksheet",
+      "zh": "生字語詞文字雲學習單",
+      "en": "vocab-word-cloud-worksheet",
+      "category": "國語生字與語詞學習單",
+      "functions": [
+        "Word 學習單",
+        "教師解答版"
+      ],
+      "scenarios": [
+        "生字教學",
+        "上完一課出作業"
+      ],
+      "purpose": "把一課的生字語詞（2～5 字，不是四字成語）做成彩色語詞池，再寫一篇挖空短文，語詞幾個字就幾格，讓學生選語詞填入。",
+      "when": "說生字語詞文字雲、語詞文字雲、語詞池挖空時；四字成語請用成語文字雲學習單。",
+      "effect": "可編輯的 Word 學習單（學生版＋紅字教師解答版），可轉 PDF。",
+      "audience": "國小國語（資源班）學生；教師出作業使用",
+      "triggers": [
+        "生字語詞文字雲",
+        "語詞文字雲",
+        "語詞池"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "vocab-word-cloud-worksheet",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "idiom-word-cloud-worksheet",
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-03"
     },
     {
       "id": "chengyu-sentence-material",
@@ -2546,7 +2583,8 @@
         "hanzi-component-detective-worksheet",
         "hanzi-hide-seek-worksheet",
         "hanzi-trio-worksheet",
-        "guoyu-writing-practice-sheet"
+        "guoyu-writing-practice-sheet",
+        "vocab-word-cloud-worksheet"
       ],
       "status": "啟用",
       "updated": "2026-12-03"
