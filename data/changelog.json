@@ -488,6 +488,17 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "新增「生字語詞文字雲學習單」（2～5 字語詞，與成語文字雲分開），並加入一課全套學習單清單；成語文字雲行距加大為 2 倍、空格加寬。"
+    },
+    {
+      "date": "2026-12-03",
+      "agent": "claude-projects",
+      "action": "更新",
+      "skills": [
+        "correct-hanzi-worksheet",
+        "hanzi-hide-seek-worksheet",
+        "character-typo-detective-worksheet"
+      ],
+      "summary": "填入正確的國字學習單題目行距改為 2 倍；生字躲貓貓田字格放大到約 19mm；錯別字偵探修正轉 PDF 時辦案區田字格變形、標題資料列換行與提示框被拉長。"
     }
   ]
 }
