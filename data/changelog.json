@@ -468,6 +468,15 @@
         "guoyu-review-worksheet"
       ],
       "summary": "只更新共用庫版本列的技能資料夾名稱為「國小國語期中期末複習學習單生成技能」，條目文字不動（使用者已編輯）。"
+    },
+    {
+      "date": "2026-12-03",
+      "agent": "claude-projects",
+      "action": "新增",
+      "skills": [
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "summary": "新增「一課全套平時作業學習單」總指揮技能：指定一課就依當下技能清單把所有平時作業學習單各生成一份，開工先列清單請老師確認。"
     }
   ]
 }
