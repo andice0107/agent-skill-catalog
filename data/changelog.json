@@ -532,6 +532,15 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "所有平時作業學習單每頁頁首右側加 9pt 灰色小字「〈學年〉學年〈學期〉學期〈校名〉〈資源班名稱〉國語科學習單」（例：115學年上學期志清國小個學乙班國語科學習單），各技能附 add_page_header.py。"
+    },
+    {
+      "date": "2026-12-03",
+      "agent": "claude-projects",
+      "action": "更新",
+      "skills": [
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "summary": "一課全套學習單的清單與檔名序號改依單課學習進程排序：生字 → 生字語詞 → 字音字形 → 成語 → 造句；新技能插入所屬階段。"
     }
   ]
 }
