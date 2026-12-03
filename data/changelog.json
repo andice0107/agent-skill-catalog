@@ -541,6 +541,27 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "一課全套學習單的清單與檔名序號改依單課學習進程排序：生字 → 生字語詞 → 字音字形 → 成語 → 造句；新技能插入所屬階段。"
+    },
+    {
+      "date": "2026-12-03",
+      "agent": "claude-projects",
+      "action": "更新",
+      "skills": [
+        "character-typo-detective-worksheet",
+        "correct-hanzi-worksheet",
+        "idiom-word-cloud-worksheet",
+        "vocab-word-cloud-worksheet",
+        "sentence-comic-worksheet",
+        "hanzi-component-detective-worksheet",
+        "hanzi-hide-seek-worksheet",
+        "hanzi-trio-worksheet",
+        "guoyu-writing-practice-sheet",
+        "correct-word-worksheet",
+        "correct-idiom-worksheet",
+        "hanzi-similar-cloze-worksheet",
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "summary": "所有平時作業學習單每頁頁尾置中加頁碼「第 N 頁 / 共 M 頁」（9pt 灰色，單頁也要有）；add_page_header.py 一起加，原本已有頁碼的不重複加。"
     }
   ]
 }
