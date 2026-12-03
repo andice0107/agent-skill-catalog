@@ -562,6 +562,15 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "所有平時作業學習單每頁頁尾置中加頁碼「第 N 頁 / 共 M 頁」（9pt 灰色，單頁也要有）；add_page_header.py 一起加，原本已有頁碼的不重複加。"
+    },
+    {
+      "date": "2026-12-04",
+      "agent": "claude-cloud-teaching-tools",
+      "action": "新增",
+      "skills": [
+        "gsyan-game-filler"
+      ],
+      "summary": "新增「雄網站遊戲套教材」：國語教材套進雄網站 HTML5 FUN 10 款遊戲，含遊戲設定頁與學期／年級分類。"
     }
   ]
 }
