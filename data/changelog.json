@@ -609,6 +609,16 @@
         "guoyu-phrase-pattern-animation"
       ],
       "summary": "新增陳東甫老師的國語教材互動動畫網頁技能（原樣收錄）與 andice 調整版入口（先問完設定、配音二選一、滿版、輕聲˙規則）。"
+    },
+    {
+      "date": "2026-12-04",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "social-scenario-story-video",
+        "guoyu-phrase-pattern-animation"
+      ],
+      "summary": "新增社會技巧情境動畫影片（有旁白的情境小劇場）；國語教材動畫網頁註記 Mac 配音已實測。"
     }
   ]
 }
