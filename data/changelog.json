@@ -580,6 +580,15 @@
         "gsyan-game-filler"
       ],
       "summary": "雄網站遊戲套教材：填字遊戲出題前先實際試排，排不進的語詞自動略過，避免出現「無法做成字謎」。"
+    },
+    {
+      "date": "2026-12-04",
+      "agent": "claude-cloud-teaching-tools",
+      "action": "更新",
+      "skills": [
+        "gsyan-game-filler"
+      ],
+      "summary": "雄網站遊戲套教材：每課加入雄老師部落格版 PARTDLE 兜一兜、Stroke Quest 字詞解謎、DD Petals 花瓣字（造詞／寫形近字），從 10 款變 14 款。"
     }
   ]
 }
