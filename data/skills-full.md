@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：aae25b0672a351caec8c7bacc7eab73c3a8abf89
-- 產生時間：2026-12-04 07:55
-- 目錄技能數：69 筆
-- 全文收錄：75 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：4cf19a22b81797eb99065f6b39b585d5c36d4663
+- 產生時間：2026-12-04 14:54
+- 目錄技能數：71 筆
+- 全文收錄：77 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（69 筆）
+# 第一部分：技能目錄（71 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -82,6 +82,8 @@
 | 67 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | shared | whiteboard-special-ed-lesson-planner |
 | 68 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-lesson-worksheet-bundle |
 | 69 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | shared、claude-cloud | gsyan-game-filler |
+| 70 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | shared | phrase-pattern-animation-web |
+| 71 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -161,7 +163,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 55 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 57 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -222,10 +224,12 @@
 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | 本機檔案 |  |
 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | Node、本機檔案 |  |
+| 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | Python、Node、本機檔案 |  |
+| 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | Python、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（75 份）
+# 第三部分：SKILL.md 全文（77 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -1445,7 +1449,60 @@ description: 老師指定某一課，要一次生成該課所有「平時作業�
 
 ---
 
-### 15. guoyu-vocab-animated-reader
+### 15. guoyu-phrase-pattern-animation
+
+> 檔案：`skills/guoyu-phrase-pattern-animation/SKILL.md`
+
+---
+name: guoyu-phrase-pattern-animation
+description: 國語教材動畫網頁（andice調整版）：老師貼成語、句型、修辭、短語、多音字或課文資料，先問完設定並確認內容，再做「誇張大頭角色動畫＋逐字變色字幕＋考考你倒數＋可調速網頁＋A4學習單」；配音可選「老師用配音工具」或「Mac 內建中文語音」。提到成語動畫、句型動畫、修辭動畫、多音字動畫、課文動畫時使用。
+---
+
+# 國語教材動畫網頁（andice調整版，引擎 from陳東甫老師）
+
+引擎、角色庫與製作細節沿用 `phrase-pattern-animation-web`（from陳東甫老師，**原樣收錄、不修改**，見其 ORIGIN.md）。本技能只負責：**先問完資訊、內容確認、配音方式、版面與注音規則、存放位置**。製作的每一步照 `phrase-pattern-animation-web/SKILL.md` 與其 `phrase-pattern-web/` 範本；兩個技能要放在同一個 `skills/` 底下。
+
+對象是資源班學生：解釋要白話、例句貼近生活、一個例子一個誇張畫面（原技能第 1 節規則照用）。
+
+## 開始前：一次問完（缺一不可，確認後才生成）
+
+1. **教材範圍**：學期、書商、年級、課次、課名。
+2. **類型**：成語／句型／修辭／短語／多音字／課文動畫（可混合）。
+3. **內容**：老師貼的文字或擷圖；要做幾項（建議每支影片 3～6 項，單支不超過約 8 分鐘）。
+4. **學生程度**：一般或偏弱（偏弱時意思更短、例句更生活、考考你題數少、倒數保留可暫停）。
+5. **配音方式**（二選一，見下節）。
+6. **學習單**：要不要（預設要）、直式或橫式、附不附教師解答、要不要「學習單產生器網頁」。
+7. **校名、資源班名稱**（學習單抬頭）、班級姓名座號欄是否保留。
+8. **存放位置**：先放本機暫存，確認後才移入「國語相關工具（教學、學習單）」下以課別命名的資料夾（見 `PERSONAL_RULES.md`）。
+
+## 流程
+
+1. **整理內容並列表確認**：每項列「詞／句型｜注音｜白話意思（一句話）｜生活例句｜畫面構想（一個例句一列）｜考考你題目與答案」。破音字、容易唸錯的字特別標出。教材庫有的解釋與例句優先用，自補的標「自補」。**老師確認後才往下做。**
+2. **寫配音稿（SRT）**：照原技能第 1 節：語速約每秒 3.4 字、考考你留 5.5 秒、拆成三段、破音字寫成「真(ㄐㄧㄣ)穿」、旁白不唸注音符號本身。另存一份國字版給字幕。
+3. **配音**：依老師選的方式（見 `references/voice.md`）。
+4. **對時、寫場景、音效、組網頁**：照原技能第 2～5 節。**網頁做成單檔 HTML**（用 `tools/build_single.py`），不依賴專案環境。
+5. **作業單 PDF**：照原技能第 6 節，再加本技能規則（下方）。
+6. **驗收**：每個場景截圖拼 contact sheet、逐句檢查有誇張畫面、PDF 每頁轉圖檢查、JS 無錯誤。
+7. 交付：網頁＋作業單 PDF，簡短列出每項畫了什麼、哪些是自補、破音字怎麼選。
+
+## 本技能規則（覆蓋原技能）
+
+- **版面滿版**：網頁與作業單外框隨螢幕寬度展開，左右不留大片空白；字與按鈕不縮小。
+- **注音輕聲「˙」要在注音符號垂直正上方**（老師兩度糾正）。原技能的注音是程式自排，輕聲位置可能不對，**作業單與網頁都要檢查**，有「˙」的字（如「子、頭、媽、的」）逐一看圖。
+- 學習單抬頭加**校名＋資源班名稱**。
+- 破音字不確定就列出請老師確認，不自行猜。
+- 成語想搭配四格漫畫時，另啟動 `chengyu-four-panel-comic`，不複製進本技能。
+
+## 注意
+
+- 需連網（安裝套件、楷體字型、語音辨識模型）；免費版 Claude 要開「允許網路對外連線」。
+- 原說明書寫給 claude.ai 專案環境，其中「從專案讀檔」就讀 `phrase-pattern-animation-web/phrase-pattern-web/`；「發布 Artifact／publish_files」改成輸出單檔 HTML 給老師；「ElevenLabs」依老師選的配音方式處理。
+- 引擎檔（lib.js、engine.js、objs_*.js、player.html）不改；新畫的物件存成新檔，不覆蓋原檔。
+- `phrase-pattern-web/scenes.js` 是別課範例，新作品要另開工作資料夾，不要沿用。
+
+---
+
+### 16. guoyu-vocab-animated-reader
 
 > 檔案：`skills/guoyu-vocab-animated-reader/SKILL.md`
 
@@ -1531,7 +1588,7 @@ description: 語詞點讀動畫教材（andice調整版）：依老師指定的�
 
 ---
 
-### 16. hanzi-component-detective-worksheet
+### 17. hanzi-component-detective-worksheet
 
 > 檔案：`skills/hanzi-component-detective-worksheet/SKILL.md`
 
@@ -1631,7 +1688,7 @@ node $S/render_pdf.js answer.html 字根偵探_115上六年級第7課_教師解�
 
 ---
 
-### 17. hanzi-flower-word-worksheet
+### 18. hanzi-flower-word-worksheet
 
 > 檔案：`skills/hanzi-flower-word-worksheet/SKILL.md`
 
@@ -1690,7 +1747,7 @@ description: 漢字造詞花朵學習單：花蕊是生字，花瓣是學生要�
 
 ---
 
-### 18. hanzi-hide-seek-worksheet
+### 19. hanzi-hide-seek-worksheet
 
 > 檔案：`skills/hanzi-hide-seek-worksheet/SKILL.md`
 
@@ -1801,7 +1858,7 @@ node    $S/render_pdf.js 解答.html 生字躲貓貓_115上五年級第2課_解�
 
 ---
 
-### 19. hanzi-part-drawing-from-strokes
+### 20. hanzi-part-drawing-from-strokes
 
 > 檔案：`skills/hanzi-part-drawing-from-strokes/SKILL.md`
 
@@ -1868,7 +1925,7 @@ description: 把漢字的「部件」用教育部標準筆順資料畫成圖（�
 
 ---
 
-### 20. hanzi-trio-worksheet
+### 21. hanzi-trio-worksheet
 
 > 檔案：`skills/hanzi-trio-worksheet/SKILL.md`
 
@@ -1944,7 +2001,7 @@ node $S/render_pdf.js answer.html 生字三合一_115上六年級第7課_教師�
 
 ---
 
-### 21. idiom-comic-teaching-presentation
+### 22. idiom-comic-teaching-presentation
 
 > 檔案：`skills/idiom-comic-teaching-presentation/SKILL.md`
 
@@ -2045,7 +2102,7 @@ description: 為國小國語成語製作含解釋、例句、四格漫畫與課�
 
 ---
 
-### 22. idiom-layered-teaching-presentation
+### 23. idiom-layered-teaching-presentation
 
 > 檔案：`skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -2133,7 +2190,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 23. idiom-word-cloud-worksheet
+### 24. idiom-word-cloud-worksheet
 
 > 檔案：`skills/idiom-word-cloud-worksheet/SKILL.md`
 
@@ -2199,7 +2256,7 @@ description: 製作或修訂「成語文字雲」Word 學習單。當使用者�
 
 ---
 
-### 24. kahoot-quiz-creator
+### 25. kahoot-quiz-creator
 
 > 檔案：`skills/kahoot-quiz-creator/SKILL.md`
 
@@ -2254,7 +2311,7 @@ metadata:
 
 ---
 
-### 25. kahoot-cli
+### 26. kahoot-cli
 
 > 檔案：`skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -2339,7 +2396,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 26. original-theme-sticker-designer
+### 27. original-theme-sticker-designer
 
 > 檔案：`skills/original-theme-sticker-designer/SKILL.md`
 
@@ -2403,7 +2460,266 @@ description: "設計原創主題貼圖：先核准角色與主視覺，再生成
 
 ---
 
-### 27. project-init-sync
+### 28. phrase-pattern-animation-web
+
+> 檔案：`skills/phrase-pattern-animation-web/SKILL.md`
+
+---
+name: "phrase-pattern-animation-web"
+description: "國語教材互動動畫網頁＋作業單（短語、句型、修辭、成語、多音字、課文動畫等）：資源班學生用，大頭角色誇張動畫＋考考你倒數5秒，先交SRT，拿回配音後對時，做成可調速、可分享的網頁，並產出A4作業單PDF；可再做能自己調題數、難度、下載PDF的作業單產生器網頁。"
+---
+
+# 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）
+
+對象：資源班學生，語言理解能力較弱。老師會貼上課本內容，常見的有四種：
+- **短語**：例如「教」「他」「甩」「尾巴」「控制火候」，例句教(妹妹)(拿)(色筆)(畫小花)；冰涼的雪花；在原野上快樂的打滾
+- **句型**：例如「感動」得「淚如雨下」；(那團黑黑的東西)，其實(只是個影子)
+- **修辭**：例如轉化（擬人化）、映襯、摹寫、類疊
+- **成語**：例如焦頭爛額、爐火純青、置之度外、乘風破浪、賞心悅目
+- **多音字**：例如禁（ㄐㄧㄣ／ㄐㄧㄣˋ）、教（ㄐㄧㄠ／ㄐㄧㄠˋ），老師會給每個讀音的意思和例句
+
+不管是哪一種類型，**動畫風格都要一樣**：
+- 1280×720 SVG 動畫，大頭小身體的角色，表情誇張
+- 每個畫面都有狀聲詞，有很多音效
+- 每個場景換一種轉場
+- 有背景音樂
+- 底部字幕，唸到的字由白變黃
+- 教完後有「考考你」（看圖 → 倒數 5 秒 → 公布答案）
+- 網頁可以調速度、跳段落、開關音樂、全螢幕
+
+成品每次兩樣一起交：**互動網頁**（Artifact）＋**作業單 PDF**（A4 橫式，有注音、楷體、影片裡的同一批可愛插圖、教師答案頁）。只有老師說不要作業單時才省略。
+
+老師要「作業單產生器」、想自己調題數或難度、想多印幾份不一樣的練習時，再加做第三樣：**作業單產生器網頁**（見第 8 節）。
+
+跟老師說話用簡單的繁體中文，不解釋技術流程，除非被問到。
+
+## 0. 範本程式（在本 skill 資料夾的 phrase-pattern-web/ 裡；也可能在專案 phrase-pattern-web/，用 project_read 讀進工作資料夾。使用前先複製到 /home/claude 的工作資料夾）
+共用（每次都要）：
+- `lib.js`：工具、文字、`sentence()` 句子卡、`bigCard()` 公式卡、背景、效果，以及**大頭角色 `C(who,o)`**（boy、sis、baby、squirrel、dragon；20 種表情；參數有 `extraHead`、`hold`、`tears`、`shake`、`jump` 等）
+- `objects.js`、`quiz_objects.js`：爐子、色筆、布丁、雨雲、黑影、檯燈、杯子、麵包、球拍、大狗、蛇／繩子、草地、天空，以及**倒數 `countdown(T,t0)`**、`quizBadge`、`promptCard`
+- `engine.js`：`render(t)`，含逐字變色字幕和 6 種轉場（iris、star、heart、slide、blinds、zoom）
+- `player.html`：網頁播放器（narr.mp3 是主時間軸，bgm.mp3 跟著它同步）
+- `tools/asr.py`（語音辨識；模型下載方式同 lesson-vector-animation skill）、`tools/markers.py`（產生 times.json、times.js、subs.js）、`tools/sfx.py`（完整音效庫＋BGM＋ducking＋分軌輸出；事件段每次依新內容重寫）
+
+依類型挑選的物件庫：**下載時要改成右邊的檔名**，因為範例程式是用這些名字載入的。
+- `objs_phrase.js` → `objs2.js`：雪花、太陽、大樹、棉花、跑道、水池、浴缸、睡覺的狗、熱麵包、香味線、翻滾角色 `rollChibi`
+- `objs_rhetoric.js` → `objs3.js`：風精靈 `windGuy`、帆船、雪橇、山坡、燈泡、`vsBadge`、**五感圖示 `senseIcon`**、學校、書包、`qSentence`、**四選一選項卡 `options`**
+- `objs_idiom.js` → `objs4.js`：大火、煙、房子、燒焦爆炸頭 `burntHead`、**古人 `elderHead`**（是留鬍子的老爺爺，不能當外婆）、消防頭盔、皇冠、**煉丹爐 `cauldron`（火焰顏色可變）**、仙丹、相機、籃框、鋼琴、書堆、獎盃、**`idiomCard`、`meaning`、`idiomOpts`**、`mixCol`。注意：`IC`、`IDI` 兩個陣列寫死了舊成語，每課要改成新的成語和顏色
+- `objs_idiom2.js` → `objs5.js`：大浪 `bigWaves`、浪花、`windLines`、大帆船 `shipBig`、船長帽、閃電、城堡（旗子可換色）、地球 `globe`、糖果、骨頭、海灘、海龜（鼻子卡吸管）、垃圾、回收桶、**會長大的植物 `plant(x,y,u)`（種子→芽→開花）**、蝴蝶、青菜、澆水壺、散落玩具 `messItems(T,u)`（u 從 0 到 1 收進玩具箱）、亂床／整齊床、花盆、漂亮餐桌、彩旗、黑板、電視、水龍頭、**口訣卡 `koujue`**、**字義標示 `charNote`**（框出成語卡上的某幾個字，下面說明意思）
+- `objs_rhetoric2.js` → `objs6.js`：麵團、焦麵包、麵包堆 `breadPile`、山、**A／B 標籤 `abTag`、「像」虛線箭頭 `likeArrow`**、廚師帽 `chefHat(dy)`、蘋果、蛋糕、鹽罐、鍋子、灰雲下雨 `grayCloud`、**左右對半背景 `halfBg`**、彎月、小船、星空、大象、螞蟻、放大鏡、雪人、**兩選一卡 `opts2`**
+- `objs_polyphone.js` → `objs7.js`：**國字＋直排注音大字卡 `zyChar`**、注音徽章 `zyBadge`、偵探帽 `detHat(dy)`、金幣、門、🚫 `noSign`、球鞋、足球、電視、書架、刷卡機、大樓、X 光行李機、刀子、警衛帽、老師眼鏡、黑板、課桌、毛筆、泳池、學校、畢業帽、蠟燭、教堂／廟／圓頂建築、水餃、音符、**注音兩選一卡 `zyOpts`**
+
+範例場景：
+- `scenes_example.js`：短語／句型的範例，包含公式卡與看圖造句的考考你
+- `scenes_idiom_example.js`：成語的範例，每個成語分成標題 → 故事動畫 → 生活例句＋記起來，考考你是看圖選成語
+- `scenes_polyphone_example.js`：多音字的範例，含讀音說明頁 `readHead`、口訣卡、句子裡的字依讀音上色並附注音、`stampScene` 記起來、注音兩選一考考你
+
+作業單範例：
+- `worksheet/worksheet_gen.py`＋`worksheet_pics.js`：看圖填空，格子有顏色和標籤
+- `worksheet/worksheet_gen_idiom.py`：成語小卡＋詞語盒子填空（有干擾選項）
+- `worksheet/worksheet_gen_polyphone.py`：讀音小幫手＋看圖勾讀音＋詞語分類籃子。`zyt('…[禁]…')` 會把方括號裡的字印成紅色、注音位置印「？」，用來藏答案。它的 `PHRASE` 已依長度排序套用，並累積了這幾課的破音字修正，新課可以直接拿它的 `FIX`、`PHRASE` 開始
+
+- `objs_coral.js` → `objs12.js`：**海底／課文動畫用**。`ocean(T,id,deep,sand)` 海底背景（光柱＋氣泡＋沙地）、`coral(x,y,s,T,col,white,seed)` 會搖的分枝珊瑚（white 0→1 白化）、`reef(T,white,n)` 一排珊瑚、`polyp(x,y,s,T,col,alg,dc,white)` 珊瑚蟲（alg＝體內海藻顆數）、`fish`、`fishSchool`（注意不要叫 school，會和 objs3 同名）、`starfish`、`therm(x,y,s,u)` 溫度計、`goggles()` 潛水鏡（放 extraHead）、`fnet` 漁網、`sunscreen`、`lbl(x,y,s,col,age,size)` 通用標籤卡、`bigNo`／`okMark` 大叉／打勾、`hexMix`。載入在 objs8 後面、scenes 前面。
+- `objs_pattern.js` → `objs8.js`：**句型關係圖示**（轉折三格圖 `expectTurn`、轉折小圖示 `turnArrow`、`tPanel`、關聯詞小卡 `linkCard`、`straightArrow`、`bigX`、`bigCheck`）＋雖然但是用物件：檸檬 `lemon`、`sourLines`、大時鐘 `clockBig`（可轉、可打勾）、雨傘、大雨 `heavyRain`、水花、考卷 `testPaper`、進步長條圖 `progressChart`、發光愛心、紙堆 `paperStack`、麥克風、聲波、`flexArm`、翻轉畫框 `flipFrame`
+
+漢字擬人動畫專用（老師的擬人化漢字 SVG 拆成筆畫部件）：
+- `objs_hanzi_chars.js` → `objs9.js`：**擬人化漢字角色 `hz(id,o)`**，有山 `shan`、石 `shi`、田 `tian`、王 `wang`。參數：`x,y`（腳底）、`s`、`T`、`build`（從這個時間依筆順一筆一筆變身出來）、`hl:{部件名:[顏色,開始時間]}`（某一筆發光）、`hide:[部件名]`（拿掉一筆，用來問「少了哪一筆」）、`wave`、`expr`（n、happy、laugh、surprised、puzzled）、`talk`、`jump`、`sq`、`rot`、`shake`、`sil`（剪影，猜猜我是誰）、`kaiO`（疊上楷書大字）；另有楷書文字 `kai()`。新的字照 `HZ` 的格式加：`parts` 是部件、`order` 是筆順、`face` 是臉的位置。部件要照真正的筆畫拆，拿掉一筆時要看得出缺了哪裡。
+- `objs_hanzi_weather.js` → `objs10.js`：第二集角色，有雨 `yu`、雲 `yun`、電 `dian`、風 `feng`（用 `Object.assign(HZ,…)` 加進去，要接在 objs9 後面載入）。
+- `objs_hanzi.js` → `objs11.js`：漢字王國場景與道具，包括天空草地 `skyLand`、城堡、河流 `river`、河岸、水花、寶座、王冠、田地 `paddy`、山峰 `peak`、石頭堆、天氣圖示、大雨 `rainfall`、閃電 `bolt`、風線、房子、風車、夜空、信封、喜叭，還有楷書大字卡 `bigKai`、標籤卡 `labelCard`、口訣條 `kjLine`、記起來印章 `stamp`、打勾 `check`、編號球 `numBall`。
+- **注意同名函式**：objs11 裡的 `castle`、`house`、`windLines`、`umbrella`、`stamp`、`promptCard` 跟前面的物件庫同名，參數不一樣，後載入的會蓋掉前面的。所以 objs9～objs11 **只在做漢字擬人動畫時載入**；其他課不要載入。如果一課同時需要兩邊的物件，就把其中一個改名。
+
+網頁 script 載入順序：`times, subs, lib, objects, quiz_objects, objs2, objs3, objs4, objs5, objs6, objs7, objs8, scenes, engine`（這些物件庫全部載入也沒關係；作業單的 HTML 也照這個順序載入）。漢字擬人動畫則在 objs8 後面再接 `objs9, objs10, objs11`。
+
+每課新畫的物件，做完後也存回專案（新檔名，例如 `objs_xxx.js`），並在這一節補一行說明。
+
+## 0.5 課文動畫（老師已經有朗讀音檔）
+老師給「課文朗讀 mp3＋課文文字」，要做整課課文動畫時，**不用交 SRT、不用等配音**，直接用老師的音檔對時。範例：`examples/scenes_text_example.js`（四上第十課「海中的熱帶雨林」）、`examples/text_example.txt`、`examples/keys_example.txt`、`tools/sfx_text_example.py`、`tools/build_single.py`。流程：
+1. 先讀音檔長度，`ffmpeg` 轉 16k／44.1k 單聲道。沙盒沒有預先裝 ASR：`pip install sherpa-onnx soundfile numpy opencc-python-reimplemented scipy`，模型從 GitHub release 下載（`k2-fsa/sherpa-onnx` 的 asr-models：`sherpa-onnx-paraformer-zh-2024-03-09.tar.bz2` 和 `silero_vad.onnx`），放在 `/root/rv_models/`，`tools/asr.py` 才找得到。
+2. 看 ASR 結果，**比對音檔和老師貼的文字有沒有差**：朗讀檔常多出課文以外的內容（例如開頭「第十課」、結尾多一段「海洋活動規範」）。多出來的段落照音檔做成畫面，文字用辨識結果整理，並在回覆裡請老師確認用字（ASR 容易聽錯同音字）。
+3. 寫 `text.txt`（第一行標題）和 `keys.txt`（每行「key 關鍵詞」，依出現順序；每個要換畫面的地方一個 key），跑 `markers.py`。
+4. 每個場景的 `k` 直接用 M 的 key 名稱（`SCENES.forEach(s=>s.t0=s.k=='intro'?0:M[s.k])`），場景內再用 `a(T,'key',延遲)` 排出現順序。**一個意思一個場景**：每句課文至少一個誇張畫面＋標籤卡＋狀聲詞＋音效（沿用第 1 節規則）。
+5. 課文動畫的畫面套路：標題 → 每段一個主題場景（概念用大標籤卡，例如「海洋熱帶雨林」）→ 因果／變化用動畫演出（珊瑚變白、海藻飛走、溫度計升高）→ 規範類用編號圓章＋大叉／打勾。用松鼠當導覽員、男孩女孩當潛水員，主題換就換 extraHead（潛水鏡）。
+6. 沒有考考你配音就不做考考你；告訴老師，要做再另外交 SRT。
+7. 事件音效照 `tools/sfx_text_example.py`：只重寫事件段，每個場景一個轉場 whoosh。
+8. 發布成**單一 HTML**：用 `tools/build_single.py` 把所有 js 和 narr／bgm（base64）內嵌，約 7.5MB（<16MB）；播放器的 `load()` 改成用 base64 轉 blob，失敗退回 data URI。Artifact 沒有多檔，所以不能照第 5 節 publish_files 的做法。用 playwright 開單檔測：音檔 duration、開始播放、下一段跳轉、沒有 pageerror。
+9. 截圖檢查：用 `tools/prev.py` 取每個場景的畫面拼 contact sheet；標籤卡、狀聲詞不要互相蓋住；角色腳底在 600～650、字幕在 640～706。
+注意：新增物件的函式名稱先 grep 其他物件庫有沒有同名（`school` 就撞過）。
+
+## 1. 依類型規劃內容（第一輪交 SRT）
+共通結構：開場 →（每一項：標題 → 字面／課本畫面 → 白話意思 → 生活例句 → 「記起來！」）→ 複習 → 考考你 N 題 → 結尾。
+
+共通原則（語言能力弱的學生）：
+- **解釋要非常白話**，一句話講完，例如「忙到亂七八糟」「相反的放在一起比一比」。每一項都要有一句好記的口訣。
+- **生活例句要貼近學生經驗**：考試、作業、拍照、投籃、感冒、上學、玩遊戲、吃東西。不要用抽象或大人世界的例子。
+- **意思要演得出來**：字面上的故事一定要畫成動畫，例如爐火由紅變青、風一吹人飛走、頭髮燒成爆炸頭。主角表情要誇張，例如成功時星星眼加跳起來、狼狽時轉圈圈眼、感動時淚流成河。
+- **每一個例句、每一個例子都要有自己的生動誇張畫面**（硬性規定）：
+  - 範圍：旁白只要提到例句或例子，就要有對應的畫面。包括課本原句、生活例句、口訣裡舉的例子（例如「黑↔白」「像金子的金」）、複習時提到的例子、考考你題目、公布答案時的說明、「小偵探發現」這類補充。
+  - 不能只放文字卡，也不能沿用上一個例子的畫面。
+  - 一個例句裡提到幾個東西，就依唸到的順序一個一個彈出來。例如「基督教、天主教、伊斯蘭教」就是三個建築逐一出現；「跑步、跳高、踢球」就是三個動作輪流演。
+  - 每個例子至少要有：主角誇張的表情和動作、一個會動的東西（飛、跳、變大、變色、彈跳）、一個狀聲詞、一個音效。
+  - 可以更誇張就更誇張：東西放大到超過人、眼淚噴成噴泉、笑到在地上滾、嚇到頭髮豎起來。
+  - 現有物件畫不出來，就新畫一個，存進新的物件庫。
+
+各類型的調整：
+
+| 類型 | 畫面重點 | 考考你 | 作業單 |
+|---|---|---|---|
+| 短語／句型 | 公式顏色卡（例如 教(紅)＋誰(藍)＋怎麼做(綠)＋用什麼(橘)＋做什麼(紫)；心情＋得＋變成的樣子；以為的＋其實＋真正的），念到哪個詞，哪張卡就彈出。新句型照這個方式訂顏色（CC、TAG） | 看圖 →「請用『X』說一個句子」（附公式提示）→ 倒數 → 答案句子卡，可加「也可以說」 | 看圖填空：公式條＋範例＋3 題，每字一格，格子顏色和標籤跟影片一樣，附詞語盒子；另有「換你造句」頁。「其實」題用兩張圖並排（以為的 ➜ 真正的）。答案以「誰」開頭時，把開頭先印好 |
+| 修辭 | 每種修辭當成一種「句子魔法」：魔法標題 → 口訣卡（`defCard`）→ 課本句子動畫（擬人化就讓東西像人一樣做事；摹寫就讓對應的五感圖示亮起來；映襯用左右對比加 VS；類疊讓重複的字卡疊在一起） | 題目句（`qSentence`）＋四張修辭選項卡（`options`），倒數後正確答案放大打勾 | 修辭小幫手頁（四張圖卡）＋判斷題：每題有插圖，四選一打勾；摹寫題要再勾是哪一種感覺 |
+| 成語 | 成語大字卡（`idiomCard`）→ 字面故事動畫（古代場景用 `elderHead`）→ 白話意思卡（`meaning`）→ 生活例句（`example`），最後蓋章「記起來！」 | 看圖 → 四張成語選項卡（`idiomOpts`）→ 倒數 → 答案 | 成語小卡頁（圖＋意思）＋生活句子填空（4 格田字格），詞語盒子要多放 1 個干擾選項 |
+| 多音字 | 偵探主題：大字卡分兩條線（一聲綠 `#2ec27e`、四聲紅 `#ff5a5f`）→ 每個讀音一頁 `readHead`（`zyChar` 大字卡＋「像○○的○」同音字圖示＋意思卡）→ 口訣卡 → 每個例句演出來，句子卡裡的目標字依讀音上色、下方附注音 → 記起來 | 句子卡上目標字標紅、不附注音 → 兩張注音卡（`zyOpts`）→ 倒數 → 答案。**旁白不能唸出題目句子**（一唸就知道答案），只說「請看句子，紅色的字要怎麼唸？」 | 讀音小幫手（每個讀音一張圖卡：注音、像哪個字、口訣、例詞）＋看圖勾讀音（每頁一個字，4 題）＋詞語分類籃子。作答的字用 `zyt` 藏注音，標題裡的目標字也要藏 |
+| 其他類型（詞語、語詞解釋、標點等） | 照最接近的類型做 | 選擇題或造句 | 填空或判斷 |
+
+**句型關係圖示**（句型課一定要用，短語和修辭遇到同樣的關係也用）
+句型的重點是「前後兩段是什麼關係」，要用固定的圖示把關係畫出來。同一種關係，每一課都用同一個圖示和顏色，學生看多了就認得。圖示要動起來：箭頭一節一節畫出來、轉彎時「唱」一聲甩過去、步驟序號彈出來。
+
+| 關係 | 常見句型 | 圖示和動畫 | 顏色 |
+|---|---|---|---|
+| 順序（一步一步） | 先…再…然後…最後…、…之後… | 一條路＋編號腳印 ①→②→③，主角一格一格跳過去，每格上方出現該步驟的小圖 | 藍 |
+| 因果 | 因為…所以…、…，結果… | 左邊「原因」圖 → 粗箭頭 → 右邊「結果」圖；箭頭上寫「所以」，結果出現時爆一下 | 橘 |
+| 轉折 | 雖然…但是…、…卻…、本來…後來…、以為…其實… | **三步：本來會 → 打叉 → 往上轉彎**。①左邊「雖然」原因格，灰色直箭頭往右走到灰色虛線格「本來會…」（照理說會發生的事，例如下雨→遲到）②唸到「但是」：「碰！」直箭頭上打大紅叉，本來會的格子變淡、角落蓋小叉 ③紅箭頭從叉前面「唰！」**往上（右上）**轉彎，接到亮色「結果」格（準時上課），閃亮彈出。不要往左繞回來（看起來像退步）。沒有轉折的句子（小顆→很酸）就只有一條直箭頭走到底，用來對比 | 紅 |
+| 條件、假設 | 如果…就…、只要…就…、除非…才… | 一道門或開關：條件成立（✓）門打開、箭頭通過到結果；可以再演一次條件不成立（✗）門關起來 | 紫 |
+| 並列、同時 | 一邊…一邊…、又…又…、既…也… | 兩條平行箭頭一起往前，或主角兩隻手同時做兩件事，兩個小圖同時亮 | 綠 |
+| 遞進 | 不但…而且…、不只…還…、越來越… | 樓梯或積木一層一層疊高，第二層比第一層大，右上角「＋1」跳出來 | 黃 |
+| 選擇 | …還是…、不是…就是…、與其…不如… | 分岔路口 Y 字箭頭，兩條路各一個小圖，主角站在路口想；「與其…不如」就把不選的那條打叉 | 青 |
+| 對比、比較 | …比…更…、…沒有…那麼… | 左右對半背景（`halfBg`）加 VS，或蹺蹺板往重的那邊歪 | 粉 |
+| 程度、結果狀態 | …得…（感動得淚如雨下）、…到… | 從心情卡拉出一個「放大鏡」箭頭，指向變成的樣子（誇張畫面） | 沿用教過的心情粉＋樣子青 |
+| 時間順序 | …的時候…、等到…就…、一…就… | 時間軸或時鐘，指針轉到「等到」那一刻時下一個畫面彈出；「一…就…」用閃電符號表示馬上 | 藍 |
+
+做法：
+- 公式顏色卡上方或下方放關係圖示，唸到關聯詞（所以、但是、就…）時，圖示動作要跟著發生，並配音效（箭頭「咀—」、轉彎「唱」、開門「咦」、疊高「哚哚哚」）。
+- 關聯詞自己用一種顏色的小卡（例如「但是」紅底白字），卡片就放在箭頭上。
+- 一課教好幾種關係時，複習頁把各自的圖示並排放，讓學生比較「直直走」、「轉彎」、「開門」的不同。
+- 考考你可以出「這句是哪一種箭頭？」的選擇題，選項就是關係圖示。
+- 作業單也用同一套圖示（靜態版）：公式條旁邊畫關係箭頭；可以加一種題型「看箭頭選關聯詞」或「看關聯詞畫箭頭」。
+- **轉折已經做好**：`objs_pattern.js`（→ `objs8.js`）裡有 `expectTurn(T,{id,t0,tE,tB,cause,expect,real,cbg,ebg,rbg})`（整個畫面的三格圖：t0 原因格出現、tE 灰線＋本來會格、tB 唸到但是時打叉並轉彎；三格內容以格子中心為 0,0 傳 SVG，角色用 s≈.4、腳在 y≈105）、`turnArrow(x,y,s,T,t0,lab1,lab2,w)`（小圖示版，叉在 t0+1.5，用在開場、概念說明、考考你公布答案）、`tPanel`、`linkCard`、`straightArrow`、`bigX`。音效：灰線 swish、打叉 thump＋stamp、轉彎 whoosh＋上滑音、結果 pop＋sparkle。寫轉折腳本時，每個例句都要先想好「本來會怎樣」，畫進灰色格；考考你的錯誤選項常常就是「本來會」那一句。作業單小幫手頁放靜態三格圖，另可出「看三格圖（結果格是？）寫出轉彎後的結果」的題目。
+- 其他關係的圖示第一次需要時也寫進 `objs_pattern.js`（→ `objs8.js`），函式名稱建議：`stepPath`（順序）、`causeArrow`（因果）、`turnArrow`（轉折）、`ifGate`（條件）、`twinArrows`（並列）、`stairUp`（遞進）、`forkRoad`（選擇）、`seesaw`（比較）、`zoomArrow`（程度）、`clockLine`（時間）、`linkCard`（關聯詞小卡）。每個都收 `(x,y,s,T,t0,…)`，從 t0 開始播動畫，寫好後存回專案，並在第 0 節補一行。
+
+其他規則：
+- 考考你的題目要和例句不一樣，要畫得出來，而且**答案只能有一種**（例如判斷修辭的題目，不要同時符合類疊和摹寫）。課本例子本身就有兩種可能時，在答案頁註明。
+- 寫腳本時就先規劃作業單：每一項除了課本原句，至少要有 2～3 個畫得出來的情境（影片例句＋考考你題目），作業單會直接用這些畫面。
+- 老師的檔案常帶有 IVS 異體選擇碼（注音字型用的隱形字元），一律先刪掉。
+- 課本例句如果不適合資源班學生（例如談戀愛、海關查緝這種大人世界的內容），換成生活例句，並在交 SRT 時告訴老師換了哪幾句。
+- SRT 語速約每秒 3.4 字，#PAUSE 留 5.5 秒。**預設拆成三段 SRT**：①開場＋前半教學 ②後半教學 ③複習＋考考你＋結尾。每段控制在 2.5 分鐘以內，因為配音工具常在 3 分半左右就斷掉，而且最後一段特別容易斷。檔名用「〈主題〉_1_…srt」。
+- **破音字直接寫注音給配音工具**：容易唸錯的字在 SRT 裡寫成「真(ㄐㄧㄣ)穿」「(ㄐㄧㄠˋ)室」「受得(ㄌㄧㄠˇ)」，配音工具就會唸對。另外保留一份國字版，給 `text.txt` 和網頁字幕用。做法：腳本用 `{J1}` 這類標記寫一次，再同時輸出注音版 SRT 和國字版文字。
+- 旁白不要唸注音符號本身。要教讀音時用同音字，例如「唸一聲，像金子的金」，注音只放在畫面上。
+- 交 SRT 時，用表格列出每一項的畫面構想、考考你題目與答案、作業單規劃，並提醒老師注意容易唸錯的字（破音字）。畫面構想要**一個例句一列**，寫出那一句的誇張動畫跟狀聲詞，讓老師確認每句都有畫面。
+- 如果老師說「直接用 ElevenLabs」：用 creative_generate_speech（eleven_v4，台灣女聲，例如 Yu-Ting）。生成的音檔無法從工作環境下載，要請老師下載後上傳。
+
+## 2. 拿回配音 → 剪輯 → 對時
+1. 用 `ffmpeg` 轉成 16k（給 ASR 用）與 44.1k 單聲道。先對每個檔案跑 ASR，用辨識結果判斷檔案的順序與內容。老師可能會分成好幾個檔上傳。
+2. **逐句對照稿子**。配音工具常見的錯誤有：
+   - 自己編出整段新內容（例如多編三個成語、多一段總結、多一題）
+   - 多唸一句（例如重複「考考你第三題」）
+   - 冒出數字（例如「一百八十二題」「三百四十七」）
+   - 唸到一半就斷掉
+   - 從頭再唸一次整段（第二次通常比較完整，挑唸得對的那次用）
+   - 補錄檔漏唸某一題，或答案唸錯題
+   多出來的部分用 numpy 剪掉。需要時用每 0.05 秒的音量找停頓點，剪在停頓上。缺少的句子做一個補錄 SRT 給老師，先把前面的動畫做起來，作業單也先做好、先傳。
+   如果補錄又缺一小段：能用已經錄好的片段接起來就先接（例如重用「答案是：譬喻！」），把那一題改小或拿掉，先發布網頁，再附一個「可選補錄」SRT 讓老師決定要不要補。
+   ASR 聽不準某些字（「譬喻」常被聽成「地域」，「發人深省」會被聽成「申請」），沒辦法用 ASR 確認讀音時，請老師自己聽那幾句。
+3. 每題考考你，「提示句結束」到「答案是」之間要有約 6.3 秒，不夠就在中間補靜音。接好檔案後再跑一次 ASR。
+4. 寫 `text.txt`（第一行是標題，其餘是不含 #PAUSE 的腳本；如果剪掉了句子，要同步修改這裡的文字）和 `keys.txt`（每行「key 關鍵詞」，依出現順序；關鍵詞會重複時，就多帶幾個前後的字，讓它只出現一次）。執行 `python3 markers.py asr.json voice_edit.wav`。考考你答案的 key 用 `zN_a`，倒數 `zN_cd` 會自動算在答案前 5.9 秒。選項卡出現的時間用 `Math.min(M.zN_q, M.zN_cd)`，因為 `zN_q` 有時會對到比較後面的位置。
+   ffmpeg 一次轉好幾個檔時，迴圈的編號變數要確認有遞增，不然檔案會互相覆蓋。
+5. key 不要叫 `end`（會和音檔結尾衝突）。結尾的「掰掰」常常辨識不到，要用 ASR 時間手動補。
+
+## 3. 場景（照範例寫）
+- `SCENES=[{k,tr,f}]`，結尾一定要有 `SCENES.forEach(s=>s.t0=s.k=='intro'?0:M[s.k])` 和 `CHAPTERS`，**忘了寫，畫面就不會換**。
+- 每個小畫面包含：主角動作＋狀聲詞 `sfxText`＋上方的卡片或題目句。相鄰的場景要用不同的轉場。
+- **版面**：卡片在 y≈92～150；角色腳底在 600～650；字幕在 640～706，其他元素不要低於約 590。意思卡放在 y≈560；如果角色大到 0.9 倍以上，臉會在 450～560，這時意思卡改放上方 y≈190。倒數在右上角；選項卡在 y≈210。說明卡出現後，同一位置的狀聲詞要隱藏，不要疊在一起。雨雲、跳躍高度、考考你徽章都不能蓋到卡片，公布答案後就隱藏徽章。
+- 手臂畫在頭前面。拿東西時，手臂角度用 55～120，物件可以加 `translate` 往外移，不要擋到臉。`extraHead` 的東西（頭髮、頭盔、皇冠）不能蓋住眼睛；帽子類要往下移約 45（`chefHat(45)`、`detHat(45)`、`guardCap` 已內建），不然會浮在頭上。圍巾不要用 extraHead，會蓋住臉。
+- 表情只能用：neutral、happy、laugh、surprised、shock、sad、cry、moved、scared、think、yum、star、puzzled、proud、love、dizzy、munch、angry、teary、talk。其他名字（例如 shy）會變成面無表情。
+- 外婆、奶奶用 `C('sis',{hairCol:'#cfd8dc',shirt:'#8d6e63'})`，不要用 `elderHead`。
+- 預覽出現「SCENES is not defined」時，表示 scenes.js 有語法錯誤，用 `node -e "new Function(require('fs').readFileSync('scenes.js','utf8'))"` 找出是哪一行。
+- 先用估計時間把能做的部分做好。用 Playwright 每隔幾秒截一張圖，拼成 contact sheet 檢查：場景有沒有切換、文字有沒有蓋到頭、圖有沒有出界、物件有沒有遮住臉。
+- 交件前再做一次**例句畫面檢查**：把 text.txt 裡每一句提到例句或例子的旁白列出來，在每句唸到一半的時間截圖。只要那張圖只有文字卡、沒有跟句子對應的誇張畫面，就補上。
+
+## 4. 音效與音樂
+- 照 `tools/sfx.py`：上面的音效庫和下面的 BGM、輸出段不動，**只重寫中間的事件段**。
+- 事件段要包含：轉場音、卡片彈出 pop、標題 ding、記起來 stamp、情境音效（火、風、水、雨、狗叫、相機、笑、哭、拍手……）、倒數每秒一個 tick 加結束 ding、答案 sparkle 加 horn。
+- BGM 是程式合成的歡樂循環（112bpm），氣氛恐怖的段落把音量降低，有人聲時做 ducking。
+- 輸出 `narr`（人聲＋音效）和 `bgm` 兩軌 mp3（128k／96k）。音效比人聲小約 8 dB，BGM 小 10～12 dB。
+
+## 5. 網頁與發布
+- 複製 player.html 成 index.html：改標題、副標，改 script 清單。
+- 用 `python3 -m http.server` 測試：開始按鈕、倍速、段落跳轉、BGM 同步、沒有 pageerror。
+- list_types（沒有適合的類型）→ 看 guide pages → publish_files，發布 index.html、所有 js、narr.mp3、bgm.mp3（音檔用相對路徑，播放器會用 fetch 轉成 blob）。
+- 倒數會跟著播放速度變快或變慢，要跟老師說明：學生需要更多時間時，可以按暫停。
+
+## 6. 作業單（每次都做，依類型見第 1 節表格）
+- 網頁發布後接著做。照範例的 gen.py：`head`（標題、說明、班級姓名座號）、`zy()`（注音直排在字右側）、楷體（npm pack `lxgw-wenkai-tc-webfont`，把 bold css 和 files 複製過來）。
+- 插圖用 pics.js，靜態畫出影片裡的同一批場景，用 viewBox 裁切。**圖上不能出現答案**。選題直接用影片的例句和考考你題目，學生看到圖就想得起來。
+- 第一頁可以放「小幫手／小卡」：圖、名稱、白話意思，可以剪下來當提示卡。最後一頁是教師答案頁，附判斷線索與使用建議。
+- 注音校正：教ㄐㄧㄠ（教人）、得˙ㄉㄜ（得意ㄉㄜˊ、受得了ㄉㄜˊ ㄌㄧㄠˇ）、誰ㄕㄟˊ、湯匙ㄔˊ、以為ㄨㄟˊ、一與不用本調、輕聲（妹妹、弟弟、哥哥、東西、尾巴、什麼、時候、對著、地方、先生、意思、盒子、舒服、眼睛）。這幾課加過的還有：調味ㄊㄧㄠˊ、深省ㄒㄧㄥˇ、乘ㄔㄥˊ、長高ㄓㄤˇ、快樂ㄌㄜˋ、漂漂亮亮、骨頭˙ㄊㄡ、卻ㄑㄩㄝˋ、已ㄧˇ、情不自禁地˙ㄉㄜ、禁止／門禁／違禁ㄐㄧㄣˋ、禁穿／不禁ㄐㄧㄣ、教室／教育／宗教／教練ㄐㄧㄠˋ。每課都要先把句子印出注音檢查，新的破音字加進 `FIX`／`PHRASE`。`PHRASE` 一定要依長度由短到長套用，不然「漂亮」會蓋掉「漂漂亮亮」。
+- PDF 用 Playwright 加 `prefer_css_page_size=True`。**任何元素超出頁寬，整份 PDF 都會被縮小**：標題、說明列、長句子的 `.zy` 要允許換行，grid 用 `minmax(0,1fr)`，圖片給固定高度。每一頁都轉成圖片檢查：注音有沒有蓋到字、格子有沒有超出框、圖有沒有被裁到。
+- 檔名用「〈主題〉_作業單.pdf」，用 SendUserFile 傳送。
+
+## 7. 回覆老師（簡短）
+網頁和作業單都交出後，一次回覆，內容包括：
+- 配音處理：剪掉了什麼、補了幾秒思考時間、影片全長
+- 表格：每一項的動畫和音效（一個例句一列）
+- 考考你的題目與答案
+- 作業單有幾頁、每頁練什麼
+- 限制：紙偶式動作、音效是程式合成的、注音是程式排的（不是ㄅ字嗨注音字型），印之前要檢查
+
+最後主動提供作業單的變化讓老師選（直式排版、部分格子先填好來降低難度、拿掉詞語盒子來提高難度、改成連連看），也提一句可以做成「作業單產生器網頁」，讓老師自己調題數、難度、重新出題。並邀請老師說要調整哪裡。
+
+老師之後說「再更新 skill」時：把這一課新畫的物件和新類型的範例存回專案，再把新學到的規則補進這份 SKILL.md。
+
+## 8. 延伸：作業單產生器網頁
+做成**一個單檔 HTML 網頁 Artifact**（不是 PDF 檔），標題「〈主題〉作業單產生器」。老師打開後可以自己勾題型、調題數和難度、按「重新出題」，再下載 PDF。版面和下載的寫法沿用數學 skill 的「分與合作業單產生器」（https://claude.ai/artifact/TF31mKZtL4e9JJuXziS5Yc ，用 read_artifact 讀來改），內容換成國語。
+
+**1. 先做題庫（國語不能像數學一樣亂數出題）**
+- 在 Python 裡把這一課做成題庫 `BANK`，每題一筆：`{id, type, item(屬於哪個成語/讀音/修辭), pic, parts(句子分段，標出要作答的部分), answer, options, src}`。
+- 題目來源三種：影片例句、考考你題目，再**每一項另外寫 6～10 句新句子**（同樣的句型，生活情境，要用現有物件畫得出來）。題庫至少是一份作業單的 2～3 倍，「重新出題」才會不一樣。`src` 記「影片」或「新題」。
+- 注音在 Python 先算好（用 gen.py 的 `bopo`、`FIX`、`PHRASE`），每個字存成 `[字, 注音]` 放進 JSON，網頁不自己算注音。要作答的字照 `zyt` 的規則藏注音。
+- 新寫的句子要在回覆裡列出來給老師看，並提醒注意破音字。
+
+**2. 網頁版面**
+- 左側設定欄（360px，sticky），右側 A4 **橫式**即時預覽（297×210mm，和 PDF 作業單一樣）。頁面用 HTML＋CSS 排版，注音照 gen.py 的 `.zy/.z/.bp` 樣式。
+- 楷體：用 `pyftsubset` 把 LXGW WenKai TC Bold 只留題庫、標題、說明會用到的字，轉成 woff2，用 base64 嵌進 HTML，網頁才不會缺字或太大。
+- 插圖：把 lib.js、objects.js、objs2～objs7 和這課的 pics.js 一起內嵌，每題依 `pic` 畫 SVG，跟影片同一批插圖。
+- 頁首：標題、班級／姓名／座號（可關）、說明列、頁碼。每頁 4 題（填空、判斷），題目放不下就換頁。
+
+**3. 設定欄**
+- 題型（可複選，依教材類型）：
+  - 短語／句型：看圖填空（彩色格子＋標籤）、換你造句
+  - 修辭：看圖判斷（選項數＝這課教的修辭數）、摹寫再勾感覺
+  - 成語：看圖填空（田字格）、選出正確的成語
+  - 多音字：看圖勾讀音、詞語分類籃子、連連看（句子 ↔ 讀音）
+  - 每一型都可以加：連連看
+- 練哪幾項（chip 複選，例如只練「禁」或只練「乘風破浪、賞心悅目」）。
+- 題數 4～24，題數平均分給勾選的題型和項目。
+- 出題來源：影片題目／新題目／混合。
+- 難度三級：
+  - 簡單：先填好第一個字、詞語盒子沒有干擾選項、提示圖示都開
+  - 標準：照 PDF 作業單的做法
+  - 挑戰：拿掉詞語盒子、多 1～2 個干擾選項
+- 開關：注音、插圖、小幫手頁（第一頁）、附解答頁、不要重複、打亂順序。
+- 改設定就重新出題；只改標題、姓名欄、解答頁時，只重畫不重出題。另有「🔀 重新出題」按鈕。
+- 題庫不夠時，在設定欄顯示「這個項目只有 N 題」，並自動減少題數。
+
+**4. 解答頁**
+- 同一版面，答案用紅字填進格子；勾選題在正確選項打紅勾；分類題把詞寫進正確的籃子。最後附判斷線索和口訣，跟 PDF 作業單的教師頁一樣。
+
+**5. 下載 PDF**
+- html2canvas（cdnjs 1.4.1）把每個 `.page` 轉成 canvas → JPEG（寬 2000px）→ jsPDF（cdnjs 2.5.1）橫式 297×210 `addImage`。
+- `const DL = await window.claude.use('downloads')`；拿不到時把下載按鈕變灰，寫「請在 claude.ai 開啟」。`DL.save({filename, data: blob})`，使用者按拒絕不算錯誤。
+- 發布順序：先 publish_files，再 `declare_capabilities {downloads:{}}`。
+
+**6. 測試**
+- playwright 開網頁，把 cdnjs 的 html2canvas、jspdf 改由本機 npm 套件提供。
+- 每種題型、每個難度、解答頁都截圖檢查：注音有沒有蓋到字、題目有沒有超出頁面、答案對不對、重新出題後真的不一樣。
+- 沙盒沒辦法真的下載，交件時說明請老師試按一次「下載 PDF」。
+
+**7. 交件回覆**
+- 一句話說明網頁可以做什麼。
+- 列出新寫的題目句子，請老師看看有沒有要改。
+- 提醒：注音是程式排的，印之前請檢查；倒數、音效這些只在動畫網頁裡。
+
+---
+
+### 29. project-init-sync
 
 > 檔案：`skills/project-init-sync/SKILL.md`
 
@@ -2436,7 +2752,7 @@ description: 初始化或補齊教學工具專案的工作模式。當使用者�
 
 ---
 
-### 28. sentence-comic-worksheet
+### 30. sentence-comic-worksheet
 
 > 檔案：`skills/sentence-comic-worksheet/SKILL.md`
 
@@ -2532,7 +2848,7 @@ description: "為國小國語課文製作四格漫畫造句學習單：四格串
 
 ---
 
-### 29. shutdown-sync
+### 31. shutdown-sync
 
 > 檔案：`skills/shutdown-sync/SKILL.md`
 
@@ -2583,7 +2899,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 30. skill-catalog-update
+### 32. skill-catalog-update
 
 > 檔案：`skills/skill-catalog-update/SKILL.md`
 
@@ -2673,7 +2989,7 @@ python <本技能資料夾>/scripts/export_skills_full.py --catalog data/skills.
 
 ---
 
-### 31. social-scenario-animated-reader
+### 33. social-scenario-animated-reader
 
 > 檔案：`skills/social-scenario-animated-reader/SKILL.md`
 
@@ -2742,7 +3058,7 @@ description: 社會技巧情境動畫教材：為國小 ADHD、ASD 等特殊需�
 
 ---
 
-### 32. startup-sync
+### 34. startup-sync
 
 > 檔案：`skills/startup-sync/SKILL.md`
 
@@ -2765,7 +3081,7 @@ description: 開啟共享工作日誌並恢復既有專案的工作脈絡。當�
 
 ---
 
-### 33. teacher-ppt-zh-tw
+### 35. teacher-ppt-zh-tw
 
 > 檔案：`skills/teacher-ppt-zh-tw/SKILL.md`
 
@@ -2925,7 +3241,7 @@ description: 為臺灣教學與校務情境製作繁體中文、視覺一致的�
 
 ---
 
-### 34. teaching-html-slides
+### 36. teaching-html-slides
 
 > 檔案：`skills/teaching-html-slides/SKILL.md`
 
@@ -2981,7 +3297,7 @@ Report the generated project path, how to run it, verified presentation behavior
 
 ---
 
-### 35. third-party-software-update
+### 37. third-party-software-update
 
 > 檔案：`skills/third-party-software-update/SKILL.md`
 
@@ -3309,7 +3625,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 
 ---
 
-### 36. vocab-picture-book-web
+### 38. vocab-picture-book-web
 
 > 檔案：`skills/vocab-picture-book-web/SKILL.md`
 
@@ -3430,7 +3746,7 @@ python3 vocab-reader-web/tools/frames.py out/語詞點讀繪本_<課名>.html ch
 
 ---
 
-### 37. vocab-word-cloud-worksheet
+### 39. vocab-word-cloud-worksheet
 
 > 檔案：`skills/vocab-word-cloud-worksheet/SKILL.md`
 
@@ -3497,7 +3813,7 @@ spec.json 欄位：`semester`、`edition`、`lesson`、`lesson_title`、`words`�
 
 ---
 
-### 38. wayground-math-quiz
+### 40. wayground-math-quiz
 
 > 檔案：`skills/wayground-math-quiz/SKILL.md`
 
@@ -3701,7 +4017,7 @@ Do not hand off browser cookies or account secrets. A new agent should start fro
 
 ---
 
-### 39. web-image-gen
+### 41. web-image-gen
 
 > 檔案：`skills/web-image-gen/SKILL.md`
 
@@ -3854,7 +4170,7 @@ no speech bubbles, no signs with words, no watermark. Blank signs, plain book co
 
 ---
 
-### 40. windows-system-optimize
+### 42. windows-system-optimize
 
 > 檔案：`skills/windows-system-optimize/SKILL.md`
 
@@ -4026,7 +4342,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 41. windows-system-update
+### 43. windows-system-update
 
 > 檔案：`skills/windows-system-update/SKILL.md`
 
@@ -4190,7 +4506,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 42. wordwall-activity-creator
+### 44. wordwall-activity-creator
 
 > 檔案：`skills/wordwall-activity-creator/SKILL.md`
 
@@ -4296,7 +4612,7 @@ description: 將教材轉成 Wordwall 互動活動、作業與成績匯出流程
 
 ---
 
-### 43. wrap-up
+### 45. wrap-up
 
 > 檔案：`skills/wrap-up/SKILL.md`
 
@@ -4349,7 +4665,7 @@ description: "將目前任務濃縮成可續作交接摘要。只在使用者明
 
 ---
 
-### 44. yaml-image-deck
+### 46. yaml-image-deck
 
 > 檔案：`skills/yaml-image-deck/SKILL.md`
 
@@ -4443,7 +4759,7 @@ Keep formulas, precise geometry, charts, and numeric evidence native/editable wh
 
 ---
 
-### 45. zhuyin-hanzi-tracing-pdf
+### 47. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -4509,7 +4825,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 46. 共用畫板-主題式漫畫簡報技能
+### 48. 共用畫板-主題式漫畫簡報技能
 
 > 檔案：`skills/共用畫板-主題式漫畫簡報技能/SKILL.md`
 
@@ -4849,7 +5165,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 
 ---
 
-### 47. 共用畫板-國語生字字音字形成語教材專案
+### 49. 共用畫板-國語生字字音字形成語教材專案
 
 > 檔案：`skills/共用畫板-國語生字字音字形成語教材專案/SKILL.md`
 
@@ -5003,7 +5319,7 @@ description: 為國小國語（資源班；學生程度規則：四年級以下�
 
 ---
 
-### 48. 共用畫板-國語課文講解教材專案
+### 50. 共用畫板-國語課文講解教材專案
 
 > 檔案：`skills/共用畫板-國語課文講解教材專案/SKILL.md`
 
@@ -5184,7 +5500,7 @@ description: 為國小國語（資源班；學生程度依 §0.5 規則：四年
 
 ---
 
-### 49. 共用畫板-特需課程設計規劃技能
+### 51. 共用畫板-特需課程設計規劃技能
 
 > 檔案：`skills/共用畫板-特需課程設計規劃技能/SKILL.md`
 
@@ -5281,7 +5597,7 @@ description: 臨時為國小資源班規劃社會技巧、溝通訓練、生活�
 
 ---
 
-### 50. 共用畫板國語學習策略生成技能
+### 52. 共用畫板國語學習策略生成技能
 
 > 檔案：`skills/共用畫板國語學習策略生成技能/SKILL.md`
 
@@ -5373,7 +5689,7 @@ description: 為國小（資源班）做「共用畫板」國語闖關／練習�
 
 ---
 
-### 51. 共用畫板教材生成通則
+### 53. 共用畫板教材生成通則
 
 > 檔案：`skills/共用畫板教材生成通則/SKILL.md`
 
@@ -5491,7 +5807,7 @@ python3 scripts/validate_wbproj.py 專案檔.wbproj.json
 
 ---
 
-### 52. 共用畫板數學學習策略生成技能
+### 54. 共用畫板數學學習策略生成技能
 
 > 檔案：`skills/共用畫板數學學習策略生成技能/SKILL.md`
 
@@ -5565,7 +5881,7 @@ description: 為國小（資源班）做「共用畫板」數學闖關／練習�
 
 ---
 
-### 53. 國小國語期中期末複習學習單生成技能
+### 55. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -5644,7 +5960,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 54. 國小國語生字語詞習寫單技能
+### 56. 國小國語生字語詞習寫單技能
 
 > 檔案：`skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -5713,7 +6029,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 55. 國語生字形近字多音字教材整理
+### 57. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -5976,7 +6292,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 56. 成語造句教材整理
+### 58. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -6207,7 +6523,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 57. 書商題庫分析與轉換
+### 59. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -6249,7 +6565,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 58. 特需溝通訓練互動遊戲題組生成器
+### 60. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -6316,7 +6632,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 59. 特需社會技巧互動遊戲題組生成器
+### 61. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -6388,7 +6704,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 60. 生字形近字習寫及短文選字學習單
+### 62. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -6464,7 +6780,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ## 【Agent 專區】
 
-### 61. context-compact
+### 63. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -6520,7 +6836,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 62. family-pet-sticker-generator-OPENCODE版-v1
+### 64. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -6688,7 +7004,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 63. chengyu-four-panel-comic
+### 65. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -6809,7 +7125,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 64. exam-board-html
+### 66. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -6883,7 +7199,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 65. zhuyin-hanzi-tracing-pdf
+### 67. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -6949,7 +7265,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 66. 國小國語期中期末複習學習單生成技能
+### 68. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -7028,7 +7344,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 67. 國小國語期中期末試卷命題技能
+### 69. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -7227,7 +7543,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 68. 國小國語生字語詞習寫單技能
+### 70. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -7292,7 +7608,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 69. chinese-word-card-data
+### 71. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -7363,7 +7679,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 70. cross-device-worklog
+### 72. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -7420,7 +7736,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 71. idiom-layered-teaching-presentation
+### 73. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -7508,7 +7824,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 72. kahoot-quiz-creator
+### 74. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -7563,7 +7879,7 @@ metadata:
 
 ---
 
-### 73. kahoot-cli
+### 75. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -7648,7 +7964,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 74. shutdown-sync
+### 76. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -7681,7 +7997,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 75. startup-sync
+### 77. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
