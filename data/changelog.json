@@ -589,6 +589,16 @@
         "gsyan-game-filler"
       ],
       "summary": "雄網站遊戲套教材：每課加入雄老師部落格版 PARTDLE 兜一兜、Stroke Quest 字詞解謎、DD Petals 花瓣字（造詞／寫形近字），從 10 款變 14 款。"
+    },
+    {
+      "date": "2026-12-04",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "hanzi-flower-word-worksheet",
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "summary": "新增漢字造詞花朵學習單：花蕊生字、花瓣田字格寫其他字，四種難易度（句子附注音→提示＋句子→提示→句子，後三種無注音），開工先問老師難易度；一課全套學習單加入為第 5 號，原 5–12 號順延為 6–13。"
     }
   ]
 }
