@@ -2,7 +2,7 @@
  "app": "agent-skill-catalog",
  "v": 1,
  "name": "官方版",
- "base": "2026-12-03",
+ "base": "2026-12-02",
  "kw": {},
  "deleted": [],
  "edited": [
@@ -38,7 +38,7 @@
    ],
    "purpose": "用課文生字、詞語與形近字寫一篇生活化短文，把要考的字換成錯字，讓學生當偵探找錯、改正。",
    "when": "上完一課生字後，想讓學生練習分辨形近字、找出錯字時。",
-   "effect": "一頁式可編輯 Word 學習單，含短文與正方形田字格「辦案區」；轉成 PDF 也不跑版。",
+   "effect": "一頁式可編輯 Word 學習單，含短文與田字格「辦案區」。",
    "audience": "國小國語（資源班）學生；教師出題使用",
    "triggers": [
     "錯別字偵探",
@@ -60,11 +60,11 @@
     "correct-hanzi-worksheet"
    ],
    "status": "啟用",
-   "updated": "2026-12-03"
+   "updated": "2026-11-10"
   },
   {
    "id": "correct-hanzi-worksheet",
-   "zh": "填入正確的國字學習單",
+   "zh": "填入正確的國字／語詞學習單",
    "en": "correct-hanzi-worksheet",
    "category": "國語生字與語詞學習單",
    "functions": [
@@ -76,7 +76,7 @@
    ],
    "purpose": "把生字和形近字教材依原本順序做成填空題，學生從選項中選出正確的字或語詞。",
    "when": "有生字、形近字教材（文字、截圖、PDF 或 Word），要做形近字填空練習時；只要抄寫或找錯字時不適用。",
-   "effect": "橫式、可編輯的 Word 填空學習單，題目行距 2 倍，可選逐題或短文格式，題組不拆開。",
+   "effect": "橫式、可編輯的 Word 填空學習單，可選逐題或短文格式，題組不拆開。",
    "audience": "國小國語（資源班）學生；教師出題使用",
    "triggers": [
     "填入正確的國字",
@@ -97,12 +97,10 @@
    ],
    "related": [
     "character-typo-detective-worksheet",
-    "hanzi-similar-polyphone-material",
-    "correct-word-worksheet",
-    "correct-idiom-worksheet"
+    "hanzi-similar-polyphone-material"
    ],
    "status": "啟用",
-   "updated": "2026-12-03"
+   "updated": "2026-11-10"
   },
   {
    "id": "chinese-word-card-data",
@@ -422,7 +420,7 @@
    ],
    "purpose": "把指定成語做成彩色文字雲成語池，加上約 400 字的挖空短文，讓學生選成語填入。",
    "when": "說成語文字雲、或提供成語要做挖空文章時；一般詞語不適用。",
-   "effect": "可編輯的 Word 文字雲學習單（文章行距 2 倍、每格【　　】）。",
+   "effect": "可編輯的 Word 文字雲學習單。",
    "audience": "國小學生；教師出題使用",
    "triggers": [
     "成語文字雲"
@@ -440,11 +438,10 @@
     }
    ],
    "related": [
-    "chengyu-sentence-material",
-    "vocab-word-cloud-worksheet"
+    "chengyu-sentence-material"
    ],
    "status": "啟用",
-   "updated": "2026-12-03"
+   "updated": "2026-11-10"
   },
   {
    "id": "chengyu-sentence-material",
@@ -1725,7 +1722,7 @@
    ],
    "purpose": "依老師指定的範圍從教材庫找出生字與語詞，做成目標生字部分遮蔽、注音部分隱藏、正下方有練習格的學習單，學生寫出完整國字與注音。",
    "when": "老師要某一課（或某學期範圍）的生字躲貓貓學習單時；拿到範圍後會再確認學期、書商、年級、課次、課名、校名與資源班名稱，並讓老師選遮蔽 5 級、挑戰模式、練習列數與格線。",
-   "effect": "A4 直式 PDF（學生版與教師解答版）；題目預設隨機排序、語詞不跨行，注音以語詞整體判讀，多音字不確定時詢問老師；田字格約 19mm；只出 PDF。",
+   "effect": "A4 直式 PDF（學生版與教師解答版）；題目預設隨機排序、語詞不跨行，注音以語詞整體判讀，多音字不確定時詢問老師；只出 PDF。",
    "audience": "國小國語（資源班）學生；教師出題使用",
    "triggers": [
     "生字躲貓貓",
@@ -1750,7 +1747,7 @@
     "correct-hanzi-worksheet"
    ],
    "status": "啟用",
-   "updated": "2026-12-03"
+   "updated": "2026-11-17"
   },
   {
    "id": "hanzi-component-detective-worksheet",
@@ -2648,5 +2645,5 @@
    "updated": "2026-12-03"
   }
  ],
- "savedAt": "2026-12-03T06:34:19.015Z"
+ "savedAt": "2026-12-04T01:40:00.970Z"
 }
