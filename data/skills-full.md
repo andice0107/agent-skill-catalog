@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：db76480260b8b47b7eb45d530b24d3949536b126
-- 產生時間：2026-12-04 01:17
+- 來源版本：9802c97daa94d208a111ad27e9948e863bc97170
+- 產生時間：2026-12-04 04:35
 - 目錄技能數：68 筆
 - 全文收錄：74 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -1112,7 +1112,7 @@ description: "依志清國小固定七大項樣版，彙整學生鑑定、評量
 
 ---
 name: gsyan-game-filler
-description: 把老師給的國語教材（生字、語詞、成語、形近字、多音字、同音字、選擇題）套進雄網站 HTML5 FUN 的 10 款現成遊戲（成語賓果、Monster、青蛙過河、籃球、足球、抓鬼、王牌投手、填字、搶救公主、雄筆順），產出可直接開來玩的 HTML。
+description: 把老師給的國語教材（生字、語詞、成語、形近字、多音字、同音字、選擇題）套進雄網站 HTML5 FUN 的 14 款現成遊戲（成語賓果、Monster、青蛙過河、籃球、足球、抓鬼、王牌投手、填字、搶救公主、雄筆順，加上部落格版 PARTDLE 兜一兜、Stroke Quest 字詞解謎、DD Petals 花瓣字造詞／寫形近字），產出可直接開來玩的 HTML。
 ---
 
 # 雄網站遊戲套教材（通用版，Claude／opencode／其他 agent 都能用）
@@ -1121,7 +1121,7 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
 
 **原則：不改雄老師的遊戲玩法，只換題目。** 每款遊戲都用雄老師「烘焙機」自己的官方題庫範本（`templates/`），只把題目那一段換掉，再用雄老師部落格嵌入遊戲的同一種方式包成 HTML。
 
-**不依賴雄網站**（老師 2026-12-04 決定）：遊戲程式用我們自己的備份副本 `engine/`（10 款遊戲資料夾＋改過路徑的 `html5_fun_embeded.js`），HTML 用相對路徑 `../engine/` 載入。雄網站關掉也能玩。唯一外部連線：填字遊戲會向 g0v.github.io 抓筆畫資料。
+**不依賴雄網站**（老師 2026-12-04 決定）：遊戲程式用我們自己的備份副本 `engine/`（10 款遊戲資料夾＋改過路徑的 `html5_fun_embeded.js`，以及部落格版遊戲 `html5_partdle/`、`html5_strokequest/`、`html5_ddpetals/`），HTML 用相對路徑 `../engine/` 載入。雄網站關掉也能玩。外部連線：填字、PARTDLE 向 g0v.github.io 抓筆畫資料；Stroke Quest 向 Google 試算表抓筆畫資料（老師的題目不上網）。
 
 這份說明只用到：讀檔、寫檔、執行 `node`。不依賴任何特定 agent 的工具。
 
@@ -1131,8 +1131,10 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
 ## 資料夾
 | 位置 | 用途 |
 | --- | --- |
-| `skill/build.js` | 產生器：題庫(.txt) → 10 款遊戲 HTML ＋ 每課目錄 ＋ 總目錄（--home） |
-| `skill/templates/` | 雄老師官方題庫範本（從原始碼 `editor/templates/` 與 `html5_crossword/crossword_set.js` 複製，去掉 BOM）。**不要改。** |
+| `skill/build.js` | 產生器：題庫(.txt) → 14 款遊戲 HTML ＋ 每課目錄 ＋ 總目錄（--home） |
+| `skill/gsyan-shim.js` | 部落格版遊戲（PARTDLE、Stroke Quest）的轉接：遊戲向 Google 試算表要題目時，直接交給本課語詞；部件／拼音資料改讀 `engine/html5_partdle/`。build.js 會把它內嵌進頁面 |
+| `skill/setup-panel.js` | 每款遊戲進去前的「遊戲設定」頁與 🏠／⚙️ 按鈕；頁面有 `window.WG_LAUNCH` 時，按開始就交給它啟動（部落格版遊戲用） |
+| `skill/templates/` | 雄老師官方題庫範本（從原始碼 `editor/templates/` 與 `html5_crossword/crossword_set.js` 複製，去掉 BOM）。**不要改。** `partdle-body.html`、`strokequest-body.html` 是從部落格文章抄下的遊戲畫面 HTML |
 | `題庫/` | 每課一個 `.txt`，命名：`康軒1上_第1課_拍拍手.txt` |
 | `輸出/<題庫名>/` | 產生的遊戲 |
 | 自動注音 | 借用 `../國語遊戲工具/skill/core.js` 與 `zhuyin-dict.json`（教育部字典）。找不到就用 `--dict 資料夾` 指定 |
@@ -1194,7 +1196,7 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
 - 例句裡一定要出現那個語詞本身（才能挖空）。
 - 欄位用 `##` 分隔；一行一題。
 
-## 10 款遊戲用到哪些教材
+## 14 款遊戲用到哪些教材
 | # | 遊戲 | 雄網站模組 | 用的題庫範本 | 需要的教材 |
 | --- | --- | --- | --- | --- |
 | 01 | 成語賓果 | bingo | bingo-q-set-3（成語四欄：詞##注音##解釋##例句） | 語詞＋成語 ≥8 個；≥16 個自動變 4×4 |
@@ -1207,6 +1209,12 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
 | 08 | 填字遊戲 | crossword | crossword_set.js（詞##解釋，一組一組） | 有共同字的語詞（如 上面／下面）。build.js 會用 engine 的 crossword_generator.js 實際試排（模擬 40 次開局），排不進的詞自動略過、產生時列出清單，避免遊戲出現「抱歉!這些無法做成字謎」（老師 2026-12-04 規定：所有課次都要這樣） |
 | 09 | 搶救公主 | shark | shark-q-set-1（4 選項、每局 10 題） | 同上 |
 | 10 | 雄筆順 | stroke_parts | 不用題庫，網址帶 `?words=生字` | @生字 |
+| 11 | PARTDLE 兜一兜 | 部落格 html5-fun-partdle | 不用範本；gsyan-shim 把語詞假裝成試算表回覆 | 兩個字以上的語詞 |
+| 12 | Stroke Quest 字詞解謎 | 部落格 p/stroke-quest | 不用範本；替換 `fetchQuestionFromeSheet` 回傳本課題目（最多 50 題） | 語詞；提示用解釋，沒有就用例句（答案挖空成＿＿），再沒有就寫「本課語詞」 |
+| 13 | DD Petals 花瓣字：造詞 | 部落格 2025/07/ddpetals | 不用題庫，`engine/html5_ddpetals/dd-petals.html?words=生字`（外框頁用 iframe 開） | @生字 |
+| 14 | DD Petals 花瓣字：寫形近字 | 同上 | `?radical=生字` | @生字 |
+
+部落格版遊戲的程式原封不動從文章抄進 `engine/`（含 Blogger 的 `&#…;` 字元也不改），只靠 gsyan-shim 與 WG_LAUNCH 換題目。Stroke Quest 頁面標題不可含「字詞」「解謎」，否則原程式會自己開始、跳過設定頁。
 
 四選一的題目由產生器自動出：「『解釋』是哪一個語詞？」、例句挖空選詞，再加上【選擇題】。
 
