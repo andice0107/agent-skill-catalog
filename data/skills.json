@@ -2194,6 +2194,50 @@
       "updated": "2026-11-21"
     },
     {
+      "id": "social-scenario-story-video",
+      "zh": "社會技巧情境動畫影片",
+      "en": "social-scenario-story-video",
+      "functions": [
+        "有旁白的情境動畫影片",
+        "不好做法→倒帶→好做法三步驟",
+        "考考你倒數",
+        "可跳段調速的單檔網頁"
+      ],
+      "scenarios": [
+        "社會技巧教學",
+        "情緒與衝動調節",
+        "人際互動",
+        "資源班個別化教學"
+      ],
+      "purpose": "把社會技巧情境做成有旁白、有劇情的卡通小劇場影片：情境發生、停下來想、不好的做法、倒帶、好的做法三步驟、記起來、考考你。",
+      "when": "老師要給 ADHD、ASD 等學生看「一路播下去」的社會技巧影片時；可貼主題與腳本，或只給主題由 agent 先寫腳本確認。開始前問完學生程度、情境數、考考你、配音方式（老師配音工具或 Mac 內建語音）與存放位置。",
+      "effect": "單檔動畫影片網頁（滿版，可離線播放），放 project-files 與私帳 Drive。",
+      "triggers": [
+        "社會技巧影片",
+        "社會技巧情境動畫影片",
+        "情境劇動畫",
+        "社會技巧小劇場"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "social-scenario-story-video",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "phrase-pattern-animation-web",
+        "guoyu-phrase-pattern-animation",
+        "social-scenario-animated-reader",
+        "special-education-social-skills-interactive-generator"
+      ],
+      "notes": "引擎沿用陳東甫老師的 phrase-pattern-animation-web，不修改；與「社會技巧情境動畫教材」（點讀＋題型＋作業單）分工，可接力使用。",
+      "category": "特教：社會技巧、溝通訓練與 IEP",
+      "audience": "國小特殊需求學生（ADHD、ASD、情緒困擾等）；教師製作教材使用",
+      "status": "啟用",
+      "updated": "2026-12-04"
+    },
+    {
       "id": "animate",
       "zh": "程式化動畫短片（animate）",
       "en": "animate",
@@ -2851,7 +2895,7 @@
         "phrase-pattern-animation-web",
         "chengyu-four-panel-comic"
       ],
-      "notes": "引擎沿用陳東甫老師的 phrase-pattern-animation-web，不複製、不修改；Mac 內建語音配音流程尚未實測。",
+      "notes": "引擎沿用陳東甫老師的 phrase-pattern-animation-web，不複製、不修改；Mac 內建語音配音已於六上第十課成語影片實測成功。",
       "category": "國語生字與語詞學習單",
       "audience": "國小國語（資源班）學生；教師製作教材使用",
       "status": "啟用",
