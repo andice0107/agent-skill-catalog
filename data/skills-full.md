@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：8ce381d5de0dde083b86cba7a0d2b3c7f9205bb5
-- 產生時間：2026-12-03 18:44
+- 來源版本：db76480260b8b47b7eb45d530b24d3949536b126
+- 產生時間：2026-12-04 01:17
 - 目錄技能數：68 筆
 - 全文收錄：74 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -1204,7 +1204,7 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
 | 05 | 足球高手 | football | 同上（football-q-set-4 / -1） | 同上 |
 | 06 | 抓鬼特攻隊 | ghost | ghost-q-set-1 四選一 | 語詞解釋、例句、選擇題 |
 | 07 | 王牌投手 | baseball | baseball-q-set-1（改成 4 個選項） | 同上 |
-| 08 | 填字遊戲 | crossword | crossword_set.js（詞##解釋，一組一組） | 有共同字的語詞（如 上面／下面） |
+| 08 | 填字遊戲 | crossword | crossword_set.js（詞##解釋，一組一組） | 有共同字的語詞（如 上面／下面）。build.js 會用 engine 的 crossword_generator.js 實際試排（模擬 40 次開局），排不進的詞自動略過、產生時列出清單，避免遊戲出現「抱歉!這些無法做成字謎」（老師 2026-12-04 規定：所有課次都要這樣） |
 | 09 | 搶救公主 | shark | shark-q-set-1（4 選項、每局 10 題） | 同上 |
 | 10 | 雄筆順 | stroke_parts | 不用題庫，網址帶 `?words=生字` | @生字 |
 

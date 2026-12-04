@@ -571,6 +571,15 @@
         "gsyan-game-filler"
       ],
       "summary": "新增「雄網站遊戲套教材」：國語教材套進雄網站 HTML5 FUN 10 款遊戲，含遊戲設定頁與學期／年級分類。"
+    },
+    {
+      "date": "2026-12-04",
+      "agent": "claude-cloud-teaching-tools",
+      "action": "更新",
+      "skills": [
+        "gsyan-game-filler"
+      ],
+      "summary": "雄網站遊戲套教材：填字遊戲出題前先實際試排，排不進的語詞自動略過，避免出現「無法做成字謎」。"
     }
   ]
 }
