@@ -628,6 +628,15 @@
         "interactive-teaching-video"
       ],
       "summary": "新增互動網頁教學影片技能（國語＋數學通用，參考陳東甫老師的做法，有旁白、字幕、音樂、音效）。"
+    },
+    {
+      "date": "2026-12-05",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "social-scenario-story-video"
+      ],
+      "summary": "社會技巧情境動畫影片擴充為三個特需領域（社會技巧／溝通訓練／生活管理），發動時先問領域；保留使用者改過的產出欄。"
     }
   ]
 }
