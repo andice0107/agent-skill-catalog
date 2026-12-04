@@ -9,7 +9,8 @@
   "guoyu-writing-practice-sheet",
   "zhuyin-hanzi-tracing-pdf",
   "hanzi-trio-worksheet",
-  "guoyu-review-worksheet"
+  "guoyu-review-worksheet",
+  "social-scenario-story-video"
  ],
  "categories": [
   "國語生字與語詞學習單",
@@ -2855,7 +2856,7 @@
    ],
    "purpose": "把社會技巧情境做成有旁白、有劇情的卡通小劇場影片：情境發生、停下來想、不好的做法、倒帶、好的做法三步驟、記起來、考考你。",
    "when": "老師要給 ADHD、ASD 等學生看「一路播下去」的社會技巧影片時；可貼主題與腳本，或只給主題由 agent 先寫腳本確認。開始前問完學生程度、情境數、考考你、配音方式（老師配音工具或 Mac 內建語音）與存放位置。",
-   "effect": "單檔動畫影片網頁（滿版，可離線播放），放 project-files 與私帳 Drive。",
+   "effect": "單檔動畫影片網頁html（滿版，可離線播放），放 project-files 與私帳 Drive。",
    "triggers": [
     "社會技巧影片",
     "社會技巧情境動畫影片",
@@ -2879,8 +2880,8 @@
    "category": "特教：社會技巧、溝通訓練與 IEP",
    "audience": "國小特殊需求學生（ADHD、ASD、情緒困擾等）；教師製作教材使用",
    "status": "啟用",
-   "updated": "2026-12-04"
+   "updated": "2026-12-05"
   }
  ],
- "savedAt": "2026-12-04T16:07:49.203Z"
+ "savedAt": "2026-12-04T18:49:43.732Z"
 }
