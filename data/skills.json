@@ -2760,6 +2760,102 @@
       "status": "啟用",
       "notes": "2026-12-04 建立，已做康軒一上第1～6課；填字遊戲排不進的詞自動略過（2026-12-04 老師規定，所有課次適用）；同日加入部落格版 PARTDLE、Stroke Quest、DD Petals 花瓣字，每課變 14 款。iPad 實機尚未測試。工作 repo 為 word-games（GitHub Pages）。",
       "updated": "2026-12-04"
+    },
+    {
+      "id": "phrase-pattern-animation-web",
+      "zh": "國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師）",
+      "en": "phrase-pattern-animation-web",
+      "functions": [
+        "SVG 動畫網頁",
+        "大頭角色誇張動畫",
+        "逐字變色字幕",
+        "考考你倒數",
+        "音效與背景音樂",
+        "A4 作業單",
+        "作業單產生器網頁"
+      ],
+      "scenarios": [
+        "成語教學",
+        "句型教學",
+        "修辭教學",
+        "多音字教學",
+        "課文朗讀動畫",
+        "資源班個別化教學"
+      ],
+      "purpose": "老師貼短語、句型、修辭、成語、多音字或課文，先交配音稿（SRT），拿回配音後對時，做成大頭角色誇張動畫、逐字變色字幕、考考你倒數、可調速的互動網頁，並產出 A4 作業單 PDF。",
+      "when": "要為國語的短語、句型、修辭、成語、多音字或整課課文做有聲動畫教材時；需連網安裝套件、語音辨識模型與楷體字型，配音要另外生成。原作者：陳東甫老師。",
+      "effect": "互動動畫網頁（1280×720、6 種轉場、調速、跳段落、音樂開關、全螢幕）＋ A4 橫式作業單 PDF（注音、楷體、同批插圖、教師答案頁）；可再加作業單產生器網頁。",
+      "triggers": [
+        "/phrase-pattern-animation-web",
+        "句型動畫",
+        "修辭動畫",
+        "成語動畫",
+        "多音字動畫",
+        "課文動畫"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "phrase-pattern-animation-web",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "guoyu-phrase-pattern-animation",
+        "chengyu-four-panel-comic",
+        "vocab-picture-book-web"
+      ],
+      "notes": "來源：陳東甫老師分享（2026-12-04 登錄），技能原樣收錄於共用庫；另附的「角色庫」zip 經比對為同程式舊版，未收錄。",
+      "category": "國語生字與語詞學習單",
+      "audience": "國小國語（資源班）學生；教師製作教材使用",
+      "status": "啟用",
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "guoyu-phrase-pattern-animation",
+      "zh": "國語教材動畫網頁（andice調整版）",
+      "en": "guoyu-phrase-pattern-animation",
+      "functions": [
+        "動畫網頁",
+        "考考你倒數",
+        "A4 作業單",
+        "配音方式二選一"
+      ],
+      "scenarios": [
+        "成語教學",
+        "句型教學",
+        "修辭教學",
+        "多音字教學",
+        "課文朗讀動畫",
+        "資源班個別化教學"
+      ],
+      "purpose": "老師貼成語、句型、修辭、短語、多音字或課文資料，先問完設定並確認內容表，再用「國語教材互動動畫網頁（from陳東甫老師）」的引擎做成動畫網頁與學習單。",
+      "when": "老師要做有聲動畫教材時；一開始問完學期、書商、年級、課次、類型、學生程度、學習單、校名班名與配音方式（老師用配音工具，或 Mac 內建台灣中文語音），內容確認後才生成。",
+      "effect": "單檔動畫網頁（滿版）＋ A4 學習單 PDF（抬頭有校名與資源班，注音輕聲˙在注音正上方）。",
+      "triggers": [
+        "成語動畫",
+        "句型動畫",
+        "修辭動畫",
+        "多音字動畫",
+        "課文動畫",
+        "國語教材動畫"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "guoyu-phrase-pattern-animation",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "phrase-pattern-animation-web",
+        "chengyu-four-panel-comic"
+      ],
+      "notes": "引擎沿用陳東甫老師的 phrase-pattern-animation-web，不複製、不修改；Mac 內建語音配音流程尚未實測。",
+      "category": "國語生字與語詞學習單",
+      "audience": "國小國語（資源班）學生；教師製作教材使用",
+      "status": "啟用",
+      "updated": "2026-12-04"
     }
   ]
 }

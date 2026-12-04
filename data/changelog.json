@@ -599,6 +599,16 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "新增漢字造詞花朵學習單：花蕊生字、花瓣田字格寫其他字，四種難易度（句子附注音→提示＋句子→提示→句子，後三種無注音），開工先問老師難易度；一課全套學習單加入為第 5 號，原 5–12 號順延為 6–13。"
+    },
+    {
+      "date": "2026-12-04",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "phrase-pattern-animation-web",
+        "guoyu-phrase-pattern-animation"
+      ],
+      "summary": "新增陳東甫老師的國語教材互動動畫網頁技能（原樣收錄）與 andice 調整版入口（先問完設定、配音二選一、滿版、輕聲˙規則）。"
     }
   ]
 }
