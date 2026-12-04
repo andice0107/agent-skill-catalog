@@ -619,6 +619,15 @@
         "guoyu-phrase-pattern-animation"
       ],
       "summary": "新增社會技巧情境動畫影片（有旁白的情境小劇場）；國語教材動畫網頁註記 Mac 配音已實測。"
+    },
+    {
+      "date": "2026-12-04",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "interactive-teaching-video"
+      ],
+      "summary": "新增互動網頁教學影片技能（國語＋數學通用，參考陳東甫老師的做法，有旁白、字幕、音樂、音效）。"
     }
   ]
 }
