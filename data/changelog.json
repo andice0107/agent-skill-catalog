@@ -646,6 +646,16 @@
         "math-simplified-worksheet"
       ],
       "summary": "新增「米克師的數學簡化學習單」（米克師老師分享）：國中特教數學教材簡化成 A4 雙模式互動 HTML 學習單（列印版＋大屏互動版，適性褪除鷹架 4～5 階）；由 Gemini 版搬到共用庫。"
+    },
+    {
+      "date": "2026-12-06",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "hanzi-similar-mindmap-worksheet",
+        "guoyu-lesson-worksheet-bundle"
+      ],
+      "summary": "新增「形近字心智圖學習單」（由老師的 Gemini Canvas 形近字心智圖產生器改寫）：A4 橫式，一個生字一頁，字根圓圈＋形近字字卡、挖空例句與黑白插圖；排入一課全套學習單第 04 號，後面序號順延。"
     }
   ]
 }
