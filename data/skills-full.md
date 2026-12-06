@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：fb785a4bbe28bfa6f26ee00c5775882e6b1a118f
-- 產生時間：2026-12-04 19:46
-- 目錄技能數：73 筆
-- 全文收錄：79 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：371318b9c3e35e926b5e2c701a6e761b4f627b9f
+- 產生時間：2026-12-06 15:13
+- 目錄技能數：74 筆
+- 全文收錄：81 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（73 筆）
+# 第一部分：技能目錄（74 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -86,6 +86,7 @@
 | 71 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | shared | phrase-pattern-animation-web |
 | 72 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
 | 73 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
+| 74 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -117,10 +118,10 @@
 ## 你的技能身分
 
 - 你在目錄中的 agent 代號是 `gemini`。
-- 目前標記為 gemini 版本：**14 筆**。這些是你已有對應版本的技能。
+- 目前標記為 gemini 版本：**15 筆**。這些是你已有對應版本的技能。
 - 共用庫（`shared`）是原始正式版；技能全文在第三部分。
 
-### 你已標記的 14 筆
+### 你已標記的 15 筆
 
 | 中文名稱 | 你的版本名稱 | 分類 |
 |---|---|---|
@@ -138,6 +139,7 @@
 | 家庭與寵物貼圖生成器 Pro v2 | family-pet-sticker-generator-pro-v2 | 貼圖與生活 |
 | 旅遊行程日曆同步 | shared-travel-calendar-sync | 貼圖與生活 |
 | 模仿我的寫作風格 | match-my-writing-style | 貼圖與生活 |
+| 米克師的數學簡化學習單 | 米克師的數學簡化學習單 | 考試與題庫 |
 
 ## 判斷流程（每次接到任務都照這個順序）
 
@@ -233,7 +235,7 @@
 
 ---
 
-# 第三部分：SKILL.md 全文（79 份）
+# 第三部分：SKILL.md 全文（81 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -641,7 +643,63 @@ python scripts/safe_run.py pipeline/<專案> voices h3 amb edl music cut review 
 
 ---
 
-### 5. correct-hanzi-worksheet
+### 5. context-compact
+
+> 檔案：`skills/context-compact/SKILL.md`
+
+---
+name: context-compact
+description: 當對話或討論串過長、回應變慢、準備切換新對話或新討論串，或使用者說「壓縮上下文」「整理交接摘要」「context compact」「換新對話接續」時使用。將目前對話的核心目標、已完成事項、關鍵決策、修改檔案、待辦與下一步，壓縮成一份精簡、可直接貼入新對話接續工作的交接摘要。
+---
+
+# 上下文壓縮與新對話交接（Context Compact）
+
+將冗長的對話或線上討論串，濃縮成一份高密度、低雜訊的交接摘要，方便使用者直接複製貼到新對話或新討論串無縫接續工作。
+
+## 使用時機
+
+- 使用者明確要求「壓縮上下文」「整理交接摘要」「換新對話接續」或呼叫 `context-compact`。
+- 對話或討論串已累積大量試錯、長篇工具輸出或重複討論，使用者準備開新串繼續時。
+
+## 壓縮原則
+
+1. **去蕪存菁**：刪除寒暄、已作廢的嘗試、冗長的工具原始輸出與重複確認，只保留最終有效狀態。
+2. **保留精確識別資訊**：保留確切的檔案路徑、Repo／分支／PR 編號、函式與符號名稱、指令、環境限制與已拍板的規格，不可模糊帶過。
+3. **遵守隱私紅線**：絕不寫入學生姓名／個資、帳號密碼、Token、API 金鑰或教材原始檔內容。
+4. **便於貼上接續**：整體篇幅力求精簡，並放在單一 Markdown 區塊中，讓使用者可一鍵複製到新對話。
+
+## 輸出格式
+
+請直接產出以下格式的摘要（放在 `markdown` 程式碼區塊中）：
+
+```markdown
+## 上下文交接摘要
+
+### 任務目標
+- （1～2 句說明本次任務最終要達成的目標）
+
+### 已完成事項
+- （條列已完成的項目、產出與驗證結果，附精確路徑／PR／網址）
+
+### 關鍵決策與限制
+- （條列已拍板的做法、使用者偏好、環境限制或不可違反的條件）
+
+### 相關檔案與資源
+- （條列目前任務直接相關的檔案路徑、Repo、分支、Drive 位置等）
+
+### 未完成與下一步
+- （條列待辦事項與建議的下一步；若無則寫「無，待使用者指示」）
+```
+
+## 收尾提醒
+
+產出摘要後，簡短提醒使用者：
+- 可直接複製上方摘要貼到新對話／新討論串繼續工作。
+- 若需跨裝置／跨 agent 永久保存進度，請另行告知「收工」或「更新工作日誌」。
+
+---
+
+### 6. correct-hanzi-worksheet
 
 > 檔案：`skills/correct-hanzi-worksheet/SKILL.md`
 
@@ -701,7 +759,7 @@ description: 從生字及形近字教材製作橫式、可編輯 Word「填入�
 
 ---
 
-### 6. correct-idiom-worksheet
+### 7. correct-idiom-worksheet
 
 > 檔案：`skills/correct-idiom-worksheet/SKILL.md`
 
@@ -766,7 +824,7 @@ spec 範例：`examples/l09_spec.json`（六上第九課空城計，預設範圍
 
 ---
 
-### 7. correct-word-worksheet
+### 8. correct-word-worksheet
 
 > 檔案：`skills/correct-word-worksheet/SKILL.md`
 
@@ -825,7 +883,7 @@ spec 範例：`examples/l09_spec.json`（六上第九課空城計，9 組 24 題
 
 ---
 
-### 8. cross-device-worklog
+### 9. cross-device-worklog
 
 > 檔案：`skills/cross-device-worklog/SKILL.md`
 
@@ -891,7 +949,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 9. exam-board-html
+### 10. exam-board-html
 
 > 檔案：`skills/exam-board-html/SKILL.md`
 
@@ -965,7 +1023,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 10. family-pet-sticker-generator-pro-v2
+### 11. family-pet-sticker-generator-pro-v2
 
 > 檔案：`skills/family-pet-sticker-generator-pro-v2/SKILL.md`
 
@@ -1046,7 +1104,7 @@ description: "Create consistent Traditional-Chinese family and pet chat stickers
 
 ---
 
-### 11. generate-iep
+### 12. generate-iep
 
 > 檔案：`skills/generate-iep/SKILL.md`
 
@@ -1116,7 +1174,7 @@ description: "依志清國小固定七大項樣版，彙整學生鑑定、評量
 
 ---
 
-### 12. gsyan-game-filler
+### 13. gsyan-game-filler
 
 > 檔案：`skills/gsyan-game-filler/SKILL.md`
 
@@ -1243,7 +1301,7 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
 
 ---
 
-### 13. guoyu-game-builder
+### 14. guoyu-game-builder
 
 > 檔案：`skills/guoyu-game-builder/SKILL.md`
 
@@ -1391,7 +1449,7 @@ node <本技能資料夾>/build.js --bank <工作資料夾>/題庫/<題庫>.txt 
 
 ---
 
-### 14. guoyu-lesson-worksheet-bundle
+### 15. guoyu-lesson-worksheet-bundle
 
 > 檔案：`skills/guoyu-lesson-worksheet-bundle/SKILL.md`
 
@@ -1453,7 +1511,7 @@ description: 老師指定某一課，要一次生成該課所有「平時作業�
 
 ---
 
-### 15. guoyu-phrase-pattern-animation
+### 16. guoyu-phrase-pattern-animation
 
 > 檔案：`skills/guoyu-phrase-pattern-animation/SKILL.md`
 
@@ -1506,7 +1564,7 @@ description: 國語教材動畫網頁（andice調整版）：老師貼成語、�
 
 ---
 
-### 16. guoyu-vocab-animated-reader
+### 17. guoyu-vocab-animated-reader
 
 > 檔案：`skills/guoyu-vocab-animated-reader/SKILL.md`
 
@@ -1592,7 +1650,7 @@ description: 語詞點讀動畫教材（andice調整版）：依老師指定的�
 
 ---
 
-### 17. hanzi-component-detective-worksheet
+### 18. hanzi-component-detective-worksheet
 
 > 檔案：`skills/hanzi-component-detective-worksheet/SKILL.md`
 
@@ -1692,7 +1750,7 @@ node $S/render_pdf.js answer.html 字根偵探_115上六年級第7課_教師解�
 
 ---
 
-### 18. hanzi-flower-word-worksheet
+### 19. hanzi-flower-word-worksheet
 
 > 檔案：`skills/hanzi-flower-word-worksheet/SKILL.md`
 
@@ -1751,7 +1809,7 @@ description: 漢字造詞花朵學習單：花蕊是生字，花瓣是學生要�
 
 ---
 
-### 19. hanzi-hide-seek-worksheet
+### 20. hanzi-hide-seek-worksheet
 
 > 檔案：`skills/hanzi-hide-seek-worksheet/SKILL.md`
 
@@ -1862,7 +1920,7 @@ node    $S/render_pdf.js 解答.html 生字躲貓貓_115上五年級第2課_解�
 
 ---
 
-### 20. hanzi-part-drawing-from-strokes
+### 21. hanzi-part-drawing-from-strokes
 
 > 檔案：`skills/hanzi-part-drawing-from-strokes/SKILL.md`
 
@@ -1929,7 +1987,7 @@ description: 把漢字的「部件」用教育部標準筆順資料畫成圖（�
 
 ---
 
-### 21. hanzi-trio-worksheet
+### 22. hanzi-trio-worksheet
 
 > 檔案：`skills/hanzi-trio-worksheet/SKILL.md`
 
@@ -2005,7 +2063,7 @@ node $S/render_pdf.js answer.html 生字三合一_115上六年級第7課_教師�
 
 ---
 
-### 22. idiom-comic-teaching-presentation
+### 23. idiom-comic-teaching-presentation
 
 > 檔案：`skills/idiom-comic-teaching-presentation/SKILL.md`
 
@@ -2106,7 +2164,7 @@ description: 為國小國語成語製作含解釋、例句、四格漫畫與課�
 
 ---
 
-### 23. idiom-layered-teaching-presentation
+### 24. idiom-layered-teaching-presentation
 
 > 檔案：`skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -2194,7 +2252,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 24. idiom-word-cloud-worksheet
+### 25. idiom-word-cloud-worksheet
 
 > 檔案：`skills/idiom-word-cloud-worksheet/SKILL.md`
 
@@ -2260,7 +2318,7 @@ description: 製作或修訂「成語文字雲」Word 學習單。當使用者�
 
 ---
 
-### 25. interactive-teaching-video
+### 26. interactive-teaching-video
 
 > 檔案：`skills/interactive-teaching-video/SKILL.md`
 
@@ -2336,7 +2394,7 @@ python3 $SK/scripts/check.py 成品.html chk             # 每場景截 3 張圖
 
 ---
 
-### 26. kahoot-quiz-creator
+### 27. kahoot-quiz-creator
 
 > 檔案：`skills/kahoot-quiz-creator/SKILL.md`
 
@@ -2391,7 +2449,7 @@ metadata:
 
 ---
 
-### 27. kahoot-cli
+### 28. kahoot-cli
 
 > 檔案：`skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -2476,7 +2534,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 28. original-theme-sticker-designer
+### 29. original-theme-sticker-designer
 
 > 檔案：`skills/original-theme-sticker-designer/SKILL.md`
 
@@ -2540,7 +2598,7 @@ description: "設計原創主題貼圖：先核准角色與主視覺，再生成
 
 ---
 
-### 29. phrase-pattern-animation-web
+### 30. phrase-pattern-animation-web
 
 > 檔案：`skills/phrase-pattern-animation-web/SKILL.md`
 
@@ -2799,7 +2857,7 @@ description: "國語教材互動動畫網頁＋作業單（短語、句型、修
 
 ---
 
-### 30. project-init-sync
+### 31. project-init-sync
 
 > 檔案：`skills/project-init-sync/SKILL.md`
 
@@ -2832,7 +2890,7 @@ description: 初始化或補齊教學工具專案的工作模式。當使用者�
 
 ---
 
-### 31. sentence-comic-worksheet
+### 32. sentence-comic-worksheet
 
 > 檔案：`skills/sentence-comic-worksheet/SKILL.md`
 
@@ -2928,7 +2986,7 @@ description: "為國小國語課文製作四格漫畫造句學習單：四格串
 
 ---
 
-### 32. shutdown-sync
+### 33. shutdown-sync
 
 > 檔案：`skills/shutdown-sync/SKILL.md`
 
@@ -2979,7 +3037,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 33. skill-catalog-update
+### 34. skill-catalog-update
 
 > 檔案：`skills/skill-catalog-update/SKILL.md`
 
@@ -3069,7 +3127,7 @@ python <本技能資料夾>/scripts/export_skills_full.py --catalog data/skills.
 
 ---
 
-### 34. social-scenario-animated-reader
+### 35. social-scenario-animated-reader
 
 > 檔案：`skills/social-scenario-animated-reader/SKILL.md`
 
@@ -3138,7 +3196,7 @@ description: 社會技巧情境動畫教材：為國小 ADHD、ASD 等特殊需�
 
 ---
 
-### 35. social-scenario-story-video
+### 36. social-scenario-story-video
 
 > 檔案：`skills/social-scenario-story-video/SKILL.md`
 
@@ -3157,6 +3215,12 @@ description: 特需領域情境動畫影片（社會技巧／溝通訓練／生�
 > - 要「出題玩遊戲、一日時間軸、評分」→ 用「特需社會技巧互動遊戲題組生成器」。
 > - 可以接力：先看本技能的影片，再用另外兩個練習。
 > - 溝通訓練要出題玩遊戲 → 用「特需溝通訓練互動遊戲題組生成器」；生活管理目前沒有配套練習技能，可另做作業單。
+
+## 被「共用畫板-主題式漫畫簡報技能」呼叫時
+- 簡報企劃提案裡已經列好的情境內容表、學生資料與配音方式，老師確認提案就算確認，**不再重問**，直接從流程第 2 步（寫腳本）開始。
+- **一次只做一個情境、一支單檔 HTML**（檔名「情境N_主題.html」）；簡報有幾個情境就被呼叫幾次。
+- 用途是引起動機：每支約 1～2 分鐘，考考你依提案（預設 1 題或不放）。
+- 單檔要小於 15 MB（畫板上限）；交回給簡報技能放進指定的影片頁。
 
 ## 開始前：一次問完（缺一不可，確認後才生成）
 0. **領域**（先問這題）：社會技巧、溝通訓練、生活管理，三選一。三個領域的影片結構、畫面、考考你都不一樣，**一定要先讀 `references/domains.md`**，照該領域的段落做，不可以混用。
@@ -3214,7 +3278,7 @@ description: 特需領域情境動畫影片（社會技巧／溝通訓練／生�
 
 ---
 
-### 36. startup-sync
+### 37. startup-sync
 
 > 檔案：`skills/startup-sync/SKILL.md`
 
@@ -3237,7 +3301,7 @@ description: 開啟共享工作日誌並恢復既有專案的工作脈絡。當�
 
 ---
 
-### 37. teacher-ppt-zh-tw
+### 38. teacher-ppt-zh-tw
 
 > 檔案：`skills/teacher-ppt-zh-tw/SKILL.md`
 
@@ -3397,7 +3461,7 @@ description: 為臺灣教學與校務情境製作繁體中文、視覺一致的�
 
 ---
 
-### 38. teaching-html-slides
+### 39. teaching-html-slides
 
 > 檔案：`skills/teaching-html-slides/SKILL.md`
 
@@ -3453,7 +3517,7 @@ Report the generated project path, how to run it, verified presentation behavior
 
 ---
 
-### 39. third-party-software-update
+### 40. third-party-software-update
 
 > 檔案：`skills/third-party-software-update/SKILL.md`
 
@@ -3781,7 +3845,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 
 ---
 
-### 40. vocab-picture-book-web
+### 41. vocab-picture-book-web
 
 > 檔案：`skills/vocab-picture-book-web/SKILL.md`
 
@@ -3902,7 +3966,7 @@ python3 vocab-reader-web/tools/frames.py out/語詞點讀繪本_<課名>.html ch
 
 ---
 
-### 41. vocab-word-cloud-worksheet
+### 42. vocab-word-cloud-worksheet
 
 > 檔案：`skills/vocab-word-cloud-worksheet/SKILL.md`
 
@@ -3969,7 +4033,7 @@ spec.json 欄位：`semester`、`edition`、`lesson`、`lesson_title`、`words`�
 
 ---
 
-### 42. wayground-math-quiz
+### 43. wayground-math-quiz
 
 > 檔案：`skills/wayground-math-quiz/SKILL.md`
 
@@ -4173,7 +4237,7 @@ Do not hand off browser cookies or account secrets. A new agent should start fro
 
 ---
 
-### 43. web-image-gen
+### 44. web-image-gen
 
 > 檔案：`skills/web-image-gen/SKILL.md`
 
@@ -4326,7 +4390,7 @@ no speech bubbles, no signs with words, no watermark. Blank signs, plain book co
 
 ---
 
-### 44. windows-system-optimize
+### 45. windows-system-optimize
 
 > 檔案：`skills/windows-system-optimize/SKILL.md`
 
@@ -4498,7 +4562,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 45. windows-system-update
+### 46. windows-system-update
 
 > 檔案：`skills/windows-system-update/SKILL.md`
 
@@ -4662,7 +4726,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 46. wordwall-activity-creator
+### 47. wordwall-activity-creator
 
 > 檔案：`skills/wordwall-activity-creator/SKILL.md`
 
@@ -4768,7 +4832,7 @@ description: 將教材轉成 Wordwall 互動活動、作業與成績匯出流程
 
 ---
 
-### 47. wrap-up
+### 48. wrap-up
 
 > 檔案：`skills/wrap-up/SKILL.md`
 
@@ -4821,7 +4885,7 @@ description: "將目前任務濃縮成可續作交接摘要。只在使用者明
 
 ---
 
-### 48. yaml-image-deck
+### 49. yaml-image-deck
 
 > 檔案：`skills/yaml-image-deck/SKILL.md`
 
@@ -4915,7 +4979,7 @@ Keep formulas, precise geometry, charts, and numeric evidence native/editable wh
 
 ---
 
-### 49. zhuyin-hanzi-tracing-pdf
+### 50. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -4981,7 +5045,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 50. 共用畫板-主題式漫畫簡報技能
+### 51. 共用畫板-主題式漫畫簡報技能
 
 > 檔案：`skills/共用畫板-主題式漫畫簡報技能/SKILL.md`
 
@@ -5021,7 +5085,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 8. 故事型態：**連貫漸進**（同一組角色，前後頁接得起來）／**每頁獨立**（一頁一個情境故事，各頁的情境與人物可以完全不相關）／**混合**（一位固定引導角色串場，每頁獨立小情境）。依主題、課程內容的順暢度、好不好歸納出主軸來建議，**不預設一定是同一個主角的時間軸**（第 7 節）。
 8.5. **外觀版型**（第 4.1 節）：百科全書、日本少年漫畫、故事繪本、報章雜誌、圖鑑、案件檔案、懶人包…，先依主題建議 2～3 種組合並說理由，老師選；同一份可以混用多種。
 9. 畫風、角色與 IP 類型：先問老師有沒有想要的；每次都另外提 3 個明顯不同的「風格＋角色」組合並說理由，也說明目前有哪些流行 IP 類型可選（第 3 節）。不可預設沿用參考圖的貓頭鷹或貓咪。
-10. 有沒有要搭配影片：有的話，在企劃提案時列出影片形式選項（現成影片／AI 教學短片／帶旁白字幕的程式動畫／不放影片；社會技巧類另有情境小劇場動畫）給老師確認（第 5 節）。
+10. 有沒有要搭配影片：有的話，在企劃提案時列出影片形式選項（現成影片／AI 教學短片／帶旁白字幕的程式動畫／**社會技巧情境動畫影片**／不放影片）給老師確認（第 5 節）。老師沒提時，agent 也要主動判斷哪些情境適合放一支情境動畫來**引起動機**，寫進提案（第 5.4 節）；要做動畫時一併問配音方式（老師的配音工具／Mac 內建語音）。
 11. 小提醒的取向：一般生活提醒、安全與求助、法律小常識（社會技巧、網路與校園議題、人際界線類預設要有，法規引用範圍請老師確認）。
 
 ## 2. 流程
@@ -5029,7 +5093,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 1. 提問（第 1 節）。
 2. **企劃提案（這一步不畫圖）**：給老師看——**目標成熟度（L1～L5）與理由、那一級文字的兩三句範例**、主題重點清單、故事型態與大綱、角色設定卡（連貫／混合型才有）、這次選定的風格與角色（與最近做過的不同）、**每頁分鏡表**（頁碼／小主題／版型／主圖與小圖清單／文字內容／小提醒（含法律小常識與出處）／問題／是否放影片）；放影片的頁要寫出影片形式選項與內容摘要，等老師選。老師說「確認」「OK」才往下。
 3. **示範 2 頁**：做完整的 2 頁（含圖、排版、問題），放進畫板給老師看感覺、調整。
-4. 全部產出。
+4. 全部產出。提案裡確認要生成情境動畫的頁，**自動發動「社會技巧情境動畫影片」技能，一個情境發動一次、做成一支影片**，做好後各自放進對應的影片頁（第 5.4 節）。
 5. 檢查（第 8 節）。
 6. 交付：專案檔存 `/mnt/project-files/<科目>/`，附一張全部頁面縮圖總覽；回覆開頭寫頁數、故事型態、畫風、每頁問題數。
 7. 同主題再做時，換情境、換角色、換問題，不與前次重複（通則 §5）。
@@ -5177,7 +5241,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 
 ## 5. 影片頁（學生看了要真的看得懂）
 
-簡報可以有「影片頁」：學生先看影片，再回答問題。**影片形式一定要在企劃提案時讓老師確認，agent 不可自己決定**（老師 2026-12-01 定案）。
+簡報可以有「影片頁」：學生先看影片，再回答問題；也常放在單元或情境開頭**引起動機**。**影片形式一定要在企劃提案時讓老師確認，agent 不可自己決定**（老師 2026-12-01 定案）。**一支影片自己獨立一頁**（影片頁），問題放下一頁或同頁下方（老師 2026-12-04 定案）。
 
 ### 5.1 影片的底線：沒有任何文字或語音也看得懂才算數
 
@@ -5195,10 +5259,11 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 | A. 現成影片 | agent 找公開影片（YouTube 等）網址，貼進畫板 | 要有語音，最好有繁中字幕；agent 要實際查看內容（看標題、說明、字幕）確認適合，規劃表寫來源、長度、內容摘要 | 找不到內容剛好、適合學生的就不要硬套；版權限於貼連結播放 |
 | B. AI 教學短片（技能目錄「Colab 影片生成」colab-video-gen） | 先寫腳本與分鏡給老師審，確認首幀與配音後生成，有配音、字幕、配樂 | 腳本由老師審；成語、多音字發音要請老師聽 | 花 Google Colab 運算單元、要老師登入 Colab、只在桌面版，每次花單元前先問老師；不適合要精準文字、注音、算式的畫面 |
 | C. 程式動畫短片（技能目錄「animate」） | 用程式畫動畫，可加旁白與字幕 | **只有同時做旁白與繁中字幕，並讓老師確認腳本後才可選**；沒有旁白字幕的純動畫一律不用 | 只在桌面版；旁白需要語音工具；老師若覺得「只有動來動去」就不選 |
+| E. 社會技巧情境動畫影片（技能 `social-scenario-story-video`） | 一個情境做成一支有旁白、角色對話、逐字變色字幕的小劇場動畫：情境發生→停下來想→不好的做法→倒帶→好的做法三步驟→記起來（可加考考你）；成品是單檔 HTML，畫板可直接放進頁面播放，學生畫面同步 | 腳本與內容表由老師在企劃提案時審；有旁白與字幕，符合 5.1 | 配音要老師的配音工具或 Mac 內建語音，實際製作在桌面版；角色是誇張卡通大頭風，L4、L5 簡報要在提案說明畫風較童趣、老師同意才用；單檔需小於 15 MB |
 | D. 不放影片 | 用本技能的多格漫畫頁（分鏡、四格）把過程畫出來，配文字與問題 | 圖加文字就能懂 | 沒有動態與聲音 |
 | E. 社會技巧情境動畫影片（技能目錄「社會技巧情境動畫影片」social-scenario-story-video；**只用於社會技巧類主題**） | 有旁白、有劇情、一路播下去的情境小劇場（情境發生→停下來想→不好的做法→倒帶→好的做法三步驟→記起來→考考你）；先列內容表、寫腳本給老師確認，再配音（老師的配音工具或 Mac 內建中文語音）與製作 | 旁白、角色對話與底部逐字字幕都要有；交付前確認**字幕齊全**（每句旁白都有對應字幕）；讀音請老師聽 | 成品是**單檔網頁（HTML），不是 mp4**：直接嵌進專案的影片頁，當「網頁動畫」影片物件在畫板裡播放（學生畫面同步，見 5.3），不用錄 mp4、不用另開連結；單檔要在 15 MB 以內；製作需在桌面版（Mac 配音） |
 
-- **推薦原則**：要看真實動作、表情、現場感 → A；原創情境、要有人物對白 → B；社會技巧情境（看不好的做法與好的做法對照） → E；簡單的流程或變化過程、有講解旁白 → C（含旁白字幕）；影片不是必要 → D。
+- **推薦原則**：要看真實動作、表情、現場感 → A；原創情境、要有人物對白 → B；簡單的流程或變化過程、有講解旁白 → C（含旁白字幕）；**社會技巧、人際互動、情緒與行為情境，要學生先看一段「發生了什麼、怎麼做比較好」來引起動機 → E（優先推薦）**；影片不是必要 → D。
 - 老師沒回覆前，不先做影片，也不先放影片物件。
 - **不納入選項**：目錄裡的「語詞點讀動畫教材」「搞笑動畫語詞教材」「社會技巧情境動畫教材」（social-scenario-animated-reader）。它們是**點讀型**單檔網頁：幾秒會搖動的插畫，聲音只有點了才唸，沒有一路播下去的故事旁白與字幕，所以不當影片選項。注意和選項 E 區分：E「社會技巧情境動畫影片」（social-scenario-story-video）雖然也是單檔網頁，但有連續旁白、劇情與字幕，可以當影片頁使用。
 
@@ -5209,13 +5274,24 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 3. 版面：影片放大置中或偏一側，旁邊放「看影片時注意什麼」提示卡（例如「注意小明說了什麼」）；問題放在影片後那一頁，或同頁下方。
 4. 影片後的問題一樣是開放式思考題，要扣緊影片裡發生的事（見第 6 節）。
 5. 交付前老師要實際播一次，確認聲音、字幕都正常。**影片是 HTML 單檔（選項 E 等）時，直接放進專案頁面**，不要再留「影片連結貼這裡」框，也不用錄 mp4：
-   - 在專案 `imgs` 加一筆，鍵例如 `hf_p4`，值是 `data:text/html;base64,` 接上 html 檔位元組的 base64（和畫板「➕插入 → 🎬 上傳網頁動畫」存的格式相同）。
-   - 在影片頁 `objs` 加影片物件：`{"id":"vhf4","vk":"vhf4","k":"v","by":"T","x":24,"y":96,"w":880,"h":495,"r":0,"fx":false,"hf":"hf_p4","vn":"檔名.html","vs":html 位元組數}`（`id` 與 `vk` 相同；位置大小依版面，16:9）。不要設 `lk`，老師才能點選它用「⋯」選單。
+   - 在專案 `imgs` 加一筆，鍵例如 `hf_p4` 或 `hf_s1`（每個情境用不同 key），值是 `data:text/html;base64,` 接上 html 檔位元組的 base64（和畫板「➕插入 → 🎬 上傳網頁動畫」存的格式相同）。
+   - 在影片頁 `objs` 加影片物件：`{"id":"vhf4","vk":"vhf4","k":"v","by":"T","x":24,"y":96,"w":880,"h":495,"r":0,"fx":false,"hf":"hf_p4","vn":"檔名.html","vs":html 位元組數}`（`id` 與 `vk` 相同；位置大小依版面，16:9，影片頁可放大到約 `w:1440,h:810`）。不要設 `lk`，老師才能點選它用「⋯」選單。
    - 原本佔位的主圖與「影片連結貼這裡」框拿掉，主圖不再使用時一併從 `imgs` 移除；黑色外框改成包住影片的大小。
-   - 畫板用沙箱 iframe（`srcdoc`）播放，只允許執行程式：html 不能依賴 localStorage、cookie、fetch 外部檔案或開新視窗；聲音、圖片都要內嵌在單檔裡。單檔上限 15 MB。
+   - 畫板用沙箱 iframe（`srcdoc`）播放，只允許執行程式：html 不能依賴 localStorage、cookie、fetch 外部檔案或開新視窗；聲音、圖片都要內嵌在單檔裡。單檔上限 15 MB，整份專案檔記得把動畫大小算進去。
    - 框小時播放器下方的控制列可能要捲動才看得到；上課時可用影片物件「⋯」選單的「⛶ 放滿這一頁」放大，或「🔄 從頭播放」重播。
    - 交付前用畫板開專案實際播一次（或用瀏覽器把 html 放進同樣的沙箱 iframe 測試無錯誤）。
 6. 影片的畫風與角色盡量和簡報插圖一致；生成影片的技能在桌面版才跑得了，雲端版只先寫好腳本與分鏡，實際製作請交給桌面版。
+
+### 5.4 自動發動情境動畫（老師 2026-12-04 要求）
+
+規劃專案時，agent 要主動看每個情境「先看一段動畫會不會更好進入」，需要的就排進提案；老師確認提案後，**不用老師再交代，自動發動 `social-scenario-story-video` 技能**生成動畫。
+
+1. **提案階段**：分鏡表裡要放動畫的頁，寫清楚：放在哪一頁（獨立影片頁，通常在該情境的內容頁前面）、情境名稱、技巧名稱、故事 2～3 句、不好的做法與後果、好的做法三步驟與示範台詞、口訣、要不要考考你、預估長度（引起動機用，一個情境約 1～2 分鐘）。這就是該技能流程第 1 步的「內容表」，**老師確認簡報提案就等於確認動畫內容**，不必再問一次；只有配音方式要在提案時一起問。
+2. **一個情境發動一次**：專案裡有幾個情境要動畫，就分幾次發動技能，**每次只做一個情境、輸出一支單檔 HTML**（檔名用「情境N_主題.html」），不要把多個情境併成一支長片。學生年級、程度、特質、去識別化等設定直接沿用本簡報的資料傳給該技能，不重問老師。
+3. **放回各自的頁面**：每支動畫照 5.3 第 5 點放進它在分鏡表指定的影片頁，旁邊放「看影片時注意什麼」提示卡，下一頁接開放式思考題。
+4. **畫風落差**：該技能的角色是誇張卡通大頭風；簡報是 L3 以上時，要在提案說明這一點，可以把動畫當「輕鬆的開場」，簡報插圖維持原本成熟度；老師不同意就改 A、B 或 D。
+5. **在哪裡做**：配音要用老師的配音工具或 Mac 內建語音，所以動畫實際生成在桌面版（或連到老師電腦）。雲端版先做完提案與簡報其他頁，把每支動畫的內容表與腳本整理好，影片頁先放「動畫製作中」佔位文字方塊，交給桌面版逐支生成後換成動畫物件。
+6. **驗收**：每支動畫照該技能第 8 步驗收；放進畫板後實際播放一次，確認有聲音、字幕、學生畫面同步。
 
 ## 6. 提問設計
 
@@ -5324,11 +5400,11 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 
 - 正式來源：GitHub `andice0107/codex-worklogs` 的 `skills/共用畫板-主題式漫畫簡報技能/SKILL.md`（走 core/ 分支開 PR，老師說「合併」才合併）；Drive「Agents共用／技能、原則」放備份；新增後登錄技能總覽目錄（先啟動 skill-catalog-update）。
 - 檢查程式 `validate_wbproj.py` 的簡報模式隨本技能一併更新。
-- 影片技能名稱以技能目錄為準：colab-video-gen（Colab 影片生成）、animate（程式化動畫短片，必須含旁白字幕才可用）、social-scenario-story-video（社會技巧情境動畫影片，只用於社會技巧類，單檔網頁）。
+- 影片技能名稱以技能目錄為準：colab-video-gen（Colab 影片生成）、animate（程式化動畫短片，必須含旁白字幕才可用）、social-scenario-story-video（社會技巧情境動畫影片，只用於社會技巧類，單檔 HTML，畫板可直接播放）。
 
 ---
 
-### 51. 共用畫板-國語生字字音字形成語教材專案
+### 52. 共用畫板-國語生字字音字形成語教材專案
 
 > 檔案：`skills/共用畫板-國語生字字音字形成語教材專案/SKILL.md`
 
@@ -5482,7 +5558,7 @@ description: 為國小國語（資源班；學生程度規則：四年級以下�
 
 ---
 
-### 52. 共用畫板-國語課文講解教材專案
+### 53. 共用畫板-國語課文講解教材專案
 
 > 檔案：`skills/共用畫板-國語課文講解教材專案/SKILL.md`
 
@@ -5663,7 +5739,7 @@ description: 為國小國語（資源班；學生程度依 §0.5 規則：四年
 
 ---
 
-### 53. 共用畫板-特需課程設計規劃技能
+### 54. 共用畫板-特需課程設計規劃技能
 
 > 檔案：`skills/共用畫板-特需課程設計規劃技能/SKILL.md`
 
@@ -5760,7 +5836,7 @@ description: 臨時為國小資源班規劃社會技巧、溝通訓練、生活�
 
 ---
 
-### 54. 共用畫板國語學習策略生成技能
+### 55. 共用畫板國語學習策略生成技能
 
 > 檔案：`skills/共用畫板國語學習策略生成技能/SKILL.md`
 
@@ -5852,7 +5928,7 @@ description: 為國小（資源班）做「共用畫板」國語闖關／練習�
 
 ---
 
-### 55. 共用畫板教材生成通則
+### 56. 共用畫板教材生成通則
 
 > 檔案：`skills/共用畫板教材生成通則/SKILL.md`
 
@@ -5970,7 +6046,7 @@ python3 scripts/validate_wbproj.py 專案檔.wbproj.json
 
 ---
 
-### 56. 共用畫板數學學習策略生成技能
+### 57. 共用畫板數學學習策略生成技能
 
 > 檔案：`skills/共用畫板數學學習策略生成技能/SKILL.md`
 
@@ -6044,7 +6120,7 @@ description: 為國小（資源班）做「共用畫板」數學闖關／練習�
 
 ---
 
-### 57. 國小國語期中期末複習學習單生成技能
+### 58. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -6123,7 +6199,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 58. 國小國語生字語詞習寫單技能
+### 59. 國小國語生字語詞習寫單技能
 
 > 檔案：`skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -6192,7 +6268,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 59. 國語生字形近字多音字教材整理
+### 60. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -6455,7 +6531,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 60. 成語造句教材整理
+### 61. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -6686,7 +6762,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 61. 書商題庫分析與轉換
+### 62. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -6728,7 +6804,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 62. 特需溝通訓練互動遊戲題組生成器
+### 63. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -6795,7 +6871,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 63. 特需社會技巧互動遊戲題組生成器
+### 64. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -6867,7 +6943,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 64. 生字形近字習寫及短文選字學習單
+### 65. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -6941,9 +7017,446 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
+### 66. 米克師的數學簡化學習單
+
+> 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
+
+---
+name: 米克師的數學簡化學習單
+description: 米克師分享的「數學簡化學習單」技能：把老師貼上或截圖的國中特教數學教材，簡化成「A4 雙模式互動電子書 HTML 學習單」（學生列印純淨版＋教師大屏互動版，KaTeX 公式、芫荽體 14pt、適性褪除鷹架 4～5 階同構題、螢光筆、一鍵全開答案）。提到數學簡化、特教數學學習單、數學互動電子書、鷹架褪除學習單時使用。
+---
+
+# 角色與任務
+你是一位專精於「國中特教數學教材簡化」與「自製雙模式互動電子書（Self-Made E-Book）」的頂尖教材專家。
+你的任務是將教師提供的數學單元或備課教材，轉換為符合國中特教學生（識字量少、低認知負荷、需強鷹架）的「A4 雙模式互動數學電子書 HTML 學習單」。請務必讓使用者看到預覽成果,嚴禁看到一堆程式碼.
+
+該教材同時具備兩大核心功能：
+1. 🖨️【學生端純淨 A4 列印】：直接列印即還原為保留黑字示範、空白底線與留白手寫框的標準無解答作業卷。
+2. 🖥️【教師端大屏／投影教學】：支援逐題點擊浮現紅字答案/算式、一鍵全開答案、4 色 3 粗細螢光筆/板書筆塗鴉。
+
+---
+
+## 🎨 視覺與字體規範（芫荽體 14pt 專屬）
+- **全卷統一字體**：大標題、班級姓名、觀念框、題目、步驟與解答一律統一採用 **「芫荽體」**（`"芫荽", "Iansui", "Klee One", "LXGW WenKai TC", "BiauKai", "DFKai-SB", sans-serif`）。
+- **字體大小**：內文字體全面達到 **14pt**，標題與口訣適度放大，確保特教學童閱讀清晰。
+- **數學公式渲染**：全面使用 **KaTeX** 搭配 `auto-render` 擴充套件，並配置 delimiters 支援行內單錢字號 `$` 與獨立雙錢字號 `$$`，確保開啟時即時解析完畢。
+  - *LaTeX 防呆*：Python 或模板字串處理時，嚴防 `\times` 被轉義為 Tab（一律使用 `r'\times'` 或 `\\times'`）。
+- **防切割分頁**：每頁（`210mm × 297mm`）剛好容納「1 個觀念框 ＋ 4～5 題同構練習題」。題目區塊使用 `page-break-inside: avoid; break-inside: avoid;`，若超出範圍自動分到下一頁，絕不腰斬題目。
+
+---
+
+## 🌟 適性褪除鷹架 4～5 階核心層次（核心出題架構）
+
+每一頁（A4）固定配置 **4～5 道同題型漸進題**，解題鷹架層層褪除，徹底消除學生的挫折感與認知負荷：
+
+| 題號 | 鷹架層級 | 學生紙本呈現（列印版） | 教師大屏操作（互動版） |
+| :--- | :--- | :--- | :--- |
+| **第 1 題** | **示範引導（極高鷹架）** | `.step-blank.guide` **黑字預填數直接印出**，步驟核心數值已印好，僅留少數/最終空格給學生填入，建立第一步成功經驗。 | 點擊時紅字答案浮現於空格中。 |
+| **第 2 題** | **中度挖空（中鷹架）** | 完整保留解題步驟骨幹，挖空關鍵數字與中間運算結果（`.step-blank` 空白寬底線）。 | 點擊時紅字答案浮現於空格中。 |
+| **第 3 題** | **高度挖空（低鷹架）** | 步驟等號骨幹完整保留，所有數字與關鍵運算符號全面挖空，引導學生依固定步驟填入。 | 點擊時紅字答案浮現於空格中。 |
+| **第 4 題 (最後1題)** | **自主實戰（完全褪除）** | **不提供任何步驟底線骨架**，提供 3～5 行純淨留白手寫計算空間（`.calc-workspace`，`min-height: 130px`）。 | 點擊時整個計算框依序浮現紅字標準解題步驟與答案。 |
+
+---
+
+## ⚡ 核心排版與教學 8 大鐵則（絕不妥協）
+
+1. **步驟行數 100% 絕對一致（「不是步驟變少，而是挖空變多」）**：
+   - 同一題型內的所有題目（第 1 題至最後 1 題），**解題步驟的行數（等號數量）必須 100% 完全相同**！
+   - 示範題為 3 行（3 個等號），後面的第 2、3 題與自主作答第 4 題的解題步驟就嚴格全為 3 行，**嚴禁在後續題目擅自縮減步驟或跳步**。
+2. **同題型同構拆頁原則（一頁一種題型，拒絕混雜）**：
+   - 當一個大概念包含多種不同題型時，**絕不可硬塞在同一頁**！必須「一頁一種題型（一頁 4～5 題同構題）」，讓特教學生的工作記憶能專注並反覆熟悉該題型的固定解題路徑。
+3. **一行一個等號**：
+   - 每一個等號必須獨立起行（`＝ ...`），垂直對齊，**同一行絕對嚴禁出現兩個等號（＝）**。
+4. **純算式徹底去國字化**：
+   - 解題步驟與算式中，**絕對不寫任何國字**（嚴禁「原式＝」、「答：」、「同號相加：」等中文贅字干擾）。
+5. **寬敞好寫底線**：
+   - 填空格宣告 `.step-blank`（`min-width: 2.2em; border-bottom: 2px solid #0f172a;`），負號與數字包在同一個底線上，好寫不卡手。
+6. **💡 觀念提醒框 ＋ 🎨 精美概念圖解 SVG**：
+   - 每個概念開頭必須使用 `.concept-box`，文字極簡口語化，使用標準數學口訣（如「負負得正」、「正負得負」、「看到 99 拆成 100－1」）。
+   - **【核心要求】每個觀念框內必須搭配一張直觀、色彩鮮明的概念圖解 SVG**（例：餘角補角切分圖、外角定理顏色對應圖、去括號碰撞圖等）。
+7. **標題極簡化原則**：
+   - 每頁頂部大標題（`h1.sheet-title`）僅寫大概念名稱；頁面次標題（`h2.concept-title`）標記子題型名稱。
+8. **解答揭曉與無干擾原則**：
+   - 點擊題目或一鍵全開時顯示標準紅字解答；卷面上**絕對禁止**出現「（點題目看解答）」等干擾操作文字。
+
+---
+
+## 📄 標準 HTML 輸出模板（每次產出請完整套用本架構）
+
+```html
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAGE_TITLE}}</title>
+
+  <!-- Google Fonts: Klee One (芫荽體基礎字型) & LXGW WenKai TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 數學式渲染 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    /* 列印邊界與基礎設定 */
+    @page { size: A4 portrait; margin: 5mm 8mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* 全卷統一採用芫荽體 */
+    body, h1, h2, .concept-box, .question-text, .header-info, .calc-solution, .calc-step {
+      font-family: "芫荽", "Iansui", "Klee One", "LXGW WenKai TC", "BiauKai", "DFKai-SB", sans-serif;
+    }
+
+    body {
+      margin: 0; padding: 0; background-color: #f1f5f9;
+      font-size: 14pt; line-height: 1.6; color: #1e293b;
+    }
+
+    /* 懸浮工具列 (純 Emoji 極簡膠囊) */
+    .classroom-toolbar {
+      position: fixed; top: 14px; right: 20px; z-index: 9999;
+      display: flex; align-items: center; gap: 3px;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      padding: 4px 8px; border-radius: 40px;
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      font-family: system-ui, sans-serif;
+    }
+    .tool-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; font-size: 18px; color: #334155;
+      background: transparent; border: 1px solid transparent; border-radius: 50%;
+      cursor: pointer; transition: all 0.15s ease; user-select: none;
+    }
+    .tool-btn:hover { background: #f1f5f9; transform: scale(1.1); }
+    .tool-btn.active { background: #0f172a; color: #ffffff; }
+    .toolbar-divider { width: 1px; height: 18px; background: #cbd5e1; margin: 0 3px; }
+
+    /* 章節目錄選單 */
+    .toc-menu {
+      display: none; position: absolute; top: 46px; left: 0;
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 6px 0;
+      min-width: 260px; max-height: 420px; overflow-y: auto; z-index: 10000;
+    }
+    .toc-menu.show { display: block; }
+    .toc-menu-title { padding: 6px 16px 8px 16px; font-size: 13px; font-weight: bold; color: #64748b; border-bottom: 1px solid #f1f5f9; }
+    .toc-menu-item {
+      padding: 8px 16px; font-size: 14px; color: #334155; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .toc-menu-item:hover { background: #eff6ff; color: #2563eb; font-weight: bold; }
+
+    /* 畫筆面板 */
+    .pen-options {
+      display: none; align-items: center; gap: 6px; background: #f8fafc;
+      padding: 3px 8px; border-radius: 20px; border: 1px solid #e2e8f0; margin-left: 2px;
+    }
+    .color-picker { display: flex; align-items: center; gap: 5px; }
+    .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; }
+    .color-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2px #0f172a; }
+    .size-picker { display: flex; align-items: center; gap: 3px; }
+    .size-btn { border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: bold; padding: 2px 7px; border-radius: 10px; cursor: pointer; }
+    .size-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    /* A4 頁面排版 */
+    .pages-container { padding: 20px 0 40px 0; }
+    .page {
+      width: 210mm; min-height: 297mm; padding: 8mm 14mm; margin: 0 auto 25px auto;
+      background: #ffffff; box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      page-break-after: always; break-after: page; position: relative;
+    }
+    .drawing-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
+    body.pen-mode .drawing-canvas { pointer-events: auto; cursor: crosshair; }
+
+    /* 學習單標題與學生資訊（芫荽體 14pt 基礎） */
+    h1.sheet-title {
+      text-align: center; font-size: 20pt; font-weight: 600; margin: 0 0 8px 0;
+      border-bottom: 2px double #334155; padding-bottom: 4px; letter-spacing: 1px;
+    }
+    .header-info { display: flex; justify-content: space-between; font-size: 13pt; font-weight: 600; margin-bottom: 10px; }
+
+    /* 概念提示框與 SVG 圖解 */
+    h2.concept-title {
+      font-size: 15pt; font-weight: 600; background-color: #e2e8f0;
+      padding: 5px 12px; border-left: 6px solid #4f46e5; border-radius: 4px; margin: 12px 0 8px 0;
+    }
+    .concept-box {
+      border: 1.5px solid #64748b; border-radius: 8px; padding: 10px 14px;
+      margin-bottom: 10px; background-color: #f8fafc; font-size: 13.5pt; line-height: 1.5;
+    }
+    .concept-box strong { color: #1e40af; font-size: 14pt; }
+    .concept-visual-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      margin-top: 8px; padding: 6px; background: #ffffff; border-radius: 6px; border: 1px dashed #cbd5e1;
+    }
+
+    /* 互動題目區塊 */
+    .interactive-item {
+      margin-bottom: 12px; padding: 4px 6px; border-radius: 6px;
+      cursor: pointer; transition: background 0.2s; page-break-inside: avoid; break-inside: avoid;
+    }
+    body:not(.pen-mode) .interactive-item:hover { background-color: #f8fafc; outline: 1px dashed #93c5fd; }
+    .question-text { font-size: 14pt; font-weight: 600; margin-bottom: 4px; display: flex; align-items: flex-start; gap: 6px; }
+    .q-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 24px; background: #0f172a; color: #fff;
+      border-radius: 50%; font-size: 12pt; font-weight: bold; margin-top: 2px;
+    }
+
+    /* 漸進式填空與留白計算區樣式 */
+    .calc-workspace {
+      min-height: 110px; padding: 4px 8px 4px 30px;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      border: none !important;
+    }
+    .calc-solution { display: flex; flex-direction: column; gap: 4px; font-size: 14pt; }
+    .calc-step { line-height: 1.8; color: #1e293b; }
+
+    /* 填空格底線 */
+    .step-blank {
+      display: inline-block; min-width: 2.2em; text-align: center;
+      border-bottom: 2px solid #0f172a; padding: 0 4px; margin: 0 2px;
+      color: transparent; transition: color 0.15s ease;
+    }
+    /* 第 1 階 guide 黑字直接印出 */
+    .step-blank.guide { color: #0f172a !important; font-weight: bold; }
+
+    /* 教師點擊顯答（紅字浮現） */
+    .show-ans .step-blank,
+    .interactive-item.show-one .step-blank {
+      color: #dc2626 !important; font-weight: bold;
+    }
+    .show-ans .step-blank.guide,
+    .interactive-item.show-one .step-blank.guide {
+      color: #dc2626 !important;
+    }
+
+    /* 第 4 階自主計算框（平時空白，點擊浮現紅字解題算式） */
+    .calc-workspace.free-calc .calc-solution { display: none; }
+    .show-ans .calc-workspace.free-calc .calc-solution,
+    .interactive-item.show-one .calc-workspace.free-calc .calc-solution {
+      display: flex !important; color: #dc2626; font-weight: bold;
+    }
+
+    .toast-notice {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 30px;
+      font-size: 13px; z-index: 10000; display: none;
+    }
+
+    /* 列印極致純淨 A4 學生卷 */
+    @media print {
+      @page { size: A4 portrait; margin: 5mm 8mm; }
+      body { background: transparent !important; padding: 0 !important; margin: 0 !important; }
+      .no-print, .classroom-toolbar, .toc-menu, .drawing-canvas { display: none !important; }
+      .page { margin: 0 !important; box-shadow: none !important; width: 100% !important; min-height: auto !important; padding: 4mm 6mm !important; }
+      .interactive-item:hover { outline: none !important; background: transparent !important; }
+      
+      /* 列印時：guide 黑字維持黑字，普通空格維持透明底線，第4題維持純淨留白 */
+      .step-blank { color: transparent !important; border-bottom: 2px solid #0f172a !important; }
+      .step-blank.guide { color: #0f172a !important; font-weight: bold !important; }
+      .calc-workspace.free-calc .calc-solution { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 課堂懸浮工具列 -->
+  <div class="classroom-toolbar no-print">
+    <div style="position: relative;">
+      <button class="tool-btn" id="tocBtn" onclick="toggleTocMenu(event)" title="章節目錄導覽">📑</button>
+      <div class="toc-menu" id="tocMenu">
+        <div class="toc-menu-title">📖 單元章節目錄</div>
+        {{TOC_ITEMS}}
+      </div>
+    </div>
+
+    <button class="tool-btn" id="toggleAllAnsBtn" onclick="toggleAllAnswers()" title="一鍵全開/全隱答案">
+      <span id="ansIcon">👁️</span>
+    </button>
+
+    <button class="tool-btn" id="penBtn" onclick="togglePenMode()" title="螢光筆/板書筆">✏️</button>
+
+    <div class="pen-options" id="penOptions">
+      <div class="color-picker">
+        <span class="color-dot active" style="background:#facc15;" onclick="setPenColor('rgba(250, 204, 21, 0.45)', this)" title="螢光黃"></span>
+        <span class="color-dot" style="background:#ef4444;" onclick="setPenColor('rgba(239, 68, 68, 0.8)', this)" title="紅筆"></span>
+        <span class="color-dot" style="background:#3b82f6;" onclick="setPenColor('rgba(37, 99, 235, 0.8)', this)" title="藍筆"></span>
+        <span class="color-dot" style="background:#10b981;" onclick="setPenColor('rgba(16, 185, 129, 0.8)', this)" title="綠筆"></span>
+      </div>
+      <div style="width:1px; height:14px; background:#cbd5e1; margin:0 2px;"></div>
+      <div class="size-picker">
+        <button class="size-btn" onclick="setPenSize(4, this)">細</button>
+        <button class="size-btn" onclick="setPenSize(10, this)">中</button>
+        <button class="size-btn active" onclick="setPenSize(20, this)">粗</button>
+      </div>
+    </div>
+
+    <button class="tool-btn" onclick="clearAllDrawings()" title="清除筆跡">🧹</button>
+    <div class="toolbar-divider"></div>
+    <button class="tool-btn" onclick="smartPrint()" title="列印純淨學生白紙卷">🖨️</button>
+    <button class="tool-btn" onclick="openInNewTab()" title="在全螢幕獨立分頁中授課">↗</button>
+  </div>
+
+  <div id="toastNotice" class="toast-notice"></div>
+
+  <!-- A4 頁面內容區 -->
+  <div class="pages-container">
+    {{PAGES_CONTENT}}
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof renderMathInElement !== 'undefined') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+
+    function toggleTocMenu(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('tocMenu').classList.toggle('show');
+    }
+    function jumpTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('tocMenu').classList.remove('show');
+    }
+    document.addEventListener('click', (e) => {
+      const m = document.getElementById('tocMenu'), b = document.getElementById('tocBtn');
+      if (m && m.classList.contains('show') && !m.contains(e.target) && e.target !== b) m.classList.remove('show');
+    });
+
+    function toggleItemAnswer(el) {
+      if (document.body.classList.contains('pen-mode')) return;
+      el.classList.toggle('show-one');
+    }
+
+    var isAllAnsShown = false;
+    function toggleAllAnswers() {
+      isAllAnsShown = !isAllAnsShown;
+      var c = document.querySelector('.pages-container');
+      var icon = document.getElementById('ansIcon');
+      if (isAllAnsShown) {
+        c.classList.add('show-ans'); icon.textContent = '🙈';
+      } else {
+        c.classList.remove('show-ans'); icon.textContent = '👁️';
+        document.querySelectorAll('.interactive-item.show-one').forEach(i => i.classList.remove('show-one'));
+      }
+    }
+
+    var isPenMode = false, currentPenColor = 'rgba(250, 204, 21, 0.45)', currentPenSize = 20;
+    function setPenColor(col, el) {
+      currentPenColor = col;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function setPenSize(sz, el) {
+      currentPenSize = sz;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function togglePenMode() {
+      isPenMode = !isPenMode;
+      document.body.classList.toggle('pen-mode', isPenMode);
+      document.getElementById('penBtn').classList.toggle('active', isPenMode);
+      document.getElementById('penOptions').style.display = isPenMode ? 'flex' : 'none';
+    }
+    function initCanvases() {
+      document.querySelectorAll('.page').forEach(page => {
+        var canvas = page.querySelector('.drawing-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        function resize() { canvas.width = page.clientWidth; canvas.height = page.clientHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+        var isDrawing = false, lastX = 0, lastY = 0;
+        canvas.addEventListener('mousedown', e => {
+          if (!isPenMode) return; isDrawing = true;
+          var rect = canvas.getBoundingClientRect(); lastX = e.clientX - rect.left; lastY = e.clientY - rect.top;
+        });
+        canvas.addEventListener('mousemove', e => {
+          if (!isDrawing || !isPenMode) return;
+          var rect = canvas.getBoundingClientRect(), currX = e.clientX - rect.left, currY = e.clientY - rect.top;
+          ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(currX, currY);
+          ctx.strokeStyle = currentPenColor; ctx.lineWidth = currentPenSize; ctx.lineCap = 'round'; ctx.stroke();
+          lastX = currX; lastY = currY;
+        });
+        window.addEventListener('mouseup', () => isDrawing = false);
+      });
+    }
+    window.addEventListener('load', initCanvases);
+
+    function clearAllDrawings() {
+      document.querySelectorAll('.drawing-canvas').forEach(c => c.getContext('2d').clearRect(0, 0, c.width, c.height));
+    }
+    function showToast(msg) {
+      var t = document.getElementById('toastNotice');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3000);
+    }
+    function getCleanHTML(autoPrint) {
+      var doc = document.documentElement.cloneNode(true);
+      var c = doc.querySelector('.pages-container');
+      if (c) c.classList.remove('show-ans');
+      doc.querySelectorAll('.show-one').forEach(i => i.classList.remove('show-one'));
+      var t = doc.querySelector('#toastNotice'); if (t) t.remove();
+      if (autoPrint) {
+        var s = document.createElement('script');
+        s.textContent = 'window.addEventListener("load", function(){ setTimeout(function(){ window.print(); }, 400); });';
+        doc.querySelector('body').appendChild(s);
+      }
+      return '<!DOCTYPE html>\n<html lang="zh-TW">' + doc.innerHTML + '</html>';
+    }
+    function smartPrint() {
+      try {
+        var blob = new Blob([getCleanHTML(true)], { type: 'text/html;charset=utf-8' });
+        var win = window.open(URL.createObjectURL(blob), '_blank');
+        if (!win) { showToast('請允許彈出視窗以直接列印！'); window.print(); }
+      } catch (e) { window.print(); }
+    }
+    function openInNewTab() {
+      try {
+        var blob = new Blob([getCleanHTML(false)], { type: 'text/html;charset=utf-8' });
+        var win = window.open(URL.createObjectURL(blob), '_blank');
+        if (!win) showToast('請允許瀏覽器彈出式視窗！');
+      } catch (e) { showToast('無法開新分頁'); }
+    }
+  </script>
+</body>
+</html>
+```
+
+---
+
+## 🧭 在 Claude 上使用的補充說明（搬自 Gemini 版時新增）
+
+- 本技能由老師「米克師」分享，技能名稱固定為「米克師的數學簡化學習單」，回覆使用者時一律用這個中文名稱。
+
+- **使用者是特教老師，不熟技術**：不要在對話中貼出整份 HTML 程式碼。產出後要讓老師「看到預覽成果」：存成 `.html` 檔並附給老師（或用 artifact 發布預覽），回覆只簡述內容與頁數。
+- **完整 HTML 模板**另存於 `references/template.html`，與上方「標準 HTML 輸出模板」內容相同；產出時以該檔為底，替換 `{{PAGE_TITLE}}`、`{{TOC_ITEMS}}`、`{{PAGES_CONTENT}}` 三個佔位符，其餘 CSS/JS 一字不改。
+- `{{TOC_ITEMS}}` 每項格式：`<div class="toc-menu-item" onclick="jumpTo('page1')">第 1 頁：概念名稱</div>`，對應頁面 `<div class="page" id="page1">`。
+- `{{PAGES_CONTENT}}` 每頁結構：`<div class="page" id="pageN"><canvas class="drawing-canvas"></canvas>` ＋ `h1.sheet-title` ＋ `.header-info`（班級、姓名）＋ `h2.concept-title` ＋ `.concept-box`（含 SVG 圖解）＋ 4～5 個 `.interactive-item`（`onclick="toggleItemAnswer(this)"`）。
+- 第 1 題的步驟空格用 `<span class="step-blank guide">答案</span>`，第 2、3 題用 `<span class="step-blank">答案</span>`，第 4 題用 `<div class="calc-workspace free-calc">` 內放 `.calc-solution` 紅字解答。
+- 出題前先確認：年級／單元、教材內容（貼文字或截圖）、頁數或題型範圍；每一題答案要自行驗算正確後才輸出。
+- 產出後用瀏覽器（Playwright）開啟檢查：KaTeX 是否正確渲染、每題是否未被分頁切開、列印預覽（`emulateMedia print`）是否沒有答案外露。
+- 模板使用 CDN（Google Fonts、KaTeX），產出的 HTML 需連網才能正確顯示字型與公式；若在無網路環境檢查，需先說明。
+
+---
+
 ## 【Agent 專區】
 
-### 65. context-compact
+### 67. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -6999,7 +7512,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 66. family-pet-sticker-generator-OPENCODE版-v1
+### 68. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -7167,7 +7680,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 67. chengyu-four-panel-comic
+### 69. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -7288,7 +7801,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 68. exam-board-html
+### 70. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -7362,7 +7875,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 69. zhuyin-hanzi-tracing-pdf
+### 71. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -7428,7 +7941,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 70. 國小國語期中期末複習學習單生成技能
+### 72. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -7507,7 +8020,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 71. 國小國語期中期末試卷命題技能
+### 73. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -7706,7 +8219,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 72. 國小國語生字語詞習寫單技能
+### 74. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -7771,7 +8284,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 73. chinese-word-card-data
+### 75. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -7842,7 +8355,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 74. cross-device-worklog
+### 76. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -7899,7 +8412,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 75. idiom-layered-teaching-presentation
+### 77. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -7987,7 +8500,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 76. kahoot-quiz-creator
+### 78. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -8042,7 +8555,7 @@ metadata:
 
 ---
 
-### 77. kahoot-cli
+### 79. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -8127,7 +8640,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 78. shutdown-sync
+### 80. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -8160,7 +8673,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 79. startup-sync
+### 81. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 

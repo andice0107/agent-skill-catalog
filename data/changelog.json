@@ -637,6 +637,15 @@
         "social-scenario-story-video"
       ],
       "summary": "社會技巧情境動畫影片擴充為三個特需領域（社會技巧／溝通訓練／生活管理），發動時先問領域；保留使用者改過的產出欄。"
+    },
+    {
+      "date": "2026-12-06",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "math-simplified-worksheet"
+      ],
+      "summary": "新增「米克師的數學簡化學習單」（米克師老師分享）：國中特教數學教材簡化成 A4 雙模式互動 HTML 學習單（列印版＋大屏互動版，適性褪除鷹架 4～5 階）；由 Gemini 版搬到共用庫。"
     }
   ]
 }
