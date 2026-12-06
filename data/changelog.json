@@ -656,6 +656,15 @@
         "guoyu-lesson-worksheet-bundle"
       ],
       "summary": "新增「形近字心智圖學習單」（由老師的 Gemini Canvas 形近字心智圖產生器改寫）：A4 橫式，一個生字一頁，字根圓圈＋形近字字卡、挖空例句與黑白插圖；排入一課全套學習單第 04 號，後面序號順延。"
+    },
+    {
+      "date": "2026-12-07",
+      "agent": "claude-setup-msi",
+      "action": "更新",
+      "skills": [
+        "whiteboard-guoyu-hanzi-idiom"
+      ],
+      "summary": "生字字音字形成語技能新增心智圖形近字教學頁（不留空格、彩色字卡小圖、同色標示）與部首上色規則，新增 mindmap_pages.py。"
     }
   ]
 }
