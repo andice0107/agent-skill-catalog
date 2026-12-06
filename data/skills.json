@@ -2954,7 +2954,7 @@
     },
     {
       "id": "math-simplified-worksheet",
-      "zh": "數學簡化學習單",
+      "zh": "米克師的數學簡化學習單",
       "en": "math-simplified-worksheet",
       "category": "考試與題庫",
       "functions": [
@@ -2983,12 +2983,12 @@
       "agents": [
         {
           "agent": "shared",
-          "name": "math-simplified-worksheet",
+          "name": "米克師的數學簡化學習單",
           "status": "啟用"
         },
         {
           "agent": "gemini",
-          "name": "數學簡化學習單",
+          "name": "米克師的數學簡化學習單",
           "status": "啟用"
         }
       ],
@@ -2996,7 +2996,7 @@
         "whiteboard-math-strategy",
         "wayground-math-quiz"
       ],
-      "notes": "原為 Gemini 上的技能，2026-12-06 搬到共用庫（PR 待合併後生效）；模板使用 CDN（Google Fonts、KaTeX），產出 HTML 需連網。",
+      "notes": "由「米克師」老師分享。原為 Gemini 上的技能，2026-12-06 搬到共用庫（PR 待合併後生效）；模板使用 CDN（Google Fonts、KaTeX），產出 HTML 需連網。",
       "status": "啟用",
       "updated": "2026-12-06"
     }
