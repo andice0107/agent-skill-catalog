@@ -665,6 +665,15 @@
         "whiteboard-guoyu-hanzi-idiom"
       ],
       "summary": "生字字音字形成語技能新增心智圖形近字教學頁（不留空格、彩色字卡小圖、同色標示）與部首上色規則，新增 mindmap_pages.py。"
+    },
+    {
+      "date": "2026-12-07",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "flow-video"
+      ],
+      "summary": "新增「三師爸的Flow拍片技能」（用 Chrome DevTools MCP 操作 Google Flow 生圖、生影片與聲音，ffmpeg 組裝成片），分享者三師爸 Sense Bar；codex-worklogs PR 333／334。"
     }
   ]
 }
