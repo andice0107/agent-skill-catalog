@@ -3050,6 +3050,48 @@
       "notes": "由「米克師」老師分享。原為 Gemini 上的技能，2026-12-06 搬到共用庫（PR 待合併後生效）；模板使用 CDN（Google Fonts、KaTeX），產出 HTML 需連網。",
       "status": "啟用",
       "updated": "2026-12-06"
+    },
+    {
+      "id": "flow-video",
+      "zh": "三師爸的Flow拍片技能",
+      "en": "flow-video",
+      "category": "圖片生成",
+      "functions": [
+        "用 Chrome DevTools MCP 操作 Google Flow",
+        "生成角色定妝、首尾幀圖片",
+        "生成影片與原生語音／音效",
+        "用 ffmpeg 組裝成片並自審"
+      ],
+      "scenarios": [
+        "AI 短片製作",
+        "教學影片素材生成",
+        "角色一致的系列影片"
+      ],
+      "purpose": "讓 agent 透過官方 chrome-devtools MCP 操作 Google Flow（flow.google.com），把圖片、影片與聲音全由雲端生成，再用 ffmpeg 組成成片；每次發動前先告知 andice（做什麼、開哪個網頁、扣多少點、誰操作），未經同意不核准扣點、數量鎖 x 1。",
+      "when": "想用 Google Flow（需 Google AI Pro／Ultra）自動生成短片、角色圖與配音，並由本機 agent 代為操作 Chrome 時。",
+      "effect": "逐鏡生成的影片素材與組裝後的 1080p 成片（mp4）。",
+      "audience": "教師自製教學短片；需在自己的電腦使用（Chrome 遠端偵錯），雲端 agent 無法執行",
+      "triggers": [
+        "Flow 拍片",
+        "Google Flow 生成影片",
+        "AntiGravity 控制 Flow",
+        "三師爸 Flow",
+        "Flow 角色配音"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "三師爸的Flow拍片技能",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "colab-video-gen",
+        "interactive-teaching-video"
+      ],
+      "notes": "由「三師爸 Sense Bar」分享（repo mathruffian-dot/shanshiba-workflow-pure-flow），內容原樣收錄並追加『發動前先告知』規則；程式碼 MIT、文件 CC BY-NC 4.0（教學自用、不販售）。需在使用者電腦設定 Chrome 遠端偵錯與 Flow 登入，尚未實跑。原 repo 的編劇、上架包、Codex 審核技能未收錄。",
+      "status": "啟用",
+      "updated": "2026-12-07"
     }
   ]
 }

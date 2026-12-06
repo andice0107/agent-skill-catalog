@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：c4a4309433af9ab9e76d312a8d9715dbde9b1dd2
-- 產生時間：2026-12-07 02:23
-- 目錄技能數：75 筆
+- 來源版本：151c21164517877f9a742894ac105615d8479181
+- 產生時間：2026-12-06 18:27
+- 目錄技能數：76 筆
 - 全文收錄：83 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（75 筆）
+# 第一部分：技能目錄（76 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -88,6 +88,7 @@
 | 73 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
 | 74 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
 | 75 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
+| 76 | 三師爸的Flow拍片技能 | 圖片生成 | shared | flow-video |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -167,7 +168,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 60 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 61 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -233,6 +234,7 @@
 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | Python、Node、本機檔案 |  |
 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 互動網頁教學影片（國數通用） | 簡報製作 | PowerShell、Python、本機檔案 |  |
+| 三師爸的Flow拍片技能 | 圖片生成 | PowerShell、Python、本機檔案 |  |
 
 ---
 
@@ -1105,103 +1107,7 @@ description: "Create consistent Traditional-Chinese family and pet chat stickers
 
 ---
 
-### 12. flow-video
-
-> 檔案：`skills/flow-video/SKILL.md`
-
----
-name: flow-video
-description: 使用官方 chrome-devtools MCP 操作 Google Flow（flow.google.com）生成短片所需的所有圖片（定妝、首幀、封面）、影片與原生聲音（對白、旁白、音效），並以 ffmpeg 剪接成片。本版已全面暫停本機 ComfyUI 與本機配音／換聲工具。
----
-
-# flow-video：純雲端 Google Flow 拍片技能（圖片・影片・聲音全由 Flow 生成）
-
-> **模式鎖定**：本技能全面使用 **Google Flow（`https://flow.google.com/`）** 生成**圖片（首幀／定妝／封面）、影片與原生聲音（對白／旁白／音效）**。
-> **已暫停所有本機 ComfyUI、Ming-3.0-TTS、cosy_vc / BreezyVoice、Qwen-Image、MiniMax H3 等本機生成工具**，切勿在本流程中啟動或呼叫 ComfyUI。
-
----
-
-## 0. 安全與點數紅線（必守）
-
-1. **未獲得使用者明確授權扣點前，絕不點擊「核准」或「一律核准」**；送件前依 Flow 介面即時顯示預估點數並回報使用者。
-2. **遇 reCAPTCHA／帳號驗證／風控提示（`unusual activity`）立刻停手**：請使用者在專用 Chrome 視窗親自完成，嚴禁嘗試任何繞過動作。
-3. **循序低併發送件**：一次送 1 張圖或 1 鏡影片，等生成完並確認／下載後，再送下一項；嚴禁多執行緒併發。
-4. **圖片與影片皆鎖定 `x 1`**：Flow 圖像模式預設可能是 `x 2`（甚至 `x 4`），每次切換圖像或影片模式時都務必確認「生成結果數量」鎖定為 **`x 1`**，避免多扣點數。
-
----
-
-## 1. 連線與工作區確認
-
-1. 呼叫 `chrome-devtools` `list_pages` 確認是否連上 Chrome。
-   - 若找不到 `DevToolsActivePort` 或逾時：請使用者開啟專用 Chrome 設定檔，前往 `chrome://inspect/#remote-debugging` 勾選 **`Allow remote debugging for this browser instance`**，並在出現提示時點擊「允許」。
-2. 找到或開啟 `https://flow.google.com/`（或既有的 `/project/<uuid>` 分頁），用 `take_snapshot` 確認已登入且進入 Flow 工作區。
-3. 展開垂直選單（Angular CDK Overlay）後若擋住其他按鈕，按 `Escape`（`press_key`）或點面板關閉鈕收起再操作。
-
----
-
-## 2. 第一階段：使用 Google Flow 建立角色（綁語音）與生成暖色電影首尾幀（0 點）
-
-1. **建立角色與固定語音（免顯卡／免本機 TTS）**：
-   - 切至 Flow 左側 **`角色` → `新角色`**，推薦選用 **`Nano Banana Pro`**（Google AI Pro 每日 100 次、0 點；亦可用 `Nano Banana 2.1` 每日 1,000 張共用上限）。
-   - 採**暖色大光圈電影感**預設：避免冷灰棚拍與冷藍服裝，用 **`85mm f/1.2` 胸上特寫＋奶油淺景深＋黃金時刻窗光／夕陽逆光＋35mm 底片暖琥珀色調**建立主角定妝照。
-   - 在角色頁點擊 **`選取語音`**，挑選基礎音色、設定 **`自訂風格`**（語氣／腔調）並以 **`對話範例`** 試聽後點 **`新增至角色`**，作為全片統一音色。
-2. **用圖像模式先生成各鏡首幀／尾幀（鎖 `x 1`、0 點）**：
-   - 在 Flow 提示詞面板切換至 **`圖片`** 模式，比例選 `16:9`（或 `9:16`，注意目前後製 `assemble_flow.py` 固定輸出橫式 `1920×1080`）、數量強制鎖定 **`x 1`**（預設常為 `x 2`）、模型選 **`Nano Banana Pro`**（或 `2.1`）。
-   - 點「`+` 新增素材」選取建好的 **`角色`**（及場景母版），依序生成各鏡 **首幀**（要做雙幀轉場可一併生成 **尾幀**）；動作鏡首幀只畫「動作開始前」的單一姿勢，避免畫面變成上下／左右分割。
-   - 若使用本機圖片（例如複雜文字板書或圖表），執行 `python flow/flow_stage.py stage <本地圖片>` 中轉後透過 `upload_file` 上傳。
-   - 若設定「生成前需確認＝一律」，點擊生成後請先向使用者確認再按單次「核准」（生圖目前 0 點）。生成完成後逐張審圖確認畫質、手腳、眼鏡、服裝與暖色光影一致（避免亂碼字）；過關才進入影片階段，大幅減少廢片點數損耗。
-
----
-
-## 3. 第二階段：依分鏡情境二擇一生成影片（素材模式 vs. 影格模式）
-
-> **預設聲音政策**：考量多數教師電腦沒有獨立 3D 顯卡，**預設不使用 `Ming-3.0-TTS` 與 `cosy_vc` 換聲**，全部透過 Google Flow 原生語音／環境音完成。
-> **Flow 官方模式限制**：`@語音`（角色綁定音色／語音素材）**官方僅列於 `Omni 1.2 Flash`＋「影片 → 素材」模式支援**（`Veo 3.1 - Lite` 素材模式僅支援 8 秒且未列 `@Voice`）；切換到「影格」模式時無法掛載 `@語音`（硬送會報錯）。
-
-1. **先選擇本鏡的分鏡策略（與拆鏡規則）**：
-   - **策略 A — 人物開口講話或固定畫外旁白 → 預設使用 `Omni 1.2 Flash`「影片 → 素材」模式（Ingredients）**：
-     1. 點提示詞右側膠囊 → 選 **`影片`** → **`素材`**，鎖定比例、模型 **`Omni 1.2 Flash`**、片長手動設為 **4 秒**（或依句長調整）與數量 **`x 1`**、生成前確認 **`一律`**。
-     2. 點左下 **`+ 新增素材`**，同時掛載 **`@角色`**（人物開口鏡）或背景／物件參考圖（固定畫外旁白鏡）＋ **`@語音`**（角色綁定或專案同一支固定音色），必要時可加掛場景或道具圖。
-     3. 檢查台詞字數（4 秒短鏡建議 **≤ 12 字**，`check-lines` 僅檢字數）：
-        ```powershell
-        python flow/flow_stage.py check-lines <shots.json>
-        ```
-     4. 用 `fill` 填入提示詞（指定人物表情、動作、台灣口音國語台詞、說完微停閉嘴，或畫外旁白與環境音，並加 `no new people appear, no extra text, no cuts`）。
-   - **策略 B — 精準控制畫面構圖／首尾轉場鏡頭 → 預設使用「影片 → 影格」模式（Frames）**：
-     1. 適用於無開口對白鏡頭（空景、表情特寫反應鏡、動作細節、兩張定稿圖之間的過場）。
-     2. 點提示詞右側膠囊 → 選 **`影片`** → **`影格`**，鎖定比例、模型（`Omni 1.2 Flash` 或 `Veo 3.1 - Lite`）、片長、數量 **`x 1`** 與生成前確認 **`一律`**。
-     3. 將圖像模式先審過的首／尾幀圖放進 **`開始`**（首幀），或同時放入 **`開始`＋`結束`** 生成平滑轉場（若圖不在同一個專案，一樣用 `flow_stage.py stage` 上傳並在清單顯式點擊新檔名防呆）。
-     4. 用 `fill` 描述兩幀之間的運鏡或動作，並明確寫上環境音／動作音與 `nobody speaks, no spoken dialogue`。
-   - **拆鏡規則**：若同一場戲既要精準鎖死首尾幀構圖、又要角色開口說話並維持固定音色，**拆成兩鏡**——先用「影格」拍無對話的動作或畫面轉場，再接「素材（`@角色`＋`@Voice`）」講對白。
-2. 點擊生成；看到「要開始生成這 1 部影片嗎？這會消耗 X 點。」且已獲使用者授權時，點單次「**核准**」（不點「一律核准」）。
-3. 以 `schedule`（每次 30–45 秒，**禁止使用 shell sleep**）等待生成完成，看到「在編輯器中開啟影片」後點進編輯器。
-4. 依模型與方案下載（皆須逐鏡串行下載，不可同時升畫質；無反應時可用 `list_network_requests(resourceTypes=["media"])` 檢查網路串流）：
-   - **`Omni 1.2 Flash`**：Google AI Plus / Pro / Ultra 方案點「下載媒體」→ 選 **`1080p 已提升畫質`**（免費方案最高 `720p`）。
-   - **`Veo 3.1 - Lite`**：點擊下載原生 **`720p`** 影片。
-5. 歸檔並驗證 MP4（`collect` 僅驗證視訊並回報 `audio_streams` 音軌數，**零音軌影片一樣會歸檔**；若本鏡應有聲音，務必確認 `audio_streams >= 1` 並**人工實際聽審發音與咬字**）：
-   ```powershell
-   python flow/flow_stage.py collect --file "$env:USERPROFILE\Downloads\<剛下載的檔名>.mp4" --out <鏡頭資料夾>/flow_raw.mp4
-   python flow/flow_stage.py clean
-   ```
-6. 若該鏡台詞被切斷、念錯或出現多餘人物／變形，重抽該鏡（可微調提示詞或重試）直到單鏡畫面與聲音皆合格，**預設不使用本機 ComfyUI / cosy_vc / Ming-3.0-TTS 重配**。
-
----
-
-## 4. 第三階段：純 `ffmpeg` 成片組裝與自審
-
-1. 所有鏡頭歸檔為 `<work_dir>/<shot_id>/flow_raw.mp4` 後，執行純 `ffmpeg` 組裝（注意：`assemble_flow.py` 目前固定輸出橫式 **1920×1080 @ 24fps**、−16 LUFS 響度正規化、燒錄字幕與產出 `review_1fps.jpg`；若為 `9:16` 直式生成內容，需自行調整組裝腳本的縮放與字幕版面）：
-   ```powershell
-   python pipeline/template_flow/assemble_flow.py <shots.json> --work-dir <work_dir> --out-dir <out_dir>
-   ```
-2. 執行成片自審：
-   ```powershell
-   tools\preflight.cmd check <out_dir>\<片名>_1080p.mp4
-   ```
-   並逐格檢視 `review_1fps.jpg` 與實播確認畫面、聲音、字幕同步無誤後再交片。
-
----
-
-### 13. generate-iep
+### 12. generate-iep
 
 > 檔案：`skills/generate-iep/SKILL.md`
 
@@ -1271,7 +1177,7 @@ description: "依志清國小固定七大項樣版，彙整學生鑑定、評量
 
 ---
 
-### 14. gsyan-game-filler
+### 13. gsyan-game-filler
 
 > 檔案：`skills/gsyan-game-filler/SKILL.md`
 
@@ -1398,7 +1304,7 @@ description: 把老師給的國語教材（生字、語詞、成語、形近字�
 
 ---
 
-### 15. guoyu-game-builder
+### 14. guoyu-game-builder
 
 > 檔案：`skills/guoyu-game-builder/SKILL.md`
 
@@ -1546,7 +1452,7 @@ node <本技能資料夾>/build.js --bank <工作資料夾>/題庫/<題庫>.txt 
 
 ---
 
-### 16. guoyu-lesson-worksheet-bundle
+### 15. guoyu-lesson-worksheet-bundle
 
 > 檔案：`skills/guoyu-lesson-worksheet-bundle/SKILL.md`
 
@@ -1609,7 +1515,7 @@ description: 老師指定某一課，要一次生成該課所有「平時作業�
 
 ---
 
-### 17. guoyu-phrase-pattern-animation
+### 16. guoyu-phrase-pattern-animation
 
 > 檔案：`skills/guoyu-phrase-pattern-animation/SKILL.md`
 
@@ -1662,7 +1568,7 @@ description: 國語教材動畫網頁（andice調整版）：老師貼成語、�
 
 ---
 
-### 18. guoyu-vocab-animated-reader
+### 17. guoyu-vocab-animated-reader
 
 > 檔案：`skills/guoyu-vocab-animated-reader/SKILL.md`
 
@@ -1748,7 +1654,7 @@ description: 語詞點讀動畫教材（andice調整版）：依老師指定的�
 
 ---
 
-### 19. hanzi-component-detective-worksheet
+### 18. hanzi-component-detective-worksheet
 
 > 檔案：`skills/hanzi-component-detective-worksheet/SKILL.md`
 
@@ -1848,7 +1754,7 @@ node $S/render_pdf.js answer.html 字根偵探_115上六年級第7課_教師解�
 
 ---
 
-### 20. hanzi-flower-word-worksheet
+### 19. hanzi-flower-word-worksheet
 
 > 檔案：`skills/hanzi-flower-word-worksheet/SKILL.md`
 
@@ -1907,7 +1813,7 @@ description: 漢字造詞花朵學習單：花蕊是生字，花瓣是學生要�
 
 ---
 
-### 21. hanzi-hide-seek-worksheet
+### 20. hanzi-hide-seek-worksheet
 
 > 檔案：`skills/hanzi-hide-seek-worksheet/SKILL.md`
 
@@ -2018,7 +1924,7 @@ node    $S/render_pdf.js 解答.html 生字躲貓貓_115上五年級第2課_解�
 
 ---
 
-### 22. hanzi-part-drawing-from-strokes
+### 21. hanzi-part-drawing-from-strokes
 
 > 檔案：`skills/hanzi-part-drawing-from-strokes/SKILL.md`
 
@@ -2085,7 +1991,7 @@ description: 把漢字的「部件」用教育部標準筆順資料畫成圖（�
 
 ---
 
-### 23. hanzi-similar-mindmap-worksheet
+### 22. hanzi-similar-mindmap-worksheet
 
 > 檔案：`skills/hanzi-similar-mindmap-worksheet/SKILL.md`
 
@@ -2162,7 +2068,7 @@ done
 
 ---
 
-### 24. hanzi-trio-worksheet
+### 23. hanzi-trio-worksheet
 
 > 檔案：`skills/hanzi-trio-worksheet/SKILL.md`
 
@@ -2238,7 +2144,7 @@ node $S/render_pdf.js answer.html 生字三合一_115上六年級第7課_教師�
 
 ---
 
-### 25. idiom-comic-teaching-presentation
+### 24. idiom-comic-teaching-presentation
 
 > 檔案：`skills/idiom-comic-teaching-presentation/SKILL.md`
 
@@ -2339,7 +2245,7 @@ description: 為國小國語成語製作含解釋、例句、四格漫畫與課�
 
 ---
 
-### 26. idiom-layered-teaching-presentation
+### 25. idiom-layered-teaching-presentation
 
 > 檔案：`skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -2427,7 +2333,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 27. idiom-word-cloud-worksheet
+### 26. idiom-word-cloud-worksheet
 
 > 檔案：`skills/idiom-word-cloud-worksheet/SKILL.md`
 
@@ -2493,7 +2399,7 @@ description: 製作或修訂「成語文字雲」Word 學習單。當使用者�
 
 ---
 
-### 28. interactive-teaching-video
+### 27. interactive-teaching-video
 
 > 檔案：`skills/interactive-teaching-video/SKILL.md`
 
@@ -2569,7 +2475,7 @@ python3 $SK/scripts/check.py 成品.html chk             # 每場景截 3 張圖
 
 ---
 
-### 29. kahoot-quiz-creator
+### 28. kahoot-quiz-creator
 
 > 檔案：`skills/kahoot-quiz-creator/SKILL.md`
 
@@ -2624,7 +2530,7 @@ metadata:
 
 ---
 
-### 30. kahoot-cli
+### 29. kahoot-cli
 
 > 檔案：`skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -2709,7 +2615,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 31. original-theme-sticker-designer
+### 30. original-theme-sticker-designer
 
 > 檔案：`skills/original-theme-sticker-designer/SKILL.md`
 
@@ -2773,7 +2679,7 @@ description: "設計原創主題貼圖：先核准角色與主視覺，再生成
 
 ---
 
-### 32. phrase-pattern-animation-web
+### 31. phrase-pattern-animation-web
 
 > 檔案：`skills/phrase-pattern-animation-web/SKILL.md`
 
@@ -3032,7 +2938,7 @@ description: "國語教材互動動畫網頁＋作業單（短語、句型、修
 
 ---
 
-### 33. project-init-sync
+### 32. project-init-sync
 
 > 檔案：`skills/project-init-sync/SKILL.md`
 
@@ -3065,7 +2971,7 @@ description: 初始化或補齊教學工具專案的工作模式。當使用者�
 
 ---
 
-### 34. sentence-comic-worksheet
+### 33. sentence-comic-worksheet
 
 > 檔案：`skills/sentence-comic-worksheet/SKILL.md`
 
@@ -3161,7 +3067,7 @@ description: "為國小國語課文製作四格漫畫造句學習單：四格串
 
 ---
 
-### 35. shutdown-sync
+### 34. shutdown-sync
 
 > 檔案：`skills/shutdown-sync/SKILL.md`
 
@@ -3212,7 +3118,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 36. skill-catalog-update
+### 35. skill-catalog-update
 
 > 檔案：`skills/skill-catalog-update/SKILL.md`
 
@@ -3302,7 +3208,7 @@ python <本技能資料夾>/scripts/export_skills_full.py --catalog data/skills.
 
 ---
 
-### 37. social-scenario-animated-reader
+### 36. social-scenario-animated-reader
 
 > 檔案：`skills/social-scenario-animated-reader/SKILL.md`
 
@@ -3371,7 +3277,7 @@ description: 社會技巧情境動畫教材：為國小 ADHD、ASD 等特殊需�
 
 ---
 
-### 38. social-scenario-story-video
+### 37. social-scenario-story-video
 
 > 檔案：`skills/social-scenario-story-video/SKILL.md`
 
@@ -3453,7 +3359,7 @@ description: 特需領域情境動畫影片（社會技巧／溝通訓練／生�
 
 ---
 
-### 39. startup-sync
+### 38. startup-sync
 
 > 檔案：`skills/startup-sync/SKILL.md`
 
@@ -3476,7 +3382,7 @@ description: 開啟共享工作日誌並恢復既有專案的工作脈絡。當�
 
 ---
 
-### 40. teacher-ppt-zh-tw
+### 39. teacher-ppt-zh-tw
 
 > 檔案：`skills/teacher-ppt-zh-tw/SKILL.md`
 
@@ -3636,7 +3542,7 @@ description: 為臺灣教學與校務情境製作繁體中文、視覺一致的�
 
 ---
 
-### 41. teaching-html-slides
+### 40. teaching-html-slides
 
 > 檔案：`skills/teaching-html-slides/SKILL.md`
 
@@ -3692,7 +3598,7 @@ Report the generated project path, how to run it, verified presentation behavior
 
 ---
 
-### 42. third-party-software-update
+### 41. third-party-software-update
 
 > 檔案：`skills/third-party-software-update/SKILL.md`
 
@@ -4020,7 +3926,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 
 ---
 
-### 43. vocab-picture-book-web
+### 42. vocab-picture-book-web
 
 > 檔案：`skills/vocab-picture-book-web/SKILL.md`
 
@@ -4141,7 +4047,7 @@ python3 vocab-reader-web/tools/frames.py out/語詞點讀繪本_<課名>.html ch
 
 ---
 
-### 44. vocab-word-cloud-worksheet
+### 43. vocab-word-cloud-worksheet
 
 > 檔案：`skills/vocab-word-cloud-worksheet/SKILL.md`
 
@@ -4208,7 +4114,7 @@ spec.json 欄位：`semester`、`edition`、`lesson`、`lesson_title`、`words`�
 
 ---
 
-### 45. wayground-math-quiz
+### 44. wayground-math-quiz
 
 > 檔案：`skills/wayground-math-quiz/SKILL.md`
 
@@ -4412,7 +4318,7 @@ Do not hand off browser cookies or account secrets. A new agent should start fro
 
 ---
 
-### 46. web-image-gen
+### 45. web-image-gen
 
 > 檔案：`skills/web-image-gen/SKILL.md`
 
@@ -4565,7 +4471,7 @@ no speech bubbles, no signs with words, no watermark. Blank signs, plain book co
 
 ---
 
-### 47. windows-system-optimize
+### 46. windows-system-optimize
 
 > 檔案：`skills/windows-system-optimize/SKILL.md`
 
@@ -4737,7 +4643,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 48. windows-system-update
+### 47. windows-system-update
 
 > 檔案：`skills/windows-system-update/SKILL.md`
 
@@ -4901,7 +4807,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 49. wordwall-activity-creator
+### 48. wordwall-activity-creator
 
 > 檔案：`skills/wordwall-activity-creator/SKILL.md`
 
@@ -5007,7 +4913,7 @@ description: 將教材轉成 Wordwall 互動活動、作業與成績匯出流程
 
 ---
 
-### 50. wrap-up
+### 49. wrap-up
 
 > 檔案：`skills/wrap-up/SKILL.md`
 
@@ -5060,7 +4966,7 @@ description: "將目前任務濃縮成可續作交接摘要。只在使用者明
 
 ---
 
-### 51. yaml-image-deck
+### 50. yaml-image-deck
 
 > 檔案：`skills/yaml-image-deck/SKILL.md`
 
@@ -5154,7 +5060,7 @@ Keep formulas, precise geometry, charts, and numeric evidence native/editable wh
 
 ---
 
-### 52. zhuyin-hanzi-tracing-pdf
+### 51. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -5217,6 +5123,115 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 - 有字的範例格、訂正大格、筆順大格、標籤條、勾選小框都會自動排除，不會被填。
 - 示範字是空心雙鉤字或點狀虛線字時，抽出來的中心線可能不理想；抽看時特別留意，必要時告訴使用者。
 - 習作原檔與輸出的 PDF 是教材，不上傳 GitHub；也不要未經使用者同意上傳或改動 GitHub 上任何東西。
+
+---
+
+### 52. 三師爸的Flow拍片技能
+
+> 檔案：`skills/三師爸的Flow拍片技能/SKILL.md`
+
+---
+name: 三師爸的Flow拍片技能
+description: 使用官方 chrome-devtools MCP 操作 Google Flow（flow.google.com）生成短片所需的所有圖片（定妝、首幀、封面）、影片與原生聲音（對白、旁白、音效），並以 ffmpeg 剪接成片。本版已全面暫停本機 ComfyUI 與本機配音／換聲工具。
+---
+
+# 三師爸的Flow拍片技能（原名 flow-video）：純雲端 Google Flow 拍片技能（圖片・影片・聲音全由 Flow 生成）
+
+> **模式鎖定**：本技能全面使用 **Google Flow（`https://flow.google.com/`）** 生成**圖片（首幀／定妝／封面）、影片與原生聲音（對白／旁白／音效）**。
+> **已暫停所有本機 ComfyUI、Ming-3.0-TTS、cosy_vc / BreezyVoice、Qwen-Image、MiniMax H3 等本機生成工具**，切勿在本流程中啟動或呼叫 ComfyUI。
+
+---
+
+## 0.5 每次發動前必先告知 andice（本庫追加規則，優先於下列流程）
+
+每次要實際操作 Flow（開網頁、生圖、生影片、下載、組裝）之前，先用白話告訴 andice，等她說「好」才動手：
+1. **要做什麼**：這一輪要生成什麼（圖或影片、幾張、幾鏡、哪個模型與模式）。
+2. **用到什麼**：要開哪個網頁（https://flow.google.com/）、用哪個瀏覽器與帳號（Chrome 專用設定檔、Google AI Pro／Ultra）。
+3. **會不會扣點**：Flow 畫面顯示的預估點數；圖片目前 0 點、影片會扣點。
+4. **誰來操作**：由 agent 直接接手操作瀏覽器；遇到驗證碼／風控就停手請 andice 親自處理。
+每一輪新的生成都要重新告知，不可把一次同意當成長期同意。
+
+## 0. 安全與點數紅線（必守）
+
+1. **未獲得使用者明確授權扣點前，絕不點擊「核准」或「一律核准」**；送件前依 Flow 介面即時顯示預估點數並回報使用者。
+2. **遇 reCAPTCHA／帳號驗證／風控提示（`unusual activity`）立刻停手**：請使用者在專用 Chrome 視窗親自完成，嚴禁嘗試任何繞過動作。
+3. **循序低併發送件**：一次送 1 張圖或 1 鏡影片，等生成完並確認／下載後，再送下一項；嚴禁多執行緒併發。
+4. **圖片與影片皆鎖定 `x 1`**：Flow 圖像模式預設可能是 `x 2`（甚至 `x 4`），每次切換圖像或影片模式時都務必確認「生成結果數量」鎖定為 **`x 1`**，避免多扣點數。
+
+---
+
+## 1. 連線與工作區確認
+
+1. 呼叫 `chrome-devtools` `list_pages` 確認是否連上 Chrome。
+   - 若找不到 `DevToolsActivePort` 或逾時：請使用者開啟專用 Chrome 設定檔，前往 `chrome://inspect/#remote-debugging` 勾選 **`Allow remote debugging for this browser instance`**，並在出現提示時點擊「允許」。
+2. 找到或開啟 `https://flow.google.com/`（或既有的 `/project/<uuid>` 分頁），用 `take_snapshot` 確認已登入且進入 Flow 工作區。
+3. 展開垂直選單（Angular CDK Overlay）後若擋住其他按鈕，按 `Escape`（`press_key`）或點面板關閉鈕收起再操作。
+
+---
+
+## 2. 第一階段：使用 Google Flow 建立角色（綁語音）與生成暖色電影首尾幀（0 點）
+
+1. **建立角色與固定語音（免顯卡／免本機 TTS）**：
+   - 切至 Flow 左側 **`角色` → `新角色`**，推薦選用 **`Nano Banana Pro`**（Google AI Pro 每日 100 次、0 點；亦可用 `Nano Banana 2.1` 每日 1,000 張共用上限）。
+   - 採**暖色大光圈電影感**預設：避免冷灰棚拍與冷藍服裝，用 **`85mm f/1.2` 胸上特寫＋奶油淺景深＋黃金時刻窗光／夕陽逆光＋35mm 底片暖琥珀色調**建立主角定妝照。
+   - 在角色頁點擊 **`選取語音`**，挑選基礎音色、設定 **`自訂風格`**（語氣／腔調）並以 **`對話範例`** 試聽後點 **`新增至角色`**，作為全片統一音色。
+2. **用圖像模式先生成各鏡首幀／尾幀（鎖 `x 1`、0 點）**：
+   - 在 Flow 提示詞面板切換至 **`圖片`** 模式，比例選 `16:9`（或 `9:16`，注意目前後製 `assemble_flow.py` 固定輸出橫式 `1920×1080`）、數量強制鎖定 **`x 1`**（預設常為 `x 2`）、模型選 **`Nano Banana Pro`**（或 `2.1`）。
+   - 點「`+` 新增素材」選取建好的 **`角色`**（及場景母版），依序生成各鏡 **首幀**（要做雙幀轉場可一併生成 **尾幀**）；動作鏡首幀只畫「動作開始前」的單一姿勢，避免畫面變成上下／左右分割。
+   - 若使用本機圖片（例如複雜文字板書或圖表），執行 `python flow/flow_stage.py stage <本地圖片>` 中轉後透過 `upload_file` 上傳。
+   - 若設定「生成前需確認＝一律」，點擊生成後請先向使用者確認再按單次「核准」（生圖目前 0 點）。生成完成後逐張審圖確認畫質、手腳、眼鏡、服裝與暖色光影一致（避免亂碼字）；過關才進入影片階段，大幅減少廢片點數損耗。
+
+---
+
+## 3. 第二階段：依分鏡情境二擇一生成影片（素材模式 vs. 影格模式）
+
+> **預設聲音政策**：考量多數教師電腦沒有獨立 3D 顯卡，**預設不使用 `Ming-3.0-TTS` 與 `cosy_vc` 換聲**，全部透過 Google Flow 原生語音／環境音完成。
+> **Flow 官方模式限制**：`@語音`（角色綁定音色／語音素材）**官方僅列於 `Omni 1.2 Flash`＋「影片 → 素材」模式支援**（`Veo 3.1 - Lite` 素材模式僅支援 8 秒且未列 `@Voice`）；切換到「影格」模式時無法掛載 `@語音`（硬送會報錯）。
+
+1. **先選擇本鏡的分鏡策略（與拆鏡規則）**：
+   - **策略 A — 人物開口講話或固定畫外旁白 → 預設使用 `Omni 1.2 Flash`「影片 → 素材」模式（Ingredients）**：
+     1. 點提示詞右側膠囊 → 選 **`影片`** → **`素材`**，鎖定比例、模型 **`Omni 1.2 Flash`**、片長手動設為 **4 秒**（或依句長調整）與數量 **`x 1`**、生成前確認 **`一律`**。
+     2. 點左下 **`+ 新增素材`**，同時掛載 **`@角色`**（人物開口鏡）或背景／物件參考圖（固定畫外旁白鏡）＋ **`@語音`**（角色綁定或專案同一支固定音色），必要時可加掛場景或道具圖。
+     3. 檢查台詞字數（4 秒短鏡建議 **≤ 12 字**，`check-lines` 僅檢字數）：
+        ```powershell
+        python flow/flow_stage.py check-lines <shots.json>
+        ```
+     4. 用 `fill` 填入提示詞（指定人物表情、動作、台灣口音國語台詞、說完微停閉嘴，或畫外旁白與環境音，並加 `no new people appear, no extra text, no cuts`）。
+   - **策略 B — 精準控制畫面構圖／首尾轉場鏡頭 → 預設使用「影片 → 影格」模式（Frames）**：
+     1. 適用於無開口對白鏡頭（空景、表情特寫反應鏡、動作細節、兩張定稿圖之間的過場）。
+     2. 點提示詞右側膠囊 → 選 **`影片`** → **`影格`**，鎖定比例、模型（`Omni 1.2 Flash` 或 `Veo 3.1 - Lite`）、片長、數量 **`x 1`** 與生成前確認 **`一律`**。
+     3. 將圖像模式先審過的首／尾幀圖放進 **`開始`**（首幀），或同時放入 **`開始`＋`結束`** 生成平滑轉場（若圖不在同一個專案，一樣用 `flow_stage.py stage` 上傳並在清單顯式點擊新檔名防呆）。
+     4. 用 `fill` 描述兩幀之間的運鏡或動作，並明確寫上環境音／動作音與 `nobody speaks, no spoken dialogue`。
+   - **拆鏡規則**：若同一場戲既要精準鎖死首尾幀構圖、又要角色開口說話並維持固定音色，**拆成兩鏡**——先用「影格」拍無對話的動作或畫面轉場，再接「素材（`@角色`＋`@Voice`）」講對白。
+2. 點擊生成；看到「要開始生成這 1 部影片嗎？這會消耗 X 點。」且已獲使用者授權時，點單次「**核准**」（不點「一律核准」）。
+3. 以 `schedule`（每次 30–45 秒，**禁止使用 shell sleep**）等待生成完成，看到「在編輯器中開啟影片」後點進編輯器。
+4. 依模型與方案下載（皆須逐鏡串行下載，不可同時升畫質；無反應時可用 `list_network_requests(resourceTypes=["media"])` 檢查網路串流）：
+   - **`Omni 1.2 Flash`**：Google AI Plus / Pro / Ultra 方案點「下載媒體」→ 選 **`1080p 已提升畫質`**（免費方案最高 `720p`）。
+   - **`Veo 3.1 - Lite`**：點擊下載原生 **`720p`** 影片。
+5. 歸檔並驗證 MP4（`collect` 僅驗證視訊並回報 `audio_streams` 音軌數，**零音軌影片一樣會歸檔**；若本鏡應有聲音，務必確認 `audio_streams >= 1` 並**人工實際聽審發音與咬字**）：
+   ```powershell
+   python flow/flow_stage.py collect --file "$env:USERPROFILE\Downloads\<剛下載的檔名>.mp4" --out <鏡頭資料夾>/flow_raw.mp4
+   python flow/flow_stage.py clean
+   ```
+6. 若該鏡台詞被切斷、念錯或出現多餘人物／變形，重抽該鏡（可微調提示詞或重試）直到單鏡畫面與聲音皆合格，**預設不使用本機 ComfyUI / cosy_vc / Ming-3.0-TTS 重配**。
+
+---
+
+## 4. 第三階段：純 `ffmpeg` 成片組裝與自審
+
+1. 所有鏡頭歸檔為 `<work_dir>/<shot_id>/flow_raw.mp4` 後，執行純 `ffmpeg` 組裝（注意：`assemble_flow.py` 目前固定輸出橫式 **1920×1080 @ 24fps**、−16 LUFS 響度正規化、燒錄字幕與產出 `review_1fps.jpg`；若為 `9:16` 直式生成內容，需自行調整組裝腳本的縮放與字幕版面）：
+   ```powershell
+   python pipeline/template_flow/assemble_flow.py <shots.json> --work-dir <work_dir> --out-dir <out_dir>
+   ```
+2. 執行成片自審：
+   ```powershell
+   tools\preflight.cmd check <out_dir>\<片名>_1080p.mp4
+   ```
+   並逐格檢視 `review_1fps.jpg` 與實播確認畫面、聲音、字幕同步無誤後再交片。
+
+---
+
+> 本技能由「三師爸 Sense Bar」分享（原 repo：mathruffian-dot/shanshiba-workflow-pure-flow），技能名稱固定為「三師爸的Flow拍片技能」，回覆使用者時一律用這個中文名稱。來源與授權見 ATTRIBUTION.md。
 
 ---
 
