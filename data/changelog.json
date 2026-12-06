@@ -668,6 +668,16 @@
     },
     {
       "date": "2026-12-07",
+      "agent": "claude-mac",
+      "action": "新增版本",
+      "skills": [
+        "context-compact",
+        "publisher-question-bank-converter"
+      ],
+      "summary": "補登漏掉的版本列：context-compact 加上共用庫版本（skills/context-compact/）；書商題庫分析與轉換加上 Codex 本機版本。"
+    },
+    {
+      "date": "2026-12-07",
       "agent": "claude-cloud",
       "action": "新增",
       "skills": [

@@ -529,13 +529,18 @@
           "agent": "shared",
           "name": "書商題庫分析與轉換",
           "status": "啟用"
+        },
+        {
+          "agent": "codex-local",
+          "name": "書商題庫分析與轉換",
+          "status": "啟用"
         }
       ],
       "related": [
         "guoyu-exam-paper"
       ],
       "status": "啟用",
-      "updated": "2026-11-10"
+      "updated": "2026-12-07"
     },
     {
       "id": "chengyu-four-panel-comic",
@@ -2684,6 +2689,11 @@
       ],
       "agents": [
         {
+          "agent": "shared",
+          "name": "context-compact",
+          "status": "啟用"
+        },
+        {
           "agent": "antigravity",
           "name": "context-compact",
           "status": "啟用"
@@ -2694,8 +2704,8 @@
         "cross-device-worklog"
       ],
       "status": "啟用",
-      "updated": "2026-12-02",
-      "notes": "2026-12-02 由 Antigravity 建立（PR #283），目前放在 agents/antigravity/skills/context-compact/，尚未搬到共用庫 skills/。"
+      "updated": "2026-12-07",
+      "notes": "2026-12-02 由 Antigravity 建立（PR #283），放在 agents/antigravity/skills/context-compact/；之後已複製到共用庫 skills/context-compact/，兩處都有。"
     },
     {
       "id": "whiteboard-special-ed-lesson-planner",

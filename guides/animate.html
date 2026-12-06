@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>animate 技能操作示範</title>
+<meta name="description" content="用 Claude 寫程式做動畫短片：入門、中階、進階三階段示範，含範例提示詞、安裝步驟與組合技。">
+<style>
+:root{
+  --bg:#faf8f4; --card:#ffffff; --ink:#23211d; --muted:#6a655c; --line:#e4dfd5;
+  --accent:#c8501e; --accent-soft:#fbe9df; --ok:#2f7d4f; --warn:#a15c00; --warn-soft:#fff3dc;
+  --code-bg:#f2eee6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17150f; --card:#201d16; --ink:#efeadf; --muted:#a49d8f; --line:#38332a;
+    --accent:#f08a5b; --accent-soft:#3a2418; --ok:#6cc08c; --warn:#f0b35c; --warn-soft:#37290f;
+    --code-bg:#2a261d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+header{padding:40px 0 16px}
+header .tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600}
+h1{font-size:30px;line-height:1.3;margin:12px 0 8px}
+h2{font-size:23px;margin:0 0 4px;line-height:1.35}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}
+.lead{color:var(--muted);font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+section{margin-top:40px;scroll-margin-top:60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.stage{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.badge{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
+.meta{font-size:14px;color:var(--muted)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .card{margin:0}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--accent);color:var(--accent);font-weight:700;font-size:14px;display:grid;place-items:center}
+.prompt{position:relative;background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:12px 84px 12px 14px;margin:8px 0;
+  font-size:15px;white-space:pre-wrap;word-break:break-word}
+.prompt button{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer}
+.prompt button:hover{border-color:var(--accent);color:var(--accent)}
+code{background:var(--code-bg);border-radius:5px;padding:1px 6px;font-size:.92em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.note{border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0}
+.good{border-left:4px solid var(--ok);background:var(--card);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:600}
+.scroll{overflow-x:auto}
+a{color:var(--accent)}
+footer{margin-top:50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:520px){h1{font-size:25px}.prompt{padding-right:14px;padding-top:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">技能操作示範</span>
+  <h1>animate：用 Claude 寫程式做動畫短片</h1>
+  <p class="lead">不用 AI 生影片、不用動畫軟體。Claude 把每個字、每根長條都寫成程式，一格一格畫出來，最後輸出 MP4。文字清楚、數字準確，哪裡不對只改那一處。</p>
+</header>
+
+<nav>
+  <a href="#why">為什麼這樣做</a>
+  <a href="#l1">入門：免費網頁版</a>
+  <a href="#l2">中階：桌面版</a>
+  <a href="#l3">進階：animate 工具包</a>
+  <a href="#class">教學現場提示詞</a>
+  <a href="#combo">組合技</a>
+  <a href="#prompts">提示詞範本</a>
+  <a href="#res">外國資源簡介</a>
+  <a href="#hot">熱門提示詞選讀</a>
+  <a href="#cross">換電腦與疑難排解</a>
+</nav>
+
+<section id="why">
+  <h2>先搞懂：這跟「AI 生成影片」差在哪</h2>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">AI 生成影片</h3>
+      <p>模型直接生出整段畫面，像真的，但畫面上的字常常模糊、數字可能對不上。適合真人、實拍感的場景。</p></div>
+    <div class="card"><h3 style="margin-top:0">Claude 寫程式做動畫</h3>
+      <p>字、數字、圖形都是程式畫的，你給什麼數字就是什麼數字，改一處不會牽動其他處。做不到真人與實拍場景。</p></div>
+  </div>
+  <p>適合：簡報動態圖表、行銷短片、概念說明、年表與歷史、教學說明動畫。</p>
+  <div class="note">官方的 Claude Motion 目前只開放給團隊與企業方案。下面三種做法不需要它，三個階段的難度與需求逐級增加。</div>
+
+  <div class="scroll"><table>
+    <tr><th></th><th>入門</th><th>中階</th><th>進階</th></tr>
+    <tr><th>用什麼</th><td>Claude 網頁版</td><td>Claude 桌面版的 Code 分頁</td><td>桌面版＋animate 工具包</td></tr>
+    <tr><th>費用</th><td>免費帳號即可</td><td>Code 需付費方案</td><td>需付費方案</td></tr>
+    <tr><th>要安裝嗎</th><td>不用</td><td>裝桌面版</td><td>再裝外掛與 Node、ffmpeg、Playwright</td></tr>
+    <tr><th>適合</th><td>一次性的簡報動畫</td><td>要用電腦裡的檔案、要改多版</td><td>要特定畫風、有故事的作品</td></tr>
+    <tr><th>約需時間</th><td>約 3 分鐘</td><td>數分鐘到十數分鐘</td><td>約 40 分鐘（可離開做別的事）</td></tr>
+  </table></div>
+</section>
+
+<section id="l1">
+  <div class="stage"><div class="badge">1</div><h2>入門：免費網頁版，一句話拿到 MP4</h2></div>
+  <p class="meta">對應影片 2:35–5:40｜不用安裝任何東西</p>
+  <div class="card">
+    <ol class="steps">
+      <li><b>登入網頁版 Claude。</b>免費帳號即可，預設模型就能做。</li>
+      <li><b>把資料交給它。</b>把表格檔拖進對話框，或按左下角「＋」選上傳檔案。資料直接附檔，比叫它上網找更不容易出錯。</li>
+      <li><b>打一句話，講清楚三件事：</b>給它什麼資料、影片幾秒、畫面尺寸；最後加一句「給我 MP4 檔」。</li>
+      <li><b>等它做。</b>它會讀表格、算數字、寫程式、畫畫面，畫完還會自己檢查（影片示範中它自己發現大數字太靠邊並修好）。示範約 3 分鐘。</li>
+      <li><b>下載。</b>對話框右側出現播放器，右上角有下載鍵，得到一般 MP4。</li>
+      <li><b>放進簡報。</b>PowerPoint：插入 → 視訊。Google 簡報：先傳到 Google 雲端硬碟，再插入 → 影片。</li>
+    </ol>
+    <h3>範例提示詞（改成你的資料）</h3>
+    <div class="prompt" data-copy>把附件這份營收表做成一支 30 秒的動態報告影片，長條圖一根一根長出來，最後停在最新一季的數字並標出成長倍數。
+尺寸 1920×1080，畫面文字用繁體中文，最後給我 MP4 檔。</div>
+    <div class="note">網頁版附件有大小限制（影片示範提到單檔不超過 30MB），要處理一堆檔案請改用中階。</div>
+  </div>
+</section>
+
+<section id="l2">
+  <div class="stage"><div class="badge">2</div><h2>中階：桌面版，直接讀你的資料夾</h2></div>
+  <p class="meta">對應影片 5:41–10:20｜用資料夾工作，做好的檔案直接存回去</p>
+  <div class="card">
+    <p>跟網頁版最大的差別：不用一個一個上傳下載，它直接讀資料夾，成品也存回同一個資料夾。幾天後想改，開同一個資料夾再說一次就好。</p>
+    <ol class="steps">
+      <li><b>安裝桌面版 Claude。</b>官網下載，Mac、Windows 都有，用平常的帳號登入。Code 分頁需要付費方案。</li>
+      <li><b>準備一個資料夾。</b>放進這次要用的資料（營收表、商品照、標誌、參考設計）。</li>
+      <li><b>開新對話：</b>點上方「Code」→ 新對話 → 對話框左邊「＋」→ <code>Add folder</code> → 選剛才的資料夾。對話框下方出現資料夾名稱，代表它看得到檔案。</li>
+      <li><b>打需求。</b>第一次它讀寫檔案、執行程式前會詢問，看清楚它要做什麼再按允許。</li>
+      <li><b>不滿意就在同一個對話指定修改處。</b>它改的是資料夾裡同一份程式，改完重新輸出，不用從頭來。</li>
+    </ol>
+    <h3>範例提示詞：15 秒 IG 限時動態</h3>
+    <div class="prompt" data-copy>做一支 15 秒的直式 IG 限時動態（1080×1920）。
+資料只有這四項：品名「桂花烏龍拿鐵」、「秋季新品」、「11/1 上市」、「第二杯半價」。
+畫面上的文字只能用這四項，不要自己增加任何文字。要有配樂，最後給我 MP4。</div>
+    <div class="note"><b>一定要加「文字只能用這四項」。</b>影片作者第一次試時，AI 自己多寫了沒給的內容，沒注意就發出去會出事。</div>
+    <h3>修改範例</h3>
+    <div class="prompt" data-copy>優惠那行字再大一點，背景換成暖一點的顏色，改完重新輸出 MP4。</div>
+    <div class="good">小技巧：有想要的感覺，就把喜歡的海報、以前做過的設計存進同一個資料夾，跟它說「參考這些的風格」，成品會更接近。</div>
+  </div>
+</section>
+
+<section id="l3">
+  <div class="stage"><div class="badge">3</div><h2>進階：animate 工具包，換出特定畫風</h2></div>
+  <p class="meta">對應影片 10:55–16:30｜原作者 cth9191，GitHub：<a href="https://github.com/cth9191/animate" target="_blank" rel="noopener">cth9191/animate</a>（MIT）</p>
+  <div class="card">
+    <p>只給一句話，Claude 通常做出「會動的投影片」。animate 把七種畫風的畫法與一套固定製作流程寫成技能，Claude 照著做，就能做出剪紙、版畫、像素那種有風格的作品。</p>
+    <h3>七種內建畫風</h3>
+    <div class="scroll"><table>
+      <tr><th>畫風</th><th>長相</th></tr>
+      <tr><td>剪紙（cut paper）</td><td>撕紙、陰影、蠟筆、有臉的角色</td></tr>
+      <tr><td>交叉線墨水（crosshatch）</td><td>版畫插圖感，線條會抖動，暖紙色</td></tr>
+      <tr><td>孔版印刷（riso）</td><td>三色油墨、網點、套色偏移</td></tr>
+      <tr><td>素描本（sketchbook）</td><td>鉛筆灰加一個重點色，手寫字</td></tr>
+      <tr><td>數學風（math）</td><td>黑底、座標圖形、顏色對應變數</td></tr>
+      <tr><td>像素（pixel）</td><td>低解析度，不同年代的畫面</td></tr>
+      <tr><td>等角線稿（isometric）</td><td>精準的等角線條，一個深色重點</td></tr>
+    </table></div>
+    <p>也可以給它參考圖（影片、截圖、網頁），它會量出配色、線條粗細、質感與節奏，先畫一兩張跟參考圖並排比對，你點頭後存成自己的畫風。</p>
+
+    <h3>步驟一：安裝（每台電腦各一次）</h3>
+    <div class="note"><b>安裝前請先確認安全。</b>外掛可以讓 Claude 在你的電腦上做事，只加信任的來源。最簡單的方法：請 Claude Code「幫我看一下這個工具包有沒有可疑或危險的動作」，確認沒問題再同步。原作者隨時可能更新內容，所以每次安裝前都建議再確認。</div>
+    <p><b>方法 A：桌面版畫面操作（影片示範的做法）</b></p>
+    <ol class="steps">
+      <li>桌面版切到 Code，按對話框左邊「＋」→ <code>Plugins</code> → <code>Browse plugins</code>。</li>
+      <li>右上角 <code>Add</code> → <code>Add marketplace</code> → <code>Add from a repository</code>。</li>
+      <li>網址欄輸入 <code>cth9191/animate</code>（要用自己的備份版就輸入 <code>andice0107/animate</code>）。</li>
+      <li>看完安全提醒、檢查沒問題後按 <code>Sync</code>。清單出現 Animate，右下角跳出「已安裝」提示。</li>
+      <li>回到對話框輸入 <code>/</code>，清單看得到 <code>animate</code> 就成功了，之後每個新對話都能用。</li>
+    </ol>
+    <p><b>方法 B：指令</b></p>
+    <div class="prompt" data-copy>/plugin marketplace add andice0107/animate
+/plugin install animate@animate</div>
+    <p><b>方法 C：手動複製</b>：把 repo 裡 <code>plugins/animate/skills/animate/</code> 整個資料夾複製到 <code>~/.claude/skills/animate/</code>。</p>
+    <h3>步驟二：補齊環境</h3>
+    <p>工具包要靠幾個小程式把畫面輸出成影片：<b>Node 18 以上</b>、<b>ffmpeg</b>、<b>Playwright 與 Chromium</b>。第一次用時如果它說少了什麼，直接跟它說「幫我裝好」，跳出詢問時按允許。要自己裝：</p>
+    <div class="prompt" data-copy>npm i -g playwright && npx playwright install chromium</div>
+    <p>要做旁白才需要另外裝 Python 的 <code>faster-whisper</code>（算每個字的時間），聲音可用 ElevenLabs 連接器，或用自己的錄音。</p>
+
+    <h3>步驟三：發動</h3>
+    <p>開新對話、選好資料夾，輸入 <code>/animate</code> 加上題目：</p>
+    <div class="prompt" data-copy>/animate 用 30 秒講完 4 萬年藝術史，從洞穴壁畫一路到今天，中間穿插一隻黃金獵犬出現在每個時代的畫裡，畫風用交叉線墨水</div>
+    <p>它不會馬上開工，流程是：</p>
+    <div class="scroll"><table>
+      <tr><th>關卡</th><th>你會看到</th><th>你要做的</th></tr>
+      <tr><td>0 問答</td><td>題目、格式、旁白、畫風、主角、音樂、是否放產品圖，附畫風選項與推薦</td><td>回答；不知道怎麼選就選它推薦的</td></tr>
+      <tr><td>1 故事大綱</td><td>編號的拍點表（每幾秒演什麼），事實會上網核對</td><td>同意或修改</td></tr>
+      <tr><td>2 畫風樣張</td><td>2–4 張全尺寸靜態畫面</td><td>每張點頭或要求調整</td></tr>
+      <tr><td>3 分鏡</td><td>整支片排成一張大圖，含聲音與轉場</td><td>依面板編號回覆好或不好</td></tr>
+      <tr><td>4 製作</td><td>寫程式、畫畫面、自己做配樂</td><td>不用盯著，可離開做別的事</td></tr>
+      <tr><td>5 交付</td><td>影片＋量測檢查：切換有沒有對準節拍、字有沒有被切掉、音量、旁白速度</td><td>看完給意見，會再修一輪</td></tr>
+    </table></div>
+    <div class="good">這三關（故事、畫風、分鏡）最值得認真看，在這裡改，比做完再改省事很多。影片示範的 4 萬年藝術史大約 40 分鐘完成，用掉 Max 帳號一週額度約 1%。</div>
+    <p>作品會建立在你的專案資料夾 <code>pieces/作品名/</code> 底下，可輸出 9:16、1:1、4:5、16:9，每種版面是重新排版而不是裁切。</p>
+  </div>
+</section>
+
+<section id="class">
+  <h2>教學現場提示詞：直接複製就能開工</h2>
+  <p>這一區是為資源班教學預先設計的提示詞。每一則都已經把流程排好：<b>先分析教材 → 提出規劃給你確認 → 你同意後才生成影片</b>。貼進新對話（Claude Code，已選好資料夾、已裝好 animate）就會發動技能。方括號 [ ] 的地方換成你的內容，用不到的行直接刪掉。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">使用前先看這四點</h3>
+    <ol class="steps">
+      <li><b>用「學生能力描述」決定難易度。</b>不寫學生姓名，只寫能力，例如：「識字量約低年級、需要注音、一次只能專注一個重點、句子要短、喜歡動物」。Claude 會依此決定字幕大小、速度、句長、重複次數與畫面複雜度。</li>
+      <li><b>教材附在資料夾裡。</b>課本頁面照片、語詞表、例句、解法、題目都放進對話選的資料夾，並在提示詞寫出檔名。學生姓名、學校名稱不要放進檔案。</li>
+      <li><b>每個「確認關卡」都要看。</b>在規劃階段改，比做完再改省很多時間。想換方向，直接回覆修改意見即可。</li>
+      <li><b>成品上課前老師要把關。</b>釋義、例句、注音、數字、解題步驟都請自己再核對一次，AI 的自我檢查不能取代老師。</li>
+    </ol>
+    <div class="note">畫面注音與特殊字形有時會畫錯，影片完成後請逐字看過。如果注音很重要，在提示詞裡加一句「注音一律以教育部標準為準，不確定的字先列出來讓我確認」。</div>
+  </div>
+
+  <h3>難易度怎麼設定（可直接放進「學生能力描述」）</h3>
+  <div class="scroll"><table>
+    <tr><th>能力情況</th><th>可以這樣寫</th><th>影片會怎麼設計</th></tr>
+    <tr><td>識字少、閱讀吃力</td><td>識字量低、需要注音、句子要很短、需要圖像與重複</td><td>字大、有注音、每畫面一個重點、同一句重複兩次、多用圖示與動作</td></tr>
+    <tr><td>能讀短句、理解較慢</td><td>能讀短句、抽象概念要用生活例子、一次一個重點</td><td>先生活情境再講概念，句子短，關鍵詞用顏色標出，節奏放慢</td></tr>
+    <tr><td>基礎尚可、需要整理與延伸</td><td>能讀一般課文、需要整理重點與舉一反三</td><td>可有比較、歸納與小測驗，節奏正常，有延伸例子</td></tr>
+  </table></div>
+
+  <h3>① 國語：單一語詞（2～4 字，含成語）</h3>
+  <p class="meta">約 1 分鐘以內。內容：語詞介紹（含意、用法、何時用）、情境故事、範例句子。不需要那麼久就縮短。</p>
+  <div class="prompt" data-copy>/animate 做一支國語語詞教學短片，語詞是「[語詞，例如：小心翼翼]」。
+【學生能力】[例：識字量約低年級、需要注音、一次只能專注一個重點、句子要短、喜歡動物]
+【影片內容】依序是：1）語詞是什麼（含意）；2）什麼時候用、怎麼用（用法）；3）一段短情境故事，讓學生看到這個語詞用在哪；4）2～3 個範例句子，句子難度符合上面的學生能力；5）一個小結。
+【長度】最長 1 分鐘，內容不需要就縮短，不要硬湊。
+【規格】16:9，畫面文字用繁體中文，語詞與關鍵字要大而清楚，注音標示正確；無旁白，用字幕與配樂；風格 [剪紙／素描本／由你推薦]。
+【釋義依據】以教育部《重編國語辭典修訂本》為準；不確定的地方列出來讓我確認，不要自己編。
+【流程】請依序：先給我「分析」（語詞的含意、常見用法與易混淆處、你建議的教學重點與情境），等我確認；再給我拍點表、畫風樣張與分鏡，等我確認；我說可以之後才開始製作。最後給我 MP4。</div>
+
+  <h3>② 國語：一課的語詞（多個語詞、可附教材）</h3>
+  <p class="meta">先放教材（語詞表、解釋、例句、課文）到資料夾，Claude 會先整理再規劃。每個語詞最多約 1 分鐘，可更短。</p>
+  <div class="prompt" data-copy>/animate 我要做一課的國語語詞教學影片。教材在資料夾裡：[檔名，例如：第三課語詞表.pdf、課文照片.jpg]。
+【學生能力】[能力描述，不寫姓名]
+【我提供的內容】[語詞表／語詞解釋／例句／課文／其他教材，沒有的行刪掉]
+【每個語詞的結構】語詞介紹（含意、用法、何時用）、情境故事、範例句子；沒有需要的部分可以省略，每個語詞最多 1 分鐘。
+【規格】全課做成一支影片，語詞之間用清楚的轉場，結尾做一個全課複習；16:9，畫面文字用繁體中文，注音標示正確；[有／無] 旁白。
+【流程】請依序：
+1）先分析我給的教材：列出所有語詞、你看到的難點（例如多音字、形近字、抽象詞）、哪些語詞適合用動畫情境，並指出教材裡不清楚或可能有誤的地方；
+2）依學生能力提出影片規劃：哪些語詞要詳細、哪些簡單帶過、順序、每個語詞大約幾秒，以及整體畫風建議；
+3）等我確認後，再給我拍點表、畫風樣張、分鏡，逐關等我確認；
+4）全部確認後才開始製作，最後給我 MP4。
+在我確認前，請不要開始製作影片。</div>
+
+  <h3>③ 數學：讓學生更容易理解課本的概念與解法</h3>
+  <p class="meta">先放教材（概念說明、例題、課本的解法），Claude 先分析，再規劃怎麼用動畫讓概念更清楚。</p>
+  <div class="prompt" data-copy>/animate 我要做一支數學概念教學影片，單元是「[單元名稱，例如：三位數加法進位]」。教材在資料夾裡：[檔名，例如：課本第 42～45 頁照片.jpg、習作題目.pdf]。
+【學生能力】[例：能做簡單計算但不理解為什麼要進位、需要具體圖像、步驟要一步一步慢慢來、容易分心]
+【我提供的內容】[數學概念說明／例題／課本的解法／常見錯誤，沒有的行刪掉]
+【目標】用學生更容易理解的方式，把課本要教的概念與做法講清楚：用具體圖像或操作動畫呈現「為什麼這樣算」，再帶出課本的步驟，最後用 1～2 題做示範。
+【規格】16:9，每個畫面一個重點，數字與符號大而清楚，關鍵步驟用顏色標示，數字必須與我提供的題目完全一致，畫面文字用繁體中文；[有／無] 旁白；風格 [數學風／剪紙／由你推薦]。
+【流程】請依序：
+1）先分析教材：這個單元的核心概念、先備知識、課本的解法步驟、學生可能的迷思與常見錯誤；
+2）提出「怎麼讓學生看懂」的規劃：用什麼具體比喻或圖像、分幾個段落、每段多長、示範題選哪一題，並說明和課本解法怎麼銜接；
+3）等我確認後，再給我拍點表、畫風樣張與分鏡，逐關等我確認；
+4）全部確認後才開始製作，最後給我 MP4。
+所有計算請再驗算一次並列給我看；我確認前請不要開始製作。</div>
+
+  <h3>④ 社會技巧：你給主題，Claude 先提出核心概念給你選</h3>
+  <p class="meta">這一則的重點是「先討論、你定案、才生成」：Claude 要先分析主題、提出可作為核心的概念選項，等你選定並討論完才規劃影片。</p>
+  <div class="prompt" data-copy>/animate 我要做社會技巧教學影片，主題是「[主題，例如：被拒絕時怎麼回應／輪流等待／邀請同學一起玩]」。
+【學生能力】[例：理解較慢、需要具體情境與示範、一次只能學一個行為、容易衝動／情緒起伏大]
+【我提供的內容】[教學目標／常見狀況描述／教材，沒有的行刪掉；不要寫學生或同學的真實姓名]
+【規格】16:9，用貼近學生生活的校園或家庭情境，角色用動物或卡通人物，不使用真實人物；[有／無] 旁白；風格 [剪紙／素描本／由你推薦]。
+【流程】請嚴格依序，每一步都要等我回覆才進下一步：
+1）先分析這個主題：重要概念有哪些、學生常見的困難、哪些行為要教；
+2）提出 3～4 個「可作為影片主要核心的概念」讓我選，每個說明它教什麼、適合什麼樣的學生、可用的情境；
+3）我選定後，和我討論並確認課程內容：情境、角色、要示範的正確與不適當的做法、學生要學會的一句話或一個動作、結尾怎麼收；
+4）我明確說「規劃確認」之後，才給我拍點表、畫風樣張、分鏡，逐關等我確認；
+5）全部確認後才開始製作，最後給我 MP4。
+在我說「規劃確認」之前，請不要開始製作影片。</div>
+
+  <h3>⑤ 溝通訓練（音量、聽不清楚時怎麼問、把話說完整、對話修復）</h3>
+  <div class="prompt" data-copy>/animate 我要做溝通訓練教學影片，主題是「[主題，例如：聽不清楚時怎麼請對方再說一次／用適當的音量說話／把一件事說完整]」。
+【學生能力】[例：能說短句、不容易主動求助、需要句型範例可以直接照著說]
+【我提供的內容】[教學目標／常見狀況／想教的句型，沒有的行刪掉；不要寫真實姓名]
+【影片要有】一個學生熟悉的情境、不適當的示範與適當的示範對照、可以直接模仿的「一句話」（字幕大字顯示）、結尾一個「換你試試看」的暫停提示。
+【規格】16:9，畫面文字用繁體中文，角色用動物或卡通人物；[有／無] 旁白；風格 [剪紙／素描本／由你推薦]。
+【流程】請依序：先分析主題與可教的重點，提出 3 個可作為核心的教學點讓我選；我選定並討論確認後，再給拍點表、畫風樣張與分鏡，逐關等我確認；全部確認後才開始製作，最後給我 MP4。我確認前請不要開始製作。</div>
+
+  <h3>⑥ 通用範本：其他學科或特教領域（生活自理、情緒調節、IEP 目標、自然、社會…）</h3>
+  <p class="meta">換掉括號裡的內容就能用在任何主題。</p>
+  <div class="prompt" data-copy>/animate 我要做一支 [領域／學科] 的教學影片，主題是「[主題]」。
+【學生能力】[能力描述，不寫姓名]
+【我提供的內容】[教材／教學目標／例題／例句，教材放在資料夾，檔名：…]
+【影片目的】讓學生能 [學會什麼，例如：說出語詞的意思／照步驟完成一件事／辨認並說出情緒]
+【規格】16:9，長度約 [秒數]，畫面文字用繁體中文，每個畫面一個重點；[有／無] 旁白；風格 [由你推薦]。
+【流程】請依序：1）先分析我提供的內容與主題，列出重要概念、學生可能的困難；2）提出影片規劃與難易度設計，並提供 2～3 個核心方向讓我選；3）我確認後，再給拍點表、畫風樣張、分鏡，逐關等我確認；4）全部確認才開始製作，最後給我 MP4。我確認前請不要開始製作。</div>
+
+  <h3>做完之後：常用的修改句</h3>
+  <div class="prompt" data-copy>請把第 [3] 段的字幕放大，句子再短一點，並在重點詞旁邊加上圖示。其他段落不要動，改完重新輸出 MP4。</div>
+  <div class="prompt" data-copy>這支對 [學生能力] 的學生還是太難。請把第 [2] 到第 [4] 段拆成更小的步驟，每段只講一個重點，並把重要的句子重複一次。改完重新輸出 MP4。</div>
+  <div class="prompt" data-copy>請在影片最後加一個「複習與練習」的畫面：列出這次的 [重點] 並出 [3] 題小測驗，每題先出現題目，停 [5] 秒，再顯示答案。</div>
+  <div class="note">這些提示詞是我依 animate 技能的流程（問答、故事、畫風、分鏡三個確認關卡）設計的版本，提示詞本身尚未在每個科目實際跑過。第一次用建議先挑一個小的題目（單一語詞）測試，再依結果調整難易度描述。</div>
+</section>
+
+<section id="combo">
+  <h2>組合技：搭配目錄裡其他技能</h2>
+  <p>animate 負責「動起來」，其他技能負責「內容正確」。下面是幾種搭法（技能名稱都能在目錄查到）。</p>
+  <div class="scroll"><table>
+    <tr><th>想做的事</th><th>搭法</th></tr>
+    <tr><td>成語說明動畫</td><td>先用成語教學類技能確認成語意思與例句，再把確認過的文字交給 animate，並要求「畫面文字只用我給的這些」。</td></tr>
+    <tr><td>課文或單元複習短片</td><td>把課本截圖或整理好的重點放進資料夾，請 animate 依重點排拍點，配 <code>guoyu-vocab-animated-reader</code> 之類的點讀教材當課後練習。</td></tr>
+    <tr><td>社會技巧情境</td><td>情境與題目由 <code>social-scenario-animated-reader</code> 這類技能產出，需要影片版時再交給 animate 做成短片。</td></tr>
+    <tr><td>簡報裡的動態圖表</td><td>入門做法產出 MP4，再請 Claude 把影片插進指定頁的標題下方。檔案太大時，改成自己插。</td></tr>
+    <tr><td>要真人或實拍感</td><td>animate 做不到，改用目錄裡的 <code>colab-video-gen</code> 之類 AI 生成影片，兩者可剪在一起。</td></tr>
+    <tr><td>多尺寸發布</td><td>同一個作品一次輸出直式、方形、橫式，貼到不同平台。</td></tr>
+  </table></div>
+  <div class="note">做給學生看的教材，請先把事實、字詞、注音再核對一次，AI 的自我檢查不能取代老師把關。</div>
+</section>
+
+<section id="prompts">
+  <h2>三張可直接改的提示詞範本</h2>
+  <p>原則都一樣：資料、秒數、尺寸講清楚，最後要 MP4。下列是依影片提出的原則改寫的版本，把方括號換成你自己的內容。</p>
+  <h3>① 簡報數據</h3>
+  <div class="prompt" data-copy>把附件的 [資料名稱] 做成一支 [30] 秒的動態報告影片，[長條圖／折線圖] 依序出現，結尾標出 [重點數字]。
+尺寸 [1920×1080]，畫面文字用繁體中文，數字必須與附件完全一致，最後給我 MP4 檔。</div>
+  <h3>② 行銷短片</h3>
+  <div class="prompt" data-copy>做一支 [15] 秒的 [直式 1080×1920] 短片，宣傳 [產品名稱]。
+畫面文字只能用這幾項：[品名]、[賣點]、[日期]、[優惠]，不要自己增加文字。
+風格參考資料夾裡的 [參考圖]，要有配樂，最後給我 MP4 檔。</div>
+  <h3>③ 概念解說（先看分鏡再動手）</h3>
+  <div class="prompt" data-copy>用 [60] 秒解釋 [概念]，給 [國小三年級] 的學生看，畫面文字用繁體中文。
+先給我看分鏡（每一段演什麼、幾秒），我確認之後再開始做，最後給我 MP4 檔。</div>
+  <p class="meta">第③張的「先給我看分鏡」這句，讓你就算沒裝工具包，也能先看過再讓它動手。</p>
+  <p class="meta">更多現成提示詞見下方「外國資源簡介」與「熱門提示詞選讀」。</p>
+</section>
+
+<section id="res">
+  <h2>影片提到的外國資源（中文簡介）</h2>
+  <p>下面的網站都是英文，我先用中文講清楚它是什麼、你該不該點進去。</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0"><a href="https://github.com/cth9191/animate" target="_blank" rel="noopener">cth9191/animate</a></h3>
+      <p><b>是什麼：</b>本頁主角，Claude Code 的動畫工具包（技能），內建七種畫風和固定的製作流程。</p>
+      <p><b>要不要點：</b>要。看 README 的畫風總覽圖，並照上面的安裝步驟裝。MIT 授權，可免費使用。</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="https://github.com/yihui-dev/awesome-opus5-5-videos" target="_blank" rel="noopener">yihui-dev/awesome-opus5-5-videos</a></h3>
+      <p><b>是什麼：</b>網友整理的「用 Claude Opus 5.5 做出來的爆紅影片」合集，附上作者當初公開的提示詞。分動態圖形、說明動畫、3D 場景、遊戲互動四類，提示詞資料夾有 700 多則。MIT 授權。</p>
+      <p><b>怎麼用：</b>開 <code>prompts/</code> 裡的檔案，複製 Prompt 區塊貼給 Claude，再說「輸出成單一 HTML 檔」。每則都連到作者的 X（推特）原文。</p>
+      <p><b>注意：</b>提示詞多半是英文；有些作者只公開一部分，檔案裡會註明。每則作品版權屬於原作者。</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="https://skillry.dev/ai-videos/opus-5-5" target="_blank" rel="noopener">skillry.dev</a></h3>
+      <p><b>是什麼：</b>上面那份合集的配套網站，可以把原作影片和「即時重製版」並排觀看，看提示詞做出來的樣子（合集說明有 400 多則）。</p>
+      <p><b>注意：</b>這是第三方網站，我只讀過合集對它的說明，沒有深入測試。要不要登入、有沒有收費請自己看清楚再決定。</p></div>
+    <div class="card"><h3 style="margin-top:0">Claude Motion（官方）</h3>
+      <p><b>是什麼：</b>Anthropic 官方的 AI 動畫製作功能，影片說目前只開放給團隊與企業方案，一般人用不到，所以影片才教用自己的訂閱或免費版做。</p></div>
+    <div class="card"><h3 style="margin-top:0">OiiOii（影片的廣告合作）</h3>
+      <p><b>是什麼：</b>影片中段示範的 AI 影片平台，整合多種生圖與生影片模型，用商品照做廣告片、短劇。說明欄附有影片作者的推廣連結，屬於合作內容。</p>
+      <p><b>與本技能的關係：</b>不需要它。它做的是 AI 生成影片（可做真人、實拍感），和用程式畫動畫是不同方向。</p></div>
+  </div>
+</section>
+
+<section id="hot">
+  <h2>熱門提示詞選讀（中文翻譯）</h2>
+  <p>以下從上面的合集挑出短、好改、適合教學或簡報的幾則，我翻成中文並標示作者，原文在作者的 X 貼文，點「原文」可看影片與英文提示詞。貼給 Claude 時，建議加上你要的秒數與尺寸，並要求輸出 MP4 或單一 HTML。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">① 步驟式說明動畫（調酒食譜）</h3>
+    <p class="meta">作者 @Ror_Fly｜類別：說明動畫｜<a href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/main/prompts/ror-fly-880547.md" target="_blank" rel="noopener">原文</a></p>
+    <p>重點：用「從空杯到完成」的順序，邊做邊顯示材料與份量。很適合改成<b>食譜、實驗步驟、洗手七步驟、課堂流程</b>。</p>
+    <div class="prompt" data-copy>請用 JavaScript 或 HTML 做一支說明動畫，呈現 [料理／實驗名稱] 從開始到完成的全部步驟（從 [空杯] 到 [成品]），風格像說明影片，每個步驟出現時同時顯示材料與份量。長度 30 秒，畫面文字用繁體中文，最後給我 MP4。</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">② 可以拉動的互動簡報（網路效應）</h3>
+    <p class="meta">作者 @Drake5112｜類別：遊戲與互動｜<a href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/main/prompts/drake5112-661428.md" target="_blank" rel="noopener">原文</a></p>
+    <p>重點：一個<b>滑桿</b>讓觀看者自己調數字，畫面即時變化，並有旁白同步。適合<b>數學規律、人口成長、複利、倍數關係</b>等概念教學。只用 HTML 和 JavaScript，不需要圖片檔。</p>
+    <div class="prompt" data-copy>做一份互動式 HTML 簡報，說明「[概念]」。畫面要有一個滑桿，讓觀看者自己調整 [數量]，並即時看到 [結果] 的變化（例如 5 倍的 [數量] 會變成約 27 倍的 [結果]）。只用 HTML 和 JavaScript，不要外部圖片。加入旁白，並與畫面變化同步。畫面文字用繁體中文。</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">③ 把標誌做成短片（動態設計師）</h3>
+    <p class="meta">作者 @0xValure｜類別：說明動畫｜<a href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/main/prompts/0xvalure-331584.md" target="_blank" rel="noopener">原文</a></p>
+    <p>重點：附上標誌圖，叫 Claude「扮演頂尖動態設計師」，做 10 秒、有節奏的短片。適合<b>班級或社團標誌、活動開場</b>。</p>
+    <div class="prompt" data-copy>請把附件這個 [標誌] 做成一支短片。你是頂尖的動態設計師，做一支 10 秒、節奏明快的動態影片。尺寸 [1080×1920]，不要新增標誌以外的文字，最後給我 MP4。</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">④ 完全用程式做的歷史動畫（AI 發展史）</h3>
+    <p class="meta">作者 @btcup99｜類別：3D 場景｜<a href="https://github.com/yihui-dev/awesome-opus5-5-videos/blob/main/prompts/btcup99-311469.md" target="_blank" rel="noopener">原文</a>（原提示詞是中文）</p>
+    <p>重點：明講「每一幀都是程式渲染，不使用任何影片生成模型」，連打字聲也用程式合成。作者用了 HyperFrames（動效工具）與 Three.js（3D 函式庫）。把主題換成歷史單元，就是<b>年表動畫</b>。</p>
+    <div class="prompt" data-copy>做一支 2 分鐘的動效影片，主題是 [歷史單元／主題]。用程式做動效，需要時用 Three.js 搭 3D 鏡頭，連音效也用程式合成。每一幀都由程式渲染，不使用任何影片生成模型。最後給我 MP4。</div>
+  </div>
+
+  <div class="note">以上提示詞是我依原作者的想法<b>翻譯並改寫成通用版本</b>，不是逐字照搬。要看作者原樣的提示詞和影片，請點各自的「原文」連結。合集裡每則作品和提示詞的權利都屬於原作者，轉載請標示作者。</div>
+</section>
+
+<section id="cross">
+  <h2>換電腦、換 agent 能用嗎？疑難排解</h2>
+  <div class="card">
+    <h3 style="margin-top:0">只貼提示詞行不行？</h3>
+    <p><b>入門與中階可以</b>：提示詞是一般文字，任何有 Claude 的地方都能貼。<b>進階不行</b>：<code>/animate</code> 是安裝在電腦上的技能，每台電腦都要各裝一次外掛與環境（Node、ffmpeg、Playwright）。</p>
+    <ul>
+      <li>只有支援 Claude Code 技能格式的 agent 能用；Gemini、ChatGPT 與雲端版 Claude 沒有本機的瀏覽器與 ffmpeg，無法渲染。</li>
+      <li>其他 agent 若要借用，可把技能資料夾整份交給它讀 <code>SKILL.md</code>，但渲染環境仍然要有。</li>
+    </ul>
+    <h3>常見問題</h3>
+    <ul>
+      <li><b>說找不到 playwright：</b>跑工具時加上 <code>NODE_PATH=$(npm root -g)</code>，或請 Claude 代為處理。</li>
+      <li><b>工具參數順序：</b>截圖工具 <code>still.mjs</code> 的順序是「作品資料夾、時間點、輸出檔」。</li>
+      <li><b>riso（孔版印刷）範例在 2 秒處報錯 <code>createRadialGradient</code>：</b>2026-11-21 實測內建 riso demo 會出現，尚未查明原因；其他風格的範例（如剪紙的 history-of-ai）渲染正常，遇到可先換畫風。</li>
+      <li><b>它自己多寫了不該有的文字：</b>在提示詞明講「畫面文字只能用我給的這些」。</li>
+      <li><b>做出來像會動的投影片：</b>沒有用到工具包，或沒有指定畫風，改用 <code>/animate</code> 並選畫風。</li>
+    </ul>
+    <h3>三個心得</h3>
+    <ol>
+      <li>真正花時間的是把需求講清楚。資料、秒數、尺寸都講好，常常一次就過。</li>
+      <li>第一版不用太在意，在同一個對話叫它改，通常兩三輪就會是你要的樣子。</li>
+      <li>它會自己檢查，但最後一關要你把關，放進正式簡報或教材前，數字與文字務必自己再對一次。</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <p>資料來源：影片〈Claude 做動畫一分錢都沒花！從零做爆紅短片流程全公開〉（頻道：可波 AI 白話），<a href="https://www.youtube.com/watch?v=R5uGmkJnNYw&t=926s" target="_blank" rel="noopener">在 YouTube 觀看</a>；工具包 <a href="https://github.com/cth9191/animate" target="_blank" rel="noopener">cth9191/animate</a>（MIT 授權）的 README。本頁為依其內容整理改寫的中文操作說明，並加入本目錄的搭配建議。</p>
+  <p><a href="../">← 回到 Agent 技能總覽目錄</a></p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('.prompt[data-copy], .prompt').forEach(function(box){
+  var btn=document.createElement('button'); btn.type='button'; btn.textContent='複製';
+  btn.addEventListener('click',function(){
+    var text=box.childNodes[0].textContent.trim();
+    var done=function(){btn.textContent='已複製';setTimeout(function(){btn.textContent='複製'},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){})}
+    else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
+  });
+  box.appendChild(btn);
+});
+</script>
+</body>
+</html>

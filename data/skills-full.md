@@ -2,7 +2,7 @@
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
 - 來源版本：151c21164517877f9a742894ac105615d8479181
-- 產生時間：2026-12-06 18:26
+- 產生時間：2026-12-06 18:27
 - 目錄技能數：76 筆
 - 全文收錄：83 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -25,7 +25,7 @@
 | 10 | guoyu-review-worksheet | 考試與題庫 | shared、claude-cloud | guoyu-review-worksheet |
 | 11 | 國小國語期中期末試卷命題 | 考試與題庫 | claude-cloud | guoyu-exam-paper |
 | 12 | 考試資訊看板網頁 | 考試與題庫 | shared、claude-cloud | exam-board-html |
-| 13 | 書商題庫分析與轉換 | 考試與題庫 | shared | publisher-question-bank-converter |
+| 13 | 書商題庫分析與轉換 | 考試與題庫 | shared、codex-local | publisher-question-bank-converter |
 | 14 | 成語四格漫畫 | 成語教學 | shared、claude-cloud、gemini | chengyu-four-panel-comic |
 | 15 | 成語文字雲學習單 | 成語教學 | shared、gemini | idiom-word-cloud-worksheet |
 | 16 | 生字語詞文字雲學習單 | 國語生字與語詞學習單 | shared | vocab-word-cloud-worksheet |
@@ -80,7 +80,7 @@
 | 65 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | shared | whiteboard-comic-slides |
 | 66 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-hanzi-idiom |
 | 67 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-lesson-text |
-| 68 | 上下文壓縮與新對話交接 | 工作流程與電腦維護 | antigravity | context-compact |
+| 68 | 上下文壓縮與新對話交接 | 工作流程與電腦維護 | shared、antigravity | context-compact |
 | 69 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | shared | whiteboard-special-ed-lesson-planner |
 | 70 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-lesson-worksheet-bundle |
 | 71 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | shared、claude-cloud | gsyan-game-filler |
@@ -92,7 +92,7 @@
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
-共 10 筆。這些技能的完整內容不在本檔，遇到時不可假裝讀過。
+共 9 筆。這些技能的完整內容不在本檔，遇到時不可假裝讀過。
 
 | 技能 | 持有 Agent |
 |---|---|
@@ -105,7 +105,6 @@
 | 本機檔案整理 | codex-local |
 | 程式化動畫短片（animate） | claude-local、opencode |
 | 免費生圖（draw-free） | opencode |
-| 上下文壓縮與新對話交接 | antigravity |
 
 ## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 0 筆）
 
@@ -228,7 +227,7 @@
 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | Python、本機檔案 |  |
 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | PowerShell、Python、本機檔案 |  |
-| 上下文壓縮與新對話交接 | 工作流程與電腦維護 | （無共用庫檔案，見缺口清單） |  |
+| 上下文壓縮與新對話交接 | 工作流程與電腦維護 | 可用文字作業 |  |
 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | 本機檔案 |  |
 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | Node、本機檔案 |  |
