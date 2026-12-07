@@ -693,6 +693,15 @@
         "radical-component-game"
       ],
       "summary": "新增「部首部件動畫遊戲」：依教材庫出題、有動畫的部首部件 HTML 遊戲（9 種玩法、三種難度、可選直式注音、多音字核對）；參考台中市特教輔導團「部首認識好好玩」；codex-worklogs PR 337。"
+    },
+    {
+      "date": "2026-12-07",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "idiom-drag-cloze-game"
+      ],
+      "summary": "新增「情境圖示成語語詞拖曳填空遊戲與學習單」：同一份題庫產生成語卡拖曳填空 HTML 遊戲＋A4 填空學習單 PDF（情境圖用 Gemini、自動分頁、可選注音）；codex-worklogs PR 341。"
     }
   ]
 }
