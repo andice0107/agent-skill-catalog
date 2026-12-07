@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：151c21164517877f9a742894ac105615d8479181
-- 產生時間：2026-12-06 18:27
-- 目錄技能數：76 筆
-- 全文收錄：83 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：7f51f25d44f522157df9384caffe2e030fdede9a
+- 產生時間：2026-12-07 06:09
+- 目錄技能數：77 筆
+- 全文收錄：84 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（76 筆）
+# 第一部分：技能目錄（77 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@
 | 74 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
 | 75 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
 | 76 | 三師爸的Flow拍片技能 | 圖片生成 | shared | flow-video |
+| 77 | 部首部件動畫遊戲 | 國語生字與語詞學習單 | shared | radical-component-game |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -168,7 +169,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 61 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 62 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -235,10 +236,11 @@
 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 互動網頁教學影片（國數通用） | 簡報製作 | PowerShell、Python、本機檔案 |  |
 | 三師爸的Flow拍片技能 | 圖片生成 | PowerShell、Python、本機檔案 |  |
+| 部首部件動畫遊戲 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（83 份）
+# 第三部分：SKILL.md 全文（84 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -7658,9 +7660,118 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
+### 69. 部首部件動畫遊戲
+
+> 檔案：`skills/部首部件動畫遊戲/SKILL.md`
+
+---
+name: 部首部件動畫遊戲
+description: 部首部件教學遊戲：老師指定年級、版本、課次範圍，從教材庫找出生字，自動歸納部首家族並出題，產生有動畫、可加直式注音、分初階／中階／進階的單一 HTML 線上遊戲（認識部首、部首在哪裡、配對、打地鼠、丟籃子、部首變身、字義推理、造詞、組字）。提到部首遊戲、部件遊戲、部首認識好好玩、部首線上遊戲時使用。
+---
+
+# 部首部件教學遊戲
+
+使用者是國小資源班老師，不熟技術。全程用繁體中文。成品是**一個 HTML 檔**，電腦、平板、大螢幕都能直接開，不用帳號、不用網路。
+
+教學流程參考台中市特教輔導團「部首認識好好玩」（人體、自然、動物三套：象形由來 → 字義 → 我是小小觀察家 → 變形說明 → 造詞大挑戰 → 明辨是非，配 Wordwall 配對／打地鼠／分類）。本技能把同樣的流程做成自己的動畫遊戲，題目則從老師的教材庫自動產生。
+
+## 檔案
+| 檔案 | 用途 |
+|---|---|
+| `template.html` | 遊戲本體（畫面、動畫、音效、8 種玩法）。**出題時不要改它**，只換題庫。 |
+| `build.py` | 題庫 JSON → 單一 HTML；會檢查部首對不對、內嵌縮小後的楷體字型。 |
+| `data/radical-lookup.json` | 教育部部首對照表（約 9,600 字），`python3 build.py --lookup 字串` 可查。 |
+| `references/bank-format.md` | 題庫 JSON 格式與出題原則。 |
+| `examples/一上第1-3課_題庫.json` | 康軒一上第 1～3 課的完整題庫範例。 |
+
+字型借用同層的 `../guoyu-game-builder/LXGWWenKaiTC-Regular.ttf`（霞鶩文楷，OFL）；找不到時自動改用電腦內建標楷體。需要 `python3`，第一次會自動安裝 `fonttools brotli`。
+
+## 步驟
+
+### 1. 一開始先問清楚（一次問完，確認後才出題）
+- 學期、版本、年級、範圍（第幾課到第幾課，或複習考範圍）。
+- 教材庫在哪裡（Drive 資料夾、Mac 資料夾或上傳檔）。老師常用的是 Drive「A：一年級學策（國語、數學）／115上教材集／國語」這類資料夾。
+- **要不要在國字旁加直式注音**（一定要問；一、二年級或識字量少的學生通常要）。
+- **難度**：🐣初階／🐥中階／🦅進階（見下方「難度」），依年級和學生實際能力建議一個，請老師確認。遊戲首頁也能隨時切換難度和注音開關。
+- 學生程度：要不要只用「已學過的字」當干擾字和語詞（低年級、識字少的學生預設要）。
+- 要哪幾種玩法（預設全部）、校名與班名（放頁尾，可不填）。
+能從資料夾名判斷的先判斷，回覆時說出來請老師確認。
+
+### 2. 從教材庫找生字
+照 `../hanzi-hide-seek-worksheet/references/material-library.md` 的做法：先看目錄，只讀符合範圍的檔。優先用「生字表」＋「字義分析」（有每個生字的解釋與「造詞參考」）。也把前面已學過的字（例如一上「國字真簡單」一～十）列為「先備」，可以當干擾字或補進部首家族。
+
+### 3. 自動歸納部首、決定出什麼題
+1. 用 `python3 build.py --lookup 範圍內全部生字` 查每個字的部首（以教育部部首為準，不要憑感覺：例如「四」是囗部不是口部、「肚臉」是肉部不是月部）。
+2. 依部首分組：
+   - 有 3 個字以上的部首 = **部首家族**，能玩「小小觀察家（打地鼠）」「明辨是非（丟籃子）」。
+   - 有變形的（亻扌氵忄刂灬…）放進「部首變身」，`vchars` 只放真的用變形寫法的字（心底的「想」不放進忄）。
+   - 2 個字以下的部首也可以放進「認識部首」和「配對」，讓學生多認識幾個。
+   - 部首太抽象、一年級看不出來的（乙、亅、戈、辵…），只放在 `pool` 當干擾字，不出成題目（`show` 留空）。
+3. 語詞：用教材「造詞參考」；低年級只留由學過的字組成的詞（例：「牽手」有沒學過的「牽」，改用課文的「拍手」）。
+4. 組字：拆成「部首＋另一個部件」，部件要是學生認得或簡單的形狀；拆不乾淨的字（右、是…）就不出組字題。
+5. **形近字**（`similar`）：每個要出組字、造詞題的字，都要列 3～4 個長得像的字當陷阱選項（換部首：他→地池她；換部件：拍→怕伯；或部件本身：也、白）。形近字可以是還沒學過的字，遊戲會標注音。沒有形近字，組字題會太簡單。
+   - **造詞題只能有一個正確答案**：形近字放進空格後不可以變成真的詞（例：「一個」不能用「三」當干擾，因為「三個」也是詞）。`build.py` 會用教育部辭典和題庫自動剔除會成詞的字，只剩不到 2 個能用時會提醒，請再補形近字；數字、量詞這類很容易成詞的字，最好換一個不會混淆的語詞出題。
+6. **字義推理**（`sem`）：字義真的和部首有關的字（拍＝手的動作、海＝水）才標 `"sem": true`；「右」雖是口部但和嘴巴無關，不要標。
+7. 寫成題庫 JSON（格式見 `references/bank-format.md`），存在專案資料夾 `部首遊戲/<學期年級課次>/題庫.json`。
+
+### 4. 給老師看出題清單，確認後才產生
+用簡短表格列出：每個部首家族有哪些字、哪些字只當干擾字、哪些玩法會出現、語詞與組字內容。老師說可以才往下。
+
+### 5. 產生與測試
+```
+python3 build.py 題庫.json 部首遊戲_<範圍>.html
+```
+`build.py` 會擋下部首寫錯、語詞裡沒有該字等錯誤，照訊息修正題庫。它也會用 `../guoyu-game-builder/zhuyin-dict.json`（教育部辭典）自動標注音。輕聲點一律排在注音正上方。
+
+**多音字一定要逐一核對（不能只看老師舉例的幾個字）**：`build.py` 會在 HTML 旁邊產生 `…_多音字核對.txt`，列出畫面上（題目、選項、說明、按鈕文字全部）每一個多音字、用了哪個讀音、出現在哪些語句。agent 要一行一行看，照課本和語意判斷：
+- 課本讀法優先：連接詞「和」唸 ㄏㄢˋ；「誰」唸 ㄕㄟˊ；「認識」「意思」第二字輕聲。
+- 「一」「不」會自動變調，照課本標變調後的音：一起 ㄧˋ、一個 ㄧˊ、不是 ㄅㄨˊ；數字、第一、單獨一個字、部首名稱「一部」、年級簡稱「一上」唸本調。
+- 依語意換讀音的字（長、得、了、著、中、空、上、地、子…），看前後文決定。
+- 不對的就在題庫 `zy_fix` 用整個詞指定（例：`"它們":"ㄊㄚ ˙ㄇㄣ"`），要固定不變調的詞寫進 `zy_lock`。改完重跑，直到核對表全部正確。
+- 說明文字裡讀音不好判斷的說法（例：「猜一猜」），直接換成不會有爭議的說法（「猜猜看」）。
+
+交付時跟老師說核對了幾個多音字、改了哪些。
+
+產生後用 Playwright 開啟，把每種玩法各跑一次，確認沒有錯誤訊息，並用 1920×1080、1366×768、1024×700、800×600 幾種視窗截圖：版面要自動縮放、主畫面不出現捲軸、注音的二三四聲和輕聲點完整沒被切掉、地鼠和字卡看得清楚。
+
+### 6. 交付
+把 HTML 交給老師（附在回覆，也可發成 Artifact 讓她直接點開玩）。說明哪些玩法有出、各有幾題。
+
+## 遊戲內容（template.html 已內建）
+| 玩法 | 內容 | 動畫 |
+|---|---|---|
+| 📖 認識部首 | 圖示掉下來變身成部首字，說明意思、變形，點例字會念出來 | 彈跳、旋轉變身、變形部首來回變換 |
+| 🔍 部首在哪裡 | 看字選部首（亻、扌、氵等變形也算） | 字從天而降、答案飛進字裡 |
+| 🔗 部首配對 | 部首 ↔ 圖示和意思 | 卡片左右飛入、連線動畫 |
+| 🔨 小小觀察家 | 打地鼠，只打同部首的字 | 倒數、地鼠冒出、槌子、被打扁 |
+| 🧺 明辨是非 | 把字拖進「是／不是」籃子（也可直接點） | 字卡掉落、拖曳、飛進籃子 |
+| 🎭 部首變身 | 「扌」是哪個部首變的？ | 部首與變形來回變身 |
+| ✏️ 造詞大挑戰 | 把字放進語詞空格 | 答案飛進空格、整個詞跳一下並朗讀 |
+| 🧩 組字工廠 | 部首＋部件＝？選項放形近字 | 部件合體、閃光 |
+
+共通：答對有彩帶星星、＋分飄字、連續答對有連擊橫幅；答錯會搖晃但不扣分；結算有獎盃、1～3 顆星、煙火。右上角 🔊 可關掉音效與朗讀（朗讀用裝置內建中文語音）。
+
+## 難度
+| | 🐣 初階 | 🐥 中階 | 🦅 進階 |
+|---|---|---|---|
+| 適合 | 低年級、剛學部首 | 中年級、低年級進步後 | 中高年級、能力較好 |
+| 選項 | 3 個（1 個形近字） | 4 個（2 個形近字） | 4 個（3 個形近字） |
+| 打地鼠 | 一次一隻、慢 | 一次一隻、較快 | 有時兩隻一起冒、更快 |
+| 丟籃子 | 是／不是 | 是／不是 | 兩個部首＋都不是，三個籃子 |
+| 其他 | 造詞有部首提示 | 加「字義推理」、部首選項加易混部首（亻／彳、氵／冫） | 每題限時 12 秒、配對和推理不給圖示提示 |
+
+題庫的 `level` 是預設難度；中高年級的題庫要多放一些字（每個部首家族 5 個以上、形近字 4 個），進階才有挑戰。
+
+## 注意
+- 版面一律滿版，字和按鈕大，平板可用手指點、拖；視窗縮放或瀏覽器放大時自動重排，資訊不能被遮住。
+- 不要把書商教材原檔放進技能資料夾或 GitHub；題庫 JSON 只放字、詞與老師可公開的內容。
+- 頁尾註明來源：教材書商與年段、教育部部首、參考台中市特教輔導團「部首認識好好玩」。
+
+---
+
 ## 【Agent 專區】
 
-### 69. context-compact
+### 70. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -7716,7 +7827,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 70. family-pet-sticker-generator-OPENCODE版-v1
+### 71. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -7884,7 +7995,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 71. chengyu-four-panel-comic
+### 72. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -8005,7 +8116,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 72. exam-board-html
+### 73. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -8079,7 +8190,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 73. zhuyin-hanzi-tracing-pdf
+### 74. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -8145,7 +8256,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 74. 國小國語期中期末複習學習單生成技能
+### 75. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -8224,7 +8335,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 75. 國小國語期中期末試卷命題技能
+### 76. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -8423,7 +8534,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 76. 國小國語生字語詞習寫單技能
+### 77. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -8488,7 +8599,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 77. chinese-word-card-data
+### 78. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -8559,7 +8670,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 78. cross-device-worklog
+### 79. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -8616,7 +8727,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 79. idiom-layered-teaching-presentation
+### 80. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -8704,7 +8815,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 80. kahoot-quiz-creator
+### 81. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -8759,7 +8870,7 @@ metadata:
 
 ---
 
-### 81. kahoot-cli
+### 82. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -8844,7 +8955,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 82. shutdown-sync
+### 83. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -8877,7 +8988,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 83. startup-sync
+### 84. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
