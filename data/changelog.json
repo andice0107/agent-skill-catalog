@@ -684,6 +684,15 @@
         "flow-video"
       ],
       "summary": "新增「三師爸的Flow拍片技能」（用 Chrome DevTools MCP 操作 Google Flow 生圖、生影片與聲音，ffmpeg 組裝成片），分享者三師爸 Sense Bar；codex-worklogs PR 333／334。"
+    },
+    {
+      "date": "2026-12-07",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "radical-component-game"
+      ],
+      "summary": "新增「部首部件動畫遊戲」：依教材庫出題、有動畫的部首部件 HTML 遊戲（9 種玩法、三種難度、可選直式注音、多音字核對）；參考台中市特教輔導團「部首認識好好玩」；codex-worklogs PR 337。"
     }
   ]
 }
