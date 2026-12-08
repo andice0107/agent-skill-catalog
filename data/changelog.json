@@ -3,6 +3,15 @@
     {
       "date": "2026-12-08",
       "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "zhuyin-vertical-text"
+      ],
+      "summary": "新增直式注音文字排版技能：網頁文字加上台灣課本讀音的直式／橫式注音，附注音開關（排版零件來自方方老師 render-zhuyin-web）"
+    },
+    {
+      "date": "2026-12-08",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "social-scenario-story-video"

@@ -3192,6 +3192,52 @@
       "notes": "示範：康軒六上第10課（7 題分 4＋3）。字型與注音字典沿用 guoyu-game-builder 的檔案。",
       "status": "啟用",
       "updated": "2026-12-07"
+    },
+    {
+      "id": "zhuyin-vertical-text",
+      "zh": "直式注音文字排版技能",
+      "en": "zhuyin-vertical-text",
+      "category": "國語生字與語詞學習單",
+      "functions": [
+        "直式注音",
+        "橫式注音",
+        "注音開關",
+        "台灣課本讀音",
+        "注音核對表",
+        "生字卡大字"
+      ],
+      "scenarios": [
+        "做網頁或網頁工具要加注音",
+        "生字卡",
+        "課文朗讀頁",
+        "國語教學遊戲"
+      ],
+      "purpose": "做網頁、網頁工具、遊戲、生字卡、課文朗讀頁時，把中文字加上注音：排版用方方老師公開分享的注音零件（可排像黑板的直式或橫式），讀音以教育部辭典為準、再依上下文判斷多音字並套台灣課本修正表，每個成品都附「注音：開／關」按鈕。",
+      "when": "說「加注音」「附注音」「直式注音」「注音版」「要有注音開關」，或做給低年級、識字較弱學生看的網頁時。",
+      "effect": "單一 HTML 成品（直式黑板自動換行、橫式注音、生字卡大字、注音開關）＋注音資料 JSON＋注音核對表（多音字與辭典沒收的字）。",
+      "audience": "國小國語（資源班）學生；教師製作數位教材",
+      "triggers": [
+        "加注音",
+        "附注音",
+        "直式注音",
+        "注音版",
+        "注音開關"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "直式注音文字排版技能",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "guoyu-game-builder",
+        "vocab-picture-book-web",
+        "teaching-html-slides"
+      ],
+      "notes": "排版零件來源：方方老師 render-zhuyin-web（https://github.com/chunsheng612/render-zhuyin-web）。原工具只用 pinyin-pro（大陸讀音），本技能改以教育部辭典（沿用 guoyu-game-builder 的 zhuyin-dict.json）為準。示範：康軒六上第10課。",
+      "status": "啟用",
+      "updated": "2026-12-08"
     }
   ]
 }
