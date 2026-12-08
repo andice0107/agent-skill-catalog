@@ -3,6 +3,15 @@
     {
       "date": "2026-12-08",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "math-simplified-worksheet"
+      ],
+      "summary": "官方目錄名稱改回中文「米克師的數學簡化學習單」（andice 2026-12-06 指定，官方資料原本仍是英文，併入官方更新時會蓋掉中文名）"
+    },
+    {
+      "date": "2026-12-08",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "resource-math-interactive-web"
