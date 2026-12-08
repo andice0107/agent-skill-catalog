@@ -2,7 +2,7 @@
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
 - 來源版本：5d287e60e4fc95335935fd306a14071734733697
-- 產生時間：2026-12-08 10:27
+- 產生時間：2026-12-08 10:35
 - 目錄技能數：81 筆
 - 全文收錄：88 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -87,7 +87,7 @@
 | 72 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | shared | phrase-pattern-animation-web |
 | 73 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
 | 74 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
-| 75 | math-simplified-worksheet | 考試與題庫 | shared、gemini | math-simplified-worksheet |
+| 75 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
 | 76 | 三師爸的Flow拍片技能 | 圖片生成 | shared | flow-video |
 | 77 | 部首部件動畫遊戲 | 國語生字與語詞學習單 | shared | radical-component-game |
 | 78 | 情境圖示成語語詞拖曳填空遊戲與學習單 | 成語教學 | shared | idiom-drag-cloze-game |
@@ -111,13 +111,12 @@
 | 程式化動畫短片（animate） | claude-local、opencode |
 | 免費生圖（draw-free） | opencode |
 
-## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 2 筆）
+## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 1 筆）
 
 這些技能的目錄名稱找不到對應資料夾，可能導致同步比對誤判。有 GitHub 權限的 agent 應依 `UPDATE_RULES.md` 修正；**使用者編輯過的條目不可自行修改**。
 
 | 中文名稱 | 目錄上的 shared 名稱 | 技能 id |
 |---|---|---|
-| math-simplified-worksheet | math-simplified-worksheet | math-simplified-worksheet |
 | 直式注音文字排版技能 | 直式注音文字排版技能 | zhuyin-vertical-text |
 
 ---
@@ -150,7 +149,7 @@
 | 家庭與寵物貼圖生成器 Pro v2 | family-pet-sticker-generator-pro-v2 | 貼圖與生活 |
 | 旅遊行程日曆同步 | shared-travel-calendar-sync | 貼圖與生活 |
 | 模仿我的寫作風格 | match-my-writing-style | 貼圖與生活 |
-| math-simplified-worksheet | math-simplified-worksheet | 考試與題庫 |
+| 米克師的數學簡化學習單 | 米克師的數學簡化學習單 | 考試與題庫 |
 
 ## 判斷流程（每次接到任務都照這個順序）
 
