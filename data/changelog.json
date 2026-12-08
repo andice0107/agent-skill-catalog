@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "新增",
       "skills": [
+        "lesson-hierarchy-animation"
+      ],
+      "summary": "新增課文階層圖動畫（andice調整版，from陳東甫老師）：字幕注音可開關、Google 台灣國語一句一檔配音、速度 0.75～2×、可接遊戲樂園、單檔 HTML；只收調整版不收原版"
+    },
+    {
+      "date": "2026-12-08",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
         "zhuyin-vertical-text"
       ],
       "summary": "新增直式注音文字排版技能：網頁文字加上台灣課本讀音的直式／橫式注音，附注音開關（排版零件來自方方老師 render-zhuyin-web）"
