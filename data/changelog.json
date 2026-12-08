@@ -721,6 +721,15 @@
         "idiom-drag-cloze-game"
       ],
       "summary": "新增「情境圖示成語語詞拖曳填空遊戲與學習單」：同一份題庫產生成語卡拖曳填空 HTML 遊戲＋A4 填空學習單 PDF（情境圖用 Gemini、自動分頁、可選注音）；codex-worklogs PR 341。"
+    },
+    {
+      "date": "2026-12-08",
+      "agent": "claude-setup-msi",
+      "action": "更新",
+      "skills": [
+        "whiteboard-guoyu-hanzi-idiom"
+      ],
+      "summary": "生字字音字形成語技能：一詞一框的造句改為整段一個框（老師要一次唸完），新增 merge_sent.py。"
     }
   ]
 }
