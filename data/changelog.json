@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "新增",
       "skills": [
+        "resource-math-interactive-web"
+      ],
+      "summary": "新增資源班互動數學網頁（andice調整版，from陳東甫老師）：數學習作題目轉互動網頁，教育部注音、Google 台灣國語、速度 0.75～2×、作業單、遊戲樂園；只收調整版不收原版"
+    },
+    {
+      "date": "2026-12-08",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
         "lesson-hierarchy-animation"
       ],
       "summary": "新增課文階層圖動畫（andice調整版，from陳東甫老師）：字幕注音可開關、Google 台灣國語一句一檔配音、速度 0.75～2×、可接遊戲樂園、單檔 HTML；只收調整版不收原版"
