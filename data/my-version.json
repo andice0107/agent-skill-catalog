@@ -10,7 +10,8 @@
   "zhuyin-hanzi-tracing-pdf",
   "hanzi-trio-worksheet",
   "guoyu-review-worksheet",
-  "social-scenario-story-video"
+  "social-scenario-story-video",
+  "guoyu-lesson-worksheet-bundle"
  ],
  "categories": [
   "國語生字與語詞學習單",
@@ -2497,7 +2498,7 @@
   },
   {
    "id": "guoyu-lesson-worksheet-bundle",
-   "zh": "一課全套平時作業學習單（總指揮）",
+   "zh": "【國語】一課全套平時作業學習單（總指揮）",
    "en": "guoyu-lesson-worksheet-bundle",
    "category": "國語生字與語詞學習單",
    "functions": [
@@ -2548,7 +2549,7 @@
     "hanzi-similar-mindmap-worksheet"
    ],
    "status": "啟用",
-   "updated": "2026-12-06"
+   "updated": "2026-12-08"
   },
   {
    "id": "correct-word-worksheet",
@@ -3308,5 +3309,5 @@
    "updated": "2026-12-08"
   }
  ],
- "savedAt": "2026-12-08T10:32:37.202Z"
+ "savedAt": "2026-12-08T10:33:20.544Z"
 }
