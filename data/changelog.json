@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "date": "2026-12-08",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "interactive-teaching-video",
+        "guoyu-phrase-pattern-animation"
+      ],
+      "summary": "互動網頁影片技能統一：配音預設 Google 台灣國語、播放速度 0.75x～2x；互動網頁教學影片加遊戲樂園（五關情境動畫、貼紙獎狀，國語數學通用、可單獨產生）；國語教材動畫（andice調整版）可接遊戲樂園。特需情境動畫影片也已改，但目錄條目是 andice 編輯過的，未動。"
+    },
+    {
       "date": "2026-11-10",
       "agent": "claude-setup-msi",
       "action": "建立",
