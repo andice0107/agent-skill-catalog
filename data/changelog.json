@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-09",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "illustrated-story-animation"
+      ],
+      "summary": "新增圖像素材包課文動畫（做法from陳東甫老師）：Gemini 生圖素材包合成 16:9 單檔 HTML 動畫，字幕注音可開關、運鏡、轉場、速度 0.75～2×"
+    },
+    {
       "date": "2026-12-08",
       "agent": "claude-cloud",
       "action": "更新",
