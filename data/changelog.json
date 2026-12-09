@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-10",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "social-skills-unit-lesson-page"
+      ],
+      "summary": "新增社會技巧連續四格漫畫單元教學生成技能：四到六年級社會技巧單元教學頁，Gemini 生圖角色場景一致、Google 台灣國語朗讀、0.5x～2x 不變聲、暫停續播、注音開關"
+    },
+    {
       "date": "2026-12-09",
       "agent": "claude-cloud",
       "action": "更新",
