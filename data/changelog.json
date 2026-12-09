@@ -3,6 +3,15 @@
     {
       "date": "2026-12-10",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "resource-math-interactive-web"
+      ],
+      "summary": "資源班互動數學網頁改成 andice 習慣版：題目、提示、數數全部 Google 台灣國語配音，速度 0.5x～2x 變速不變聲，暫停停在當下那個字、再按接著唸"
+    },
+    {
+      "date": "2026-12-10",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "social-skills-unit-lesson-page"
