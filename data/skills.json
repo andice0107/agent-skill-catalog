@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "agents": {
     "shared": {
       "label": "共用庫（Codex／OpenCode）",
@@ -3325,6 +3325,52 @@
       "notes": "改自陳東甫老師分享的 Gemini 技能 sped-interactive-math-builder（原版不收）。調整：固定模板＋unit.json、教育部注音與動詞「數」ㄕㄨˇ修正、Google 台灣國語預錄、速度 0.75～2×、離線單檔、遊戲樂園、先問完資訊。題型目前為數一數、加法、減法。",
       "status": "啟用",
       "updated": "2026-12-08"
+    },
+    {
+      "id": "illustrated-story-animation",
+      "zh": "圖像素材包課文動畫（andice版，做法from陳東甫老師）",
+      "en": "illustrated-story-animation",
+      "category": "簡報製作",
+      "functions": [
+        "寫 Gemini 生圖提示詞：角色、道具、空景、表情與動作分格圖、分鏡",
+        "素材合成單檔 HTML 動畫（16:9，圖片與配音全內嵌）",
+        "字幕燒錄、台灣注音可開關",
+        "鏡頭放大縮小聚焦、場景轉場、表情動作切換、情緒圖示",
+        "章節跳段、速度 0.75x～2x、全螢幕"
+      ],
+      "scenarios": [
+        "故事、文化、記敘類課文理解",
+        "課堂播放或學生自學",
+        "資源班個別化教學"
+      ],
+      "purpose": "參考陳東甫老師用 Gemini 素材包加 Antigravity 做〈秋千上的婚禮〉動畫的做法，把一課課文做成有運鏡、字幕、配音的插畫動畫短片網頁。",
+      "when": "老師要把一課故事做成動畫短片時；開始前問完課文、年段（是否降階）、畫風、注音、配音方式，規劃表確認後才寫生圖提示詞，老師交回 Gemini 圖後才合成。",
+      "effect": "單檔 HTML 動畫（滿版、可離線、可調速度、注音可開關）＋ Gemini 生圖提示詞。",
+      "audience": "國小資源班與一般班學生（國語課文）；教師製作教材使用",
+      "triggers": [
+        "課文動畫",
+        "繪本動畫",
+        "Gemini 素材包做動畫",
+        "Antigravity 動畫",
+        "動畫短片"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "illustrated-story-animation",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "interactive-teaching-video",
+        "lesson-hierarchy-animation",
+        "social-scenario-story-video",
+        "zhuyin-vertical-text",
+        "web-image-gen"
+      ],
+      "notes": "YouTube 教學附的 cartoon-short-studio（Remotion＋Three.js 直式 mp4 鷹架）未收錄；引擎為自寫，未讀到陳老師成品原始碼。尚未用 Gemini 真圖與真人配音實跑。",
+      "status": "啟用",
+      "updated": "2026-12-09"
     }
   ]
 }
