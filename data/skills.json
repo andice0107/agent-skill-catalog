@@ -3328,10 +3328,11 @@
     },
     {
       "id": "illustrated-story-animation",
-      "zh": "圖像素材包課文動畫（andice版，做法from陳東甫老師）",
+      "zh": "Zelva Studio 風格課文動畫（andice調整版，from陳東甫老師）",
       "en": "illustrated-story-animation",
       "category": "簡報製作",
       "functions": [
+        "兩種版本可選：正式版（Gemini 生圖＋Google 配音，老師沒指定就做這版）、快速版（agent 自畫 SVG 插圖，免生圖）",
         "寫 Gemini 生圖提示詞：角色、道具、空景、表情與動作分格圖、分鏡",
         "素材合成單檔 HTML 動畫（16:9，圖片與配音全內嵌）",
         "字幕燒錄、台灣注音可開關",
@@ -3345,14 +3346,15 @@
       ],
       "purpose": "參考陳東甫老師用 Gemini 素材包加 Antigravity 做〈秋千上的婚禮〉動畫的做法，把一課課文做成有運鏡、字幕、配音的插畫動畫短片網頁。",
       "when": "老師要把一課故事做成動畫短片時；開始前問完課文、年段（是否降階）、畫風、注音、配音方式，規劃表確認後才寫生圖提示詞，老師交回 Gemini 圖後才合成。",
-      "effect": "單檔 HTML 動畫（滿版、可離線、可調速度、注音可開關）＋ Gemini 生圖提示詞。",
+      "effect": "單檔 HTML 動畫（滿版、可離線、可調速度、注音可開關）；正式版附 Gemini 生圖提示詞。",
       "audience": "國小資源班與一般班學生（國語課文）；教師製作教材使用",
       "triggers": [
         "課文動畫",
         "繪本動畫",
         "Gemini 素材包做動畫",
         "Antigravity 動畫",
-        "動畫短片"
+        "動畫短片",
+        "Zelva Studio 風格"
       ],
       "agents": [
         {
@@ -3368,7 +3370,7 @@
         "zhuyin-vertical-text",
         "web-image-gen"
       ],
-      "notes": "YouTube 教學附的 cartoon-short-studio（Remotion＋Three.js 直式 mp4 鷹架）未收錄；引擎為自寫，未讀到陳老師成品原始碼。尚未用 Gemini 真圖與真人配音實跑。",
+      "notes": "名稱「Zelva Studio 風格」取自原作者 YouTube 標題，只表示出處；YouTube 教學附的 cartoon-short-studio（Remotion＋Three.js 直式 mp4 鷹架）未收錄，引擎為自寫。2026-12-09 已用〈龜兔賽跑〉實跑快速版與正式版（Gemini 生圖＋Google 配音）。",
       "status": "啟用",
       "updated": "2026-12-09"
     }

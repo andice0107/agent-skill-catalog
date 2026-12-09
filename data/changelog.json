@@ -3,6 +3,15 @@
     {
       "date": "2026-12-09",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "illustrated-story-animation"
+      ],
+      "summary": "改名「Zelva Studio 風格課文動畫（andice調整版，from陳東甫老師）」；新增快速版／正式版選擇（沒指定做正式版）"
+    },
+    {
+      "date": "2026-12-09",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "illustrated-story-animation"
