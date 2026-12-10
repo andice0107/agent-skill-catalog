@@ -3,6 +3,15 @@
     {
       "date": "2026-12-11",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "lesson-mindmap-project"
+      ],
+      "summary": "課文心智圖技能加入注音逐字核對與修正（工具自動注音會唸錯，改輸出含正確讀音的注音版專案檔）；年級低或閱讀能力較弱時先問老師是否標注音。"
+    },
+    {
+      "date": "2026-12-11",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "lesson-mindmap-project"
