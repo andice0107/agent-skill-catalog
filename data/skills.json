@@ -3381,7 +3381,7 @@
       "category": "特教：社會技巧、溝通訓練與 IEP",
       "functions": [
         "一個社會技巧一個單元，一堂完整的課：看四格故事→想一想／是非／選擇→知識填空→社交偵探→連連看→試試看",
-        "固定角色，Gemini 生圖（角色與場景一致）",
+        "每一批換新人物、場景、情境（先生該批角色設定圖），Gemini 生圖（同一批內角色與場景一致）",
         "Google 台灣國語朗讀；速度 0.5x～2x 變速不變聲；暫停後從中斷處接著唸",
         "每張故事卡片有自己的播放／暫停鍵，可自動換格",
         "台灣注音可開關、單檔滿版網頁"
@@ -3413,9 +3413,56 @@
         "special-education-social-skills-interactive-generator",
         "social-scenario-animated-reader",
         "web-image-gen",
-        "zhuyin-vertical-text"
+        "zhuyin-vertical-text",
+        "communication-training-unit-lesson-page"
       ],
       "notes": "結構參考 Victor 老師分享的中學版，內容與程式重寫。2026-12-10 已實跑 5 單元（用心傾聽、情緒紅綠燈、被欺負時怎麼辦、加入同學的活動、輸了也有風度）。",
+      "status": "啟用",
+      "updated": "2026-12-10"
+    },
+    {
+      "id": "communication-training-unit-lesson-page",
+      "zh": "溝通訓練連續四格漫畫單元教學生成技能",
+      "en": "communication-training-unit-lesson-page",
+      "category": "特教：社會技巧、溝通訓練與 IEP",
+      "functions": [
+        "一個溝通動作一個單元，一堂完整的課：看四格故事→找斷點→聽辨挑戰（可加背景噪音）→句型工具與句子排排看→修補偵探→換你說說看",
+        "換你說說看可錄音、顯示音量計（悄悄話／對話／發表／大聲），再播自己的聲音來聽",
+        "每個單元換一組新人物、新場景、新情境，先生該單元的角色設定圖再用 Gemini 畫四格",
+        "Google 台灣國語朗讀；速度 0.5x～2x 變速不變聲；暫停後從中斷處接著唸",
+        "依 108 特殊需求領域課綱分清溝通訓練與社會技巧；提問與任務對全班，不用學生代號",
+        "台灣注音可開關、單檔滿版網頁"
+      ],
+      "scenarios": [
+        "資源班溝通訓練課",
+        "學生自學點讀與口說練習",
+        "四到六年級溝通訓練單元教學"
+      ],
+      "purpose": "為國小四到六年級特殊需求學生產出完整的溝通訓練單元教學網頁，聚焦聽清楚、說清楚、音量、輪替與溝通修補，和社會技巧單元分開。",
+      "when": "老師要教某個溝通動作（例如聽不清楚請對方再說一次、音量剛剛好、人事時地物、先聽完再說、換個說法），要一堂可點讀、聽辨、排句子、錄音說說看的課時。",
+      "effect": "單檔 HTML 教學頁（多單元，圖片與配音內嵌），附生圖提示詞、朗讀稿與課綱對照。",
+      "audience": "國小四到六年級特殊需求學生（資源班）；教師製作教材使用",
+      "triggers": [
+        "溝通訓練四格漫畫",
+        "溝通訓練單元",
+        "溝通訓練教學頁",
+        "溝通小教室"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "communication-training-unit-lesson-page",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "social-skills-unit-lesson-page",
+        "special-education-communication-training-interactive-generator",
+        "social-scenario-story-video",
+        "web-image-gen",
+        "zhuyin-vertical-text"
+      ],
+      "notes": "2026-12-10 建立，已實跑 5 單元（聽不清楚請再說一次、音量剛剛好、人事時地物、先聽完再說、說不清楚換個說法），每單元不同人物與場景。",
       "status": "啟用",
       "updated": "2026-12-10"
     }

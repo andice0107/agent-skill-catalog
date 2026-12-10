@@ -3,6 +3,24 @@
     {
       "date": "2026-12-10",
       "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "communication-training-unit-lesson-page"
+      ],
+      "summary": "新增溝通訓練連續四格漫畫單元教學生成技能（六步驟、錄音音量計、每單元換人物場景，5 單元範例）。"
+    },
+    {
+      "date": "2026-12-10",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "social-skills-unit-lesson-page"
+      ],
+      "summary": "社會技巧四格漫畫單元：功能描述改為每一批換新人物、場景、情境。"
+    },
+    {
+      "date": "2026-12-10",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "resource-math-interactive-web"
