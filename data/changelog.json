@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-11",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "lesson-mindmap-project"
+      ],
+      "summary": "新增課文心智圖專案生成技能：照教師手冊課文結構圖與主旨，產生心智圖工具專案檔（主軸階層版、六個W版），依學生實際閱讀能力調易讀程度。"
+    },
+    {
       "date": "2026-12-10",
       "agent": "claude-cloud",
       "action": "新增",
