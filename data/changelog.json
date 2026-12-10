@@ -3,6 +3,15 @@
     {
       "date": "2026-12-11",
       "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "exam-illustrated-solver"
+      ],
+      "summary": "新增試卷雙欄圖解（from陳東甫老師）：試卷做成左原題右 SVG 圖解的網頁，直式注音切換、Google 台灣國語逐題朗讀與暫停、一題一頁、放大圖可拖曳縮放並畫筆講解、學生版／教師版列印。"
+    },
+    {
+      "date": "2026-12-11",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "lesson-mindmap-project"

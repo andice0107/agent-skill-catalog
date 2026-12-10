@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：c0598507f42a58333f6aa298a24e081e17763898
-- 產生時間：2026-12-10 16:23
-- 目錄技能數：85 筆
-- 全文收錄：92 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：58de0588d30d6e35d22a88d55a93bd5bf49f97d4
+- 產生時間：2026-12-10 18:10
+- 目錄技能數：86 筆
+- 全文收錄：93 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（85 筆）
+# 第一部分：技能目錄（86 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -98,6 +98,7 @@
 | 83 | 社會技巧連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | social-skills-unit-lesson-page |
 | 84 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | communication-training-unit-lesson-page |
 | 85 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | shared | lesson-mindmap-project |
+| 86 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | shared | exam-illustrated-solver |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -181,7 +182,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 70 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 71 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -257,10 +258,11 @@
 | 社會技巧連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | PowerShell、Python、Node、本機檔案 |  |
 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | PowerShell、Python、Node、本機檔案 |  |
 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | Python、本機檔案 |  |
+| 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | PowerShell、Python、Node、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（92 份）
+# 第三部分：SKILL.md 全文（93 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -8438,7 +8440,110 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 77. 部首部件動畫遊戲
+### 77. 試卷雙欄圖解-from陳東甫老師
+
+> 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
+
+---
+name: 試卷雙欄圖解（from陳東甫老師）
+description: 老師給一份試卷（PDF、照片、截圖；數學最常用，國語、社會、自然也可），做成雙欄網頁：左欄每題原卷擷圖（可切換成重打的直式注音題目），右欄 SVG 圖解（文字＋emoji）幫學生解題；附分級提示、顯示答案、畫筆、Google 台灣國語朗讀（0.5～2倍、暫停停在當下那個字）、學生版／教師版列印。提到試卷圖解、試卷加圖表、月考題加圖解、試題轉雙欄網頁時使用。
+---
+
+# 試卷雙欄圖解（from陳東甫老師）
+
+使用者是國小資源班老師（非技術背景）。這個技能把一份試卷變成「左欄題目、右欄圖解」的單檔網頁。**骨架完全照陳東甫老師的指令**（見 `ORIGIN.md`：雙欄多列、每題擷圖放左欄、右欄精緻 SVG 圖表且有文字與 emoji、有列印鈕並處理 sandbox iframe），andice 加的功能是疊上去的選配。
+
+`SK` ＝本技能資料夾。工具：`tools/crop.py`（轉頁面圖、畫座標格、切題）、`tools/build.py`（組網頁、標注音、配音檢查）、`tools/tts.py`（要唸哪些句子）、`template.html`（網頁範本，不要重寫）。範例：`examples/示範/exam.json`。
+
+## 0. 開工前先問完（一次問完，確認後才動工）
+
+1. 試卷檔（PDF／照片／截圖）、哪個年級與科目、要做全部題還是只做幾題。
+2. **要不要標注音**（一律先問，不要依年級自己判斷）。標的話：原卷有沒有注音？沒有的話，要不要「重打題目文字加直式注音」（左欄可切換原圖／注音題目；預設先顯示哪一個）？右欄提示與答案要不要也標注音？
+3. 提示要不要分級、分幾級（建議 2～3 級，對應 A／B／C 三級介入）。
+4. 要不要朗讀（Google 台灣國語，需在老師電腦產生配音，見第 6 步）。
+5. 列印要學生版、教師版，還是兩種都要。
+6. 輸出放哪裡、檔名；是否要加「遊戲樂園」等其他功能（沒提就不加）。
+
+## 1. 試卷轉頁面圖、切題
+
+```bash
+python3 $SK/tools/crop.py pages 試卷.pdf --out pages/        # PDF 或照片 → pages/p1.png…
+python3 $SK/tools/crop.py grid pages/p1.png                  # 產生 p1_grid.png：每 5% 一條紅線，用眼睛讀座標
+```
+看座標格圖，替每題在 `exam.json` 填 `page` 與 `box:[左,上,右,下]`（0～1 比例；兩欄試卷每欄各自切；題號、題幹、選項、圖形要整題包進來，不要切到邊）。有圖形的題另填 `fig_box`（只切圖形）。
+```bash
+python3 $SK/tools/crop.py crop exam.json --pages pages/ --out crops/
+python3 $SK/tools/crop.py sheet crops/                       # 接觸表：一次檢查每張有沒有切到邊，不對就改 box 重切
+```
+照片歪斜、模糊時先告訴老師，不要硬切。
+
+## 2. 重打題目文字（只有要「注音題目」時）
+
+直接看切圖，把每題轉成文字填進 `stem`（可多行，`\n` 換行）與 `options`（選項陣列，不用自己打①②）。規則：
+- 關鍵字用 `**錯誤**` 標起來（畫面標黃底線）。**重點標記不要跨過 ，。？！**。
+- 括號空格照原卷打成 `（　）`；填空線 `（　　　）`。
+- 數字、符號（∠、×、÷、°、＝）照原卷；圖形、表格、座標圖不是文字，用 `fig_box` 切圖貼在注音題目下面。
+- 轉打完一定產生核對表（build 會輸出 `轉打文字_核對表.md`）請老師對照原卷，數字、符號、選項順序最容易打錯。**不確定的字，列出來問，不要猜。**
+
+## 3. 設計右欄 SVG 圖解（陳老師的核心）
+
+每題做一張**精緻的 SVG**，用來「幫學生計算、思考」，不是只貼答案。
+- 圖上要有**文字與 emoji**（陳老師指定）；文字至少 16 單位、要夠大；配色有語意：藍＝已知、紅＝要找、綠＝正確、黃＝提醒。
+- `<svg viewBox="0 0 520 H">` 一定要有 viewBox（才會跟著欄寬縮放）；寬度用 520，高度視內容。字型不要寫死，會沿用網頁字型。
+- **不要把答案直接畫在圖上**：答案、✅❌ 判斷放進 `<g class="ans">…</g>`，按「顯示參考答案」才出現；圖上留「？」，**「？」要加 `class="qm"`**，顯示答案時它會自動消失，答案才不會疊在「？」上。
+- 題型→圖解方式（參考）：位值／讀數→位值階梯或位值表；加減乘除→線段圖、數線、直式；分數→分數條、圓形；角度、三角形→標角度的圖；周長面積→標邊長的圖形；統計→長條圖；應用題→把已知、要找的畫成方塊再連箭頭；選擇題→逐項檢查（✅❌）；國語／社會／自然→概念圖、流程、對照表。
+- **答案一定自己重算**，圖上數字要和題目一字不差；和原卷印的答案或題目有出入就停下來問老師。
+- 每題 `hints` 寫 2～3 級提示（由輕到重：先看線索→再看算式→最後給方向），`answer` 一兩句話、`note` 補充說明。
+
+## 4. 寫 exam.json
+
+```json
+{ "id": "短識別字", "title": "113學年度四年級數學期中評量－雙欄圖解輔助學習單",
+  "zhuyin": true, "defaultLeft": "text",
+  "questions": [
+   { "no": 1, "sec": "一、選擇", "page": 1, "box": [0.04,0.17,0.48,0.38],
+     "stem": "（　）下列敘述何者**錯誤**？", "options": ["10 個一萬讀作十萬", "…"],
+     "fig_box": null, "svg": "<svg viewBox=…>", "hints": ["…","…"],
+     "answer": "答案是①。", "note": "…", "tts_fix": [["原字","同音字"]] } ] }
+```
+- `zhuyin:false` 就完全不標注音；`defaultLeft:"text"` 打開時左欄先顯示注音題目（預設 `"img"` 原圖）。`stem` 可省略（只用原圖，那題不能朗讀也不能注音）。
+- `sec`（題型）相同的題會自動變成頂端分頁。
+- 這一份專屬的讀音修正：寫在資料夾的 `fix.json`（格式同 `zhuyin-vertical-text/tw-fixes.json` 的 `phrases`／`chars`）。通用修正加進 `tools/exam-fixes.json`。
+
+## 5. 組網頁、注音核對
+
+```bash
+cd $SK/../zhuyin-vertical-text && npm install     # 第一次
+python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先看版面（缺配音沒關係）
+```
+- 注音用 `zhuyin-vertical-text`（教育部辭典、台灣讀音、輕聲在注音正上方、可開關）。**交付前把 `zy_核對表.md` 與畫面上每一句的注音全部看過**，數學用語（位數、讀作、周角）和多音字逐一確認；錯的寫進 `fix.json` 重跑。
+- 只用台灣正體字與台灣讀音，不可有簡體字。
+
+## 6. 朗讀配音（要朗讀才做）
+
+沿用「資源班互動數學網頁」的做法：一律 **Google 台灣國語預錄**，網頁內建 0.5×～2× 七段變速（同一個聲音，只變快慢、音高不變）、**⏸ 暫停停在當下那個字，▶ 繼續從那裡接著唸**，唸到的字逐字亮起，也可以點任何一句單獨唸。
+1. `build.py` 已產生 `voice_tts.tsv`（要唸的每一句；符號已換成唸法：∠→角、×→乘以、（　）→括號、５位數以上逐字唸，避免讀數題被唸出答案）。多音字唸錯就在該題 `tts_fix` 加同音字替換（畫面不變）。
+2. 雲端連不到 Google 語音，要在老師電腦上跑（Remote Control）：
+   `powershell -ExecutionPolicy Bypass -File <interactive-teaching-video>/scripts/make_voice_google.ps1 voice_tts.tsv aud`（Mac 見該資料夾 `make_voice_mac.sh` 的說明）→ `001.mp3`…
+3. `python3 $SK/tools/build.py <試卷資料夾> --voice aud --out 成品.html`：缺任何一句配音就停下；`--draft` 只給預覽，**不可交付**。
+
+## 7. 網頁功能（範本已具備，不要刪）
+
+**一題一頁**（andice 2026-12-11）：畫面一次只顯示一題，整題（左右兩格）一定要在畫面內、不用捲動；用頂端「◀ 上一題／第 n／N 題／下一題 ▶」或鍵盤 ←→ 換題，題型分頁跳到該類第一題。內容放不下時 `fit()` 自動縮小左欄文字與右欄提示／答案字級，SVG 依剩餘高度等比縮放；列印時仍印出全部題目。畫筆筆跡每題各自保存。
+
+**頂端工具列固定只有一行、按鈕小一號**（andice 2026-12-11 兩度要求）：標題（太長自動省略）、題型下拉選單、◀上題／n／N／下題▶、🐢／速度／🐇、👀答案、⚙工具 ▾。注音開關、左欄原圖⇄注音題目、畫筆／換色／清除、A－／A＋、列印學生版／教師版、下載網頁、✅🔁統計都收在「⚙工具」浮出選單（不推擠版面），滑鼠離開一秒自動收起。**點右欄圖解會跳出放大小視窗**（andice 2026-12-11）：拖標題列移動到畫面任何位置、拉四個角縮放、✖ 關閉（或 Esc），換題自動關閉；答案顯示狀態跟卡片同步。放大視窗標題列有自己的「🖍畫筆／🎨換色／🧽清除」（andice 2026-12-11：要能在移動的圖上畫給學生看）；筆跡記在 SVG 座標上，拖曳、縮放視窗時跟著圖走，每題各自保存，關掉再開還在。**提示可以收起**：看過提示後出現「✖ 收起提示」，按下全部收起、從第 1 個提示重來。**每一題標題列都有自己的「🔊唸題目／🔊唸解說／⏸暫停」**：正在唸的那題暫停鍵亮起，按下停在當下那個字並變成「▶ 繼續」。卡片內另有💡分級提示、👀顯示參考答案、✅我會了／🔁再看一次。版面滿版、按鈕至少 48px。**列印被擋（預覽視窗 sandbox iframe）時**：按下去若沒反應，畫面會提示「下載網頁後用瀏覽器開啟再列印」。
+
+## 8. 交付前檢查與回報
+
+- 用 Playwright 截圖親眼看：每題左右欄對得上、SVG 沒切邊或文字重疊、答案按了才出現、注音沒被切掉、手機寬度會上下排、列印預覽（`page.pdf()`）學生版沒有答案。
+- 檢查每個 `.sn` 的 `data-s` 都在 `AUD`（有配音）。
+- 回報：成品網頁、`轉打文字_核對表.md`（請老師對照原卷）、哪些讀音／答案請老師確認。
+- 試卷是老師學校或書商的資料，**不要上傳到 GitHub 或共用庫**；技能資料夾本身才是共享內容。
+- 已知限制：SVG 內的文字沒有注音；朗讀以句為單位預錄，題目改字就要重新配音；圖形題的圖形仍是原卷圖片，不能轉成注音。
+
+---
+
+### 78. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -8554,7 +8659,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 78. context-compact
+### 79. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -8610,7 +8715,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 79. family-pet-sticker-generator-OPENCODE版-v1
+### 80. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -8778,7 +8883,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 80. chengyu-four-panel-comic
+### 81. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -8899,7 +9004,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 81. exam-board-html
+### 82. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -8973,7 +9078,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 82. zhuyin-hanzi-tracing-pdf
+### 83. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -9039,7 +9144,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 83. 國小國語期中期末複習學習單生成技能
+### 84. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -9118,7 +9223,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 84. 國小國語期中期末試卷命題技能
+### 85. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -9317,7 +9422,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 85. 國小國語生字語詞習寫單技能
+### 86. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -9382,7 +9487,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 86. chinese-word-card-data
+### 87. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -9453,7 +9558,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 87. cross-device-worklog
+### 88. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -9510,7 +9615,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 88. idiom-layered-teaching-presentation
+### 89. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -9598,7 +9703,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 89. kahoot-quiz-creator
+### 90. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -9653,7 +9758,7 @@ metadata:
 
 ---
 
-### 90. kahoot-cli
+### 91. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -9738,7 +9843,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 91. shutdown-sync
+### 92. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -9771,7 +9876,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 92. startup-sync
+### 93. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
