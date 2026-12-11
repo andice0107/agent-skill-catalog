@@ -7,6 +7,15 @@
       "skills": [
         "guoyu-game-builder"
       ],
+      "summary": "依年級設計題目用語、答案唯一；□□□□空格答完唸完整句、成語解釋不擋題目、遊戲一覽全部看得到、生字表可指定讀音。"
+    },
+    {
+      "date": "2026-12-11",
+      "agent": "claude-cloud-teaching-tools",
+      "action": "更新",
+      "skills": [
+        "guoyu-game-builder"
+      ],
       "summary": "老師試玩後全面修正（字形、語音、唸讀規則、注音逐條核對），加入最謹慎模式：讀音以課本為主、其次教育部辭典。"
     },
     {
