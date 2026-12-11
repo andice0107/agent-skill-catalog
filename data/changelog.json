@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-12",
+      "agent": "antigravity",
+      "action": "新增",
+      "skills": [
+        "multi-purpose-six-panel-comic"
+      ],
+      "summary": "新增「多層次應用的六格漫畫生成技能」（multi-purpose-six-panel-comic），納入五種教學模式、web-image-gen SHEET＋雙參考圖一致性檢核規範與本機 Word／PDF 學習單建置腳本（codex-worklogs PR #384）。"
+    },
+    {
       "date": "2026-12-11",
       "agent": "claude-cloud-teaching-tools",
       "action": "更新",

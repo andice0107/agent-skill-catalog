@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "agents": {
     "shared": {
       "label": "共用庫（Codex／OpenCode）",
@@ -3554,6 +3554,62 @@
       "notes": "以陳東甫老師分享的指令為骨架（兩欄多列 HTML、截題放左欄、右欄精緻 SVG 圖表含文字與 emoji、列印按鈕注意 sandbox iframe），加上 andice 資源班需求：左欄原圖⇄直式注音題目、Google 台灣國語朗讀與逐題暫停、一題一頁、放大圖可拖曳縮放與畫筆。試卷與學生資料不上傳共用庫。",
       "status": "啟用",
       "updated": "2026-12-11"
+    },
+    {
+      "id": "multi-purpose-six-panel-comic",
+      "zh": "多層次應用的六格漫畫生成技能",
+      "en": "multi-purpose-six-panel-comic",
+      "category": "特教：社會技巧、溝通訓練與 IEP",
+      "functions": [
+        "圖片／漫畫生成",
+        "Word 學習單",
+        "PDF 學習單",
+        "教師解答版",
+        "可列印教學圖"
+      ],
+      "scenarios": [
+        "社會技巧課",
+        "溝通訓練課",
+        "生活管理（生活自理步驟）",
+        "課文理解",
+        "應用題",
+        "差異化教學"
+      ],
+      "purpose": "依課程與年段自動切換五種教學模式（低年級生活步驟、國語故事序列、中高年級社技 ABC 推論、溝通斷點與澄清修復、高年級長文大意／數學應用題拆解），拆成六格無字漫畫分鏡，交由 web-image-gen 生成 SHEET 角色設定圖與雙參考圖鎖定一致底圖後，以本機腳本自動排版六格漫畫（PNG／A4 PDF）及學生版／教師版學習單（Word .docx＋PDF）。",
+      "when": "需要在國小資源班或普通班進行生活步驟建立、課文大意視覺化、社會技巧 ABC 因果推論、溝通訓練訊息斷點修復或數學應用題步驟拆解，並希望同時產出六格漫畫與配套學習單時。",
+      "effect": "六格漫畫 PNG 與 A4 PDF、依模式客製的學生版與教師版 Word（.docx）及 PDF 學習單、純本地離線預覽 HTML，以及符合一致性鎖定的 web-image-gen 提示詞與交接包。",
+      "audience": "國小資源班與普通班教師；一年級至六年級學生（含一般生、學習障礙、自閉症、情緒行為障礙、聽覺障礙及語言溝通需求學生）",
+      "triggers": [
+        "六格漫畫",
+        "課文圖解學習單",
+        "多層次六格漫畫",
+        "生活步驟六格漫畫",
+        "社會技巧六格漫畫",
+        "溝通訓練六格漫畫",
+        "應用題步驟漫畫"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "multi-purpose-six-panel-comic",
+          "status": "啟用"
+        },
+        {
+          "agent": "antigravity",
+          "name": "multi-purpose-six-panel-comic",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "chengyu-four-panel-comic",
+        "sentence-comic-worksheet",
+        "social-skills-unit-lesson-page",
+        "communication-training-unit-lesson-page",
+        "web-image-gen"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-12",
+      "notes": "2026-12-12 由 Antigravity 依桌面版交接包驗收模式 C 樣張後入庫（codex-worklogs PR #384），含 web-image-gen SHEET 角色設定圖與雙參考圖一致性規範，及 macOS 繁中字型修正。"
     }
   ]
 }
