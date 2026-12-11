@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：d2bfae9d127991475732eaa58d43cad151930d10
-- 產生時間：2026-12-11 09:11
-- 目錄技能數：86 筆
+- 來源版本：5b99097b563164714a2ac80cfa9923a131930795
+- 產生時間：2026-12-12 03:59
+- 目錄技能數：87 筆
 - 全文收錄：93 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（86 筆）
+# 第一部分：技能目錄（87 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -99,6 +99,7 @@
 | 84 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | communication-training-unit-lesson-page |
 | 85 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | shared | lesson-mindmap-project |
 | 86 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | shared | exam-illustrated-solver |
+| 87 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared、antigravity | multi-purpose-six-panel-comic |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -116,13 +117,14 @@
 | 程式化動畫短片（animate） | claude-local、opencode |
 | 免費生圖（draw-free） | opencode |
 
-## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 1 筆）
+## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 2 筆）
 
 這些技能的目錄名稱找不到對應資料夾，可能導致同步比對誤判。有 GitHub 權限的 agent 應依 `UPDATE_RULES.md` 修正；**使用者編輯過的條目不可自行修改**。
 
 | 中文名稱 | 目錄上的 shared 名稱 | 技能 id |
 |---|---|---|
 | 直式注音文字排版技能 | 直式注音文字排版技能 | zhuyin-vertical-text |
+| 多層次應用的六格漫畫生成技能 | multi-purpose-six-panel-comic | multi-purpose-six-panel-comic |
 
 ---
 
@@ -182,7 +184,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 71 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 72 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -259,6 +261,7 @@
 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | PowerShell、Python、Node、本機檔案 |  |
 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | PowerShell、Python、Node、本機檔案 |  |
+| 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | （無共用庫檔案，見缺口清單） |  |
 
 ---
 
