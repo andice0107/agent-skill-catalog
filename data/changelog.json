@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-11",
+      "agent": "opencode",
+      "action": "更新",
+      "skills": [
+        "guoyu-game-builder"
+      ],
+      "summary": "同步共用庫 #378、#379 續修：依年級設計題目用語、答案唯一檢查、空格一律寫＿、生字表括號指定讀音、成語解釋不擋題目、遊戲一覽全部看得到；重產全文檔（來源版本 d2bfae9）。"
+    },
+    {
+      "date": "2026-12-11",
       "agent": "claude-cloud-teaching-tools",
       "action": "更新",
       "skills": [
