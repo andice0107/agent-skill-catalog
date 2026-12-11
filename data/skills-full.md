@@ -1,10 +1,10 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：5b99097b563164714a2ac80cfa9923a131930795
-- 產生時間：2026-12-12 03:59
+- 來源版本：9308d0089c6a22ed60d9c262c938d7d0d83897ba
+- 產生時間：2026-12-12 04:15
 - 目錄技能數：87 筆
-- 全文收錄：93 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 全文收錄：94 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
@@ -117,14 +117,13 @@
 | 程式化動畫短片（animate） | claude-local、opencode |
 | 免費生圖（draw-free） | opencode |
 
-## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 2 筆）
+## 目錄 shared 名稱與 repo 資料夾不一致（待對齊，共 1 筆）
 
 這些技能的目錄名稱找不到對應資料夾，可能導致同步比對誤判。有 GitHub 權限的 agent 應依 `UPDATE_RULES.md` 修正；**使用者編輯過的條目不可自行修改**。
 
 | 中文名稱 | 目錄上的 shared 名稱 | 技能 id |
 |---|---|---|
 | 直式注音文字排版技能 | 直式注音文字排版技能 | zhuyin-vertical-text |
-| 多層次應用的六格漫畫生成技能 | multi-purpose-six-panel-comic | multi-purpose-six-panel-comic |
 
 ---
 
@@ -261,11 +260,11 @@
 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | PowerShell、Python、Node、本機檔案 |  |
 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | PowerShell、Python、Node、本機檔案 |  |
-| 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | （無共用庫檔案，見缺口清單） |  |
+| 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | Python、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（93 份）
+# 第三部分：SKILL.md 全文（94 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -3091,7 +3090,113 @@ When 寫成時間順序（十月→幾天後→寒冬→隔天），讓學生同
 
 ---
 
-### 34. original-theme-sticker-designer
+### 34. multi-purpose-six-panel-comic
+
+> 檔案：`skills/multi-purpose-six-panel-comic/SKILL.md`
+
+---
+name: multi-purpose-six-panel-comic
+description: "多層次應用的六格漫畫生成技能：依課程對象與教學目標切換五種模式——(A)低年級生活自理與常規步驟、(B)國語課文圖解與故事序列（含看圖配對、連連看、排序）、(C)中高年級社會技巧（社會雷達、ABC 行為鏈推論與替代方案）、(D)溝通訓練（訊息斷點偵測、一圖三問與澄清修復句型）、(E)高年級長文大意視覺化／數學應用題步驟拆解。透過 web-image-gen 生成無字底圖後，以本機腳本程式化排版六格漫畫（PNG／A4 PDF，可選注音）與學生版／教師版學習單（Word .docx 與 PDF）。"
+---
+
+# 多層次應用的六格漫畫生成技能
+
+將米克師《課文圖解工坊》的「故事分鏡 → 無字插圖 → 程式排字 → 共用圖卡學習單」流程升級為特教／資源班跨年段、跨科別通用技能。
+
+**核心分工**：
+1. **文本拆解、分鏡與教學設計**：由對話中的 Agent 依課程模式規劃，先給老師確認後才進入生圖。
+2. **無字插圖生成**：一律預設交給 `web-image-gen` 技能（Gemini「圖片生成器」網站），不內建硬寫 API Key；未經使用者當次明確同意，不擅自改用 Canva 或其他會消耗額度的生圖模組。
+3. **程式化排版與交付**：使用本技能 `scripts/build_materials.py` 以本機 Python 產生 **六格漫畫（PNG ＋ A4 PDF）** 與 **學生版／教師版學習單（Word `.docx` ＋ A4 PDF）**，並支援單格佔位預覽（生圖前先行確認版面）。
+
+---
+
+## 一、和既有技能的分工
+
+| 需求類型 | 使用技能 |
+|---|---|
+| 一格一句的六格漫畫＋紙本／Word 學習單（課文大意、生活步驟、社技 ABC 推論、溝訓找斷點、數學讀題步驟） | **本技能（`multi-purpose-six-panel-comic`）** |
+| 成語四格漫畫教學／成語四格造句單 | `chengyu-four-panel-comic` / `sentence-comic-worksheet` |
+| 四到六年級單機滿版互動網頁（含 Google 台灣國語語音朗讀＋錄音音量計＋線上作答） | `social-skills-unit-lesson-page` / `communication-training-unit-lesson-page` |
+
+---
+
+## 二、五大應用模式（依課程與年段切換）
+
+開始任務時，若老師未指定模式，依課程別自動對應並在「規劃確認表」中說明：
+
+| 模式 | 名稱 | 適用課程／對象 | 畫風建議 | 學習單預設組合 |
+|---|---|---|---|---|
+| **A** | **低年級生活步驟／常規行為鏈** | 104 等低年級社會技巧、生活管理、功能性動作訓練搭配流程 | 溫馨兒童繪本風、人物大、背景單純 | 看圖代號配對 ＋ 圖文連連看 ＋ 步驟順序編號（低書寫量、大字體、建議開注音） |
+| **B** | **國語課文圖解與故事序列** | 低／中年級國語、學習策略（故事理解）、一般課文 | 依課文調性選繪本／水彩／手繪風 | 米克師經典三合一：句子圖片配對 ＋ 連連看 ＋ 故事排序（可選「保留課文原句」或「特教簡化短句」） |
+| **C** | **中高年級社會技巧（社會雷達與 ABC 推論）** | 四～六年級社會技巧（ASD、情障、聽障等） | 校園寫實漫畫／少年插畫風（避免過於幼齡） | 事件因果排序 ＋ 社會雷達推論配對（想法／情緒／線索）＋ 「換個做法」二選一／短答思考 |
+| **D** | **溝通訓練（訊息斷點與澄清修復）** | 溝通訓練（特別適配聽障、衝動搶話／誤會情境） | 寫實生活場景風（強調嘴型、表情、環境干擾線索） | 找斷點與事件排序 ＋ 「一圖三問」引導欄 ＋ 澄清／修復句型工具配對 |
+| **E** | **高年級長文大意／數學應用題拆解** | 高年級國語抽離（長課文／歷史故事）、學習策略（國／數讀題） | 成熟寫實插畫／歷史故事風／簡潔生活示意風 | **E-國語**：段落大意排序 ＋ 關鍵情節配對 ＋ 歸納推理提問<br>**E-數學**：解題步驟排序 ＋ 每格看圖列式欄 |
+
+---
+
+## 三、開始前一次問完的確認清單
+
+接到製作請求時，先整理或一次確認以下項目（老師未指定的可提出建議方案請老師點頭）：
+
+1. **課程與模式**：選用 A / B / C / D / E（國語或數學）哪一種模式。
+2. **學年學期與抬頭**：例 `115學年上學期 志清國小 個學中心`（或實際班別，用於學習單頁首小字）。
+3. **文本來源**：貼上課文／應用題／事件描述，或指定主題由 Agent 撰寫 **剛好 6 句（或 12 句，須為 6 的倍數）** 的分鏡；並確認「保留原句」或「依學生需求簡化」。
+4. **字體與注音**：是否需要加注音（低年級／生活步驟預設需要；高年級預設免注音或依需求切換）。
+5. **去識別化確認**：若事件改編自真實學生狀況，**一律改為虛構常見台灣名字**，絕不寫入真實學生姓名或個資。
+
+---
+
+## 四、標準執行流程
+
+### 步驟 1：規劃確認（產出文字稿與提示詞，未確認不生圖）
+向老師一次呈現以下規劃並等待確認：
+1. **角色外觀設定卡**（英文＋中文對照，供跨格人物一致性鎖定；若屬不同角色各自獨立的單題則不硬綁）。
+2. **六格漫畫分鏡表**（第 1～6 格：格子下方要排的中文句子 ＋ 畫面場景/動作/表情設計 ＋ 對應無字英文生圖提示詞）。
+3. **學習單題組設計**（依所選模式列出配對、連連看、排序、推論／一圖三問／列式題目與教師版參考答案）。
+4. **（可選）先跑佔位預覽**：用 `scripts/build_materials.py --placeholder` 先產生無插圖佔位版 PDF/Word，讓老師在生圖前確認版面與文字完全無誤。
+
+### 步驟 2：無字插圖生成與驗收（遵循 `web-image-gen`）
+- **生圖策略（預設單格生圖＋角色與場景一致性雙鎖定）**：
+  - 每格獨立生成一張 `4:3` 無字插圖（`P1.jpg` ~ `P6.jpg`），畫質高、漫畫與學習單共用同一組圖檔，且單格不滿意可只重畫該格。
+  - **跨格角色一致（`web-image-gen` §3.2.1）**：依固定畫風先生成正面全身、純白背景並排的 `SHEET` 角色設定圖，**先給老師確認後**才進行後續生成；後續所有格數一律上傳 `--ref SHEET.jpg --use-ref`（勾選「優先使用參考圖中的人物生成圖片」）。
+  - **跨格場景一致（`web-image-gen` §3.2.2）**：依故事地點拆為「場景組」，先帶 `--ref SHEET.jpg --use-ref` 生成每個場景組第 1 張並目視確認合格，作為場景基準圖；同地點後續格數一律帶 `--ref SHEET.jpg 場景基準圖.jpg --use-ref` 雙參考圖生成，並於提示詞明確註明**變換鏡位與肢體動作**（避免複製基準圖站姿或空手殘留動作）。
+  - **絕對無字規則**：所有提示詞一律加註 `Absolutely no writing anywhere: no text, no letters, no Chinese characters, no numbers, no logos, no speech bubbles, no signs with words, no watermark. Blank signs, empty boards, one single continuous scene, not split into panels.`
+- **若在無法操作 `web-image-gen` 的遠端環境**：依 `web-image-gen` §2.2 產出完整 `生圖交接.md`（含 `instr.txt` 與 `prompt.txt`）交給本機桌面版 Agent 接手，不可未經同意改用 Canva 或其他計費生圖模組。
+- **逐張目視驗收（不可跳過）**：每批生圖後必須逐張實看並與 `SHEET` 及場景基準圖並排比對——確認無文字/亂碼/校徽、人物長相與服裝鞋襪一致、場地建材與光線延續、人數正確不重複、動作與鏡位自然貼合該格句子；不合者立即單張重繪至通過才可進入排版。
+
+### 步驟 3：執行本機排版腳本產出成品
+將確認後的圖檔放進專案 `imgs/`（例如 `P1.jpg` ~ `P6.jpg`），撰寫 `spec.json` 並執行：
+
+```bash
+python3 <本技能資料夾>/scripts/build_materials.py spec.json --out <輸出資料夾>
+```
+
+產出內容包含（依 `spec.json` 設定自動生成）：
+- `漫畫_第01頁.png` 與 `六格漫畫.pdf`（程式精準排上 3×2 格線與下方可讀文字，絕不錯字）
+- `學習單_學生版.docx` 與 `學習單_學生版.pdf`
+- `學習單_教師版.docx` 與 `學習單_教師版.pdf`（含解答代號、連連看解答紅線、教師參考解析）
+- （可選）`離線列印預覽.html`（純本地內嵌圖檔，無任何 API，支援老師一鍵重新打亂圖片順序與切換學生／教師版）
+
+---
+
+## 五、學習單版面與交付檢核原則
+
+1. **題序防呆**：配對題與連連看在同一頁時，圖片順序不得與句子同排一致；故事／因果／步驟排序題在學生版中必須打亂順序，不可剛好呈 `1, 2, 3, 4, 5, 6`。
+2. **答案遮蔽**：學生版絕不漏出答案或過度暗示；教師版以紅字與 SVG/向量紅線標示答案。
+3. **頁首頁碼**：每頁學習單上方保留低調頁首小字（如 `115學年上學期 志清國小 個學中心`），頁尾置中標註頁碼。
+4. **文字層與字型**：所有中文文字皆由程式文字層排版（不使用 AI 畫字），Word 與 PDF 皆可編輯或直接列印；必要時支援注音標註格式。
+5. **交付前檢核**：確認無簡體字、無未替換佔位符、圖文位置對齊、沒有任何學生真實個資外流。
+
+---
+
+## 六、參考資源與腳本
+
+- 模式規格、提示詞範本與目錄條目資訊：見 `references/modes-and-prompts.md`
+- 跨模式教材建置腳本：見 `scripts/build_materials.py`
+
+---
+
+### 35. original-theme-sticker-designer
 
 > 檔案：`skills/original-theme-sticker-designer/SKILL.md`
 
@@ -3155,7 +3260,7 @@ description: "設計原創主題貼圖：先核准角色與主視覺，再生成
 
 ---
 
-### 35. phrase-pattern-animation-web
+### 36. phrase-pattern-animation-web
 
 > 檔案：`skills/phrase-pattern-animation-web/SKILL.md`
 
@@ -3414,7 +3519,7 @@ description: "國語教材互動動畫網頁＋作業單（短語、句型、修
 
 ---
 
-### 36. project-init-sync
+### 37. project-init-sync
 
 > 檔案：`skills/project-init-sync/SKILL.md`
 
@@ -3447,7 +3552,7 @@ description: 初始化或補齊教學工具專案的工作模式。當使用者�
 
 ---
 
-### 37. resource-math-interactive-web
+### 38. resource-math-interactive-web
 
 > 檔案：`skills/resource-math-interactive-web/SKILL.md`
 
@@ -3522,7 +3627,7 @@ python3 $SK/tools/test.py $W               # 首頁、每關第一題、作業�
 
 ---
 
-### 38. sentence-comic-worksheet
+### 39. sentence-comic-worksheet
 
 > 檔案：`skills/sentence-comic-worksheet/SKILL.md`
 
@@ -3618,7 +3723,7 @@ description: "為國小國語課文製作四格漫畫造句學習單：四格串
 
 ---
 
-### 39. shutdown-sync
+### 40. shutdown-sync
 
 > 檔案：`skills/shutdown-sync/SKILL.md`
 
@@ -3669,7 +3774,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 40. skill-catalog-update
+### 41. skill-catalog-update
 
 > 檔案：`skills/skill-catalog-update/SKILL.md`
 
@@ -3759,7 +3864,7 @@ python <本技能資料夾>/scripts/export_skills_full.py --catalog data/skills.
 
 ---
 
-### 41. social-scenario-animated-reader
+### 42. social-scenario-animated-reader
 
 > 檔案：`skills/social-scenario-animated-reader/SKILL.md`
 
@@ -3828,7 +3933,7 @@ description: 社會技巧情境動畫教材：為國小 ADHD、ASD 等特殊需�
 
 ---
 
-### 42. social-scenario-story-video
+### 43. social-scenario-story-video
 
 > 檔案：`skills/social-scenario-story-video/SKILL.md`
 
@@ -3911,7 +4016,7 @@ description: 特需領域情境動畫影片（社會技巧／溝通訓練／生�
 
 ---
 
-### 43. social-skills-unit-lesson-page
+### 44. social-skills-unit-lesson-page
 
 > 檔案：`skills/social-skills-unit-lesson-page/SKILL.md`
 
@@ -4014,7 +4119,7 @@ node <本技能>/scripts/zcheck.js          # 列出多音字讀音逐一核對
 
 ---
 
-### 44. startup-sync
+### 45. startup-sync
 
 > 檔案：`skills/startup-sync/SKILL.md`
 
@@ -4037,7 +4142,7 @@ description: 開啟共享工作日誌並恢復既有專案的工作脈絡。當�
 
 ---
 
-### 45. teacher-ppt-zh-tw
+### 46. teacher-ppt-zh-tw
 
 > 檔案：`skills/teacher-ppt-zh-tw/SKILL.md`
 
@@ -4197,7 +4302,7 @@ description: 為臺灣教學與校務情境製作繁體中文、視覺一致的�
 
 ---
 
-### 46. teaching-html-slides
+### 47. teaching-html-slides
 
 > 檔案：`skills/teaching-html-slides/SKILL.md`
 
@@ -4253,7 +4358,7 @@ Report the generated project path, how to run it, verified presentation behavior
 
 ---
 
-### 47. third-party-software-update
+### 48. third-party-software-update
 
 > 檔案：`skills/third-party-software-update/SKILL.md`
 
@@ -4581,7 +4686,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 
 ---
 
-### 48. vocab-picture-book-web
+### 49. vocab-picture-book-web
 
 > 檔案：`skills/vocab-picture-book-web/SKILL.md`
 
@@ -4702,7 +4807,7 @@ python3 vocab-reader-web/tools/frames.py out/語詞點讀繪本_<課名>.html ch
 
 ---
 
-### 49. vocab-word-cloud-worksheet
+### 50. vocab-word-cloud-worksheet
 
 > 檔案：`skills/vocab-word-cloud-worksheet/SKILL.md`
 
@@ -4769,7 +4874,7 @@ spec.json 欄位：`semester`、`edition`、`lesson`、`lesson_title`、`words`�
 
 ---
 
-### 50. wayground-math-quiz
+### 51. wayground-math-quiz
 
 > 檔案：`skills/wayground-math-quiz/SKILL.md`
 
@@ -4973,7 +5078,7 @@ Do not hand off browser cookies or account secrets. A new agent should start fro
 
 ---
 
-### 51. web-image-gen
+### 52. web-image-gen
 
 > 檔案：`skills/web-image-gen/SKILL.md`
 
@@ -5133,7 +5238,7 @@ andice 2026-12-09 要求：角色一致是基本，**場景也要一致**。同�
 
 ---
 
-### 52. windows-system-optimize
+### 53. windows-system-optimize
 
 > 檔案：`skills/windows-system-optimize/SKILL.md`
 
@@ -5305,7 +5410,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 53. windows-system-update
+### 54. windows-system-update
 
 > 檔案：`skills/windows-system-update/SKILL.md`
 
@@ -5469,7 +5574,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 54. wordwall-activity-creator
+### 55. wordwall-activity-creator
 
 > 檔案：`skills/wordwall-activity-creator/SKILL.md`
 
@@ -5575,7 +5680,7 @@ description: 將教材轉成 Wordwall 互動活動、作業與成績匯出流程
 
 ---
 
-### 55. wrap-up
+### 56. wrap-up
 
 > 檔案：`skills/wrap-up/SKILL.md`
 
@@ -5628,7 +5733,7 @@ description: "將目前任務濃縮成可續作交接摘要。只在使用者明
 
 ---
 
-### 56. yaml-image-deck
+### 57. yaml-image-deck
 
 > 檔案：`skills/yaml-image-deck/SKILL.md`
 
@@ -5722,7 +5827,7 @@ Keep formulas, precise geometry, charts, and numeric evidence native/editable wh
 
 ---
 
-### 57. zhuyin-hanzi-tracing-pdf
+### 58. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -5788,7 +5893,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 58. zhuyin-vertical-text
+### 59. zhuyin-vertical-text
 
 > 檔案：`skills/zhuyin-vertical-text/SKILL.md`
 
@@ -5873,7 +5978,7 @@ description: 做網頁、網頁工具、遊戲、生字卡、課文朗讀頁時�
 
 ---
 
-### 59. 三師爸的Flow拍片技能
+### 60. 三師爸的Flow拍片技能
 
 > 檔案：`skills/三師爸的Flow拍片技能/SKILL.md`
 
@@ -5982,7 +6087,7 @@ description: 使用官方 chrome-devtools MCP 操作 Google Flow（flow.google.c
 
 ---
 
-### 60. 共用畫板-主題式漫畫簡報技能
+### 61. 共用畫板-主題式漫畫簡報技能
 
 > 檔案：`skills/共用畫板-主題式漫畫簡報技能/SKILL.md`
 
@@ -6341,7 +6446,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 
 ---
 
-### 61. 共用畫板-國語生字字音字形成語教材專案
+### 62. 共用畫板-國語生字字音字形成語教材專案
 
 > 檔案：`skills/共用畫板-國語生字字音字形成語教材專案/SKILL.md`
 
@@ -6509,7 +6614,7 @@ description: 為國小國語（資源班；學生程度規則：四年級以下�
 
 ---
 
-### 62. 共用畫板-國語課文講解教材專案
+### 63. 共用畫板-國語課文講解教材專案
 
 > 檔案：`skills/共用畫板-國語課文講解教材專案/SKILL.md`
 
@@ -6690,7 +6795,7 @@ description: 為國小國語（資源班；學生程度依 §0.5 規則：四年
 
 ---
 
-### 63. 共用畫板-特需課程設計規劃技能
+### 64. 共用畫板-特需課程設計規劃技能
 
 > 檔案：`skills/共用畫板-特需課程設計規劃技能/SKILL.md`
 
@@ -6787,7 +6892,7 @@ description: 臨時為國小資源班規劃社會技巧、溝通訓練、生活�
 
 ---
 
-### 64. 共用畫板國語學習策略生成技能
+### 65. 共用畫板國語學習策略生成技能
 
 > 檔案：`skills/共用畫板國語學習策略生成技能/SKILL.md`
 
@@ -6879,7 +6984,7 @@ description: 為國小（資源班）做「共用畫板」國語闖關／練習�
 
 ---
 
-### 65. 共用畫板教材生成通則
+### 66. 共用畫板教材生成通則
 
 > 檔案：`skills/共用畫板教材生成通則/SKILL.md`
 
@@ -6997,7 +7102,7 @@ python3 scripts/validate_wbproj.py 專案檔.wbproj.json
 
 ---
 
-### 66. 共用畫板數學學習策略生成技能
+### 67. 共用畫板數學學習策略生成技能
 
 > 檔案：`skills/共用畫板數學學習策略生成技能/SKILL.md`
 
@@ -7071,7 +7176,7 @@ description: 為國小（資源班）做「共用畫板」數學闖關／練習�
 
 ---
 
-### 67. 國小國語期中期末複習學習單生成技能
+### 68. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -7150,7 +7255,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 68. 國小國語生字語詞習寫單技能
+### 69. 國小國語生字語詞習寫單技能
 
 > 檔案：`skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -7219,7 +7324,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 69. 國語生字形近字多音字教材整理
+### 70. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -7482,7 +7587,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 70. 情境圖示成語語詞拖曳填空遊戲與學習單
+### 71. 情境圖示成語語詞拖曳填空遊戲與學習單
 
 > 檔案：`skills/情境圖示成語語詞拖曳填空遊戲與學習單/SKILL.md`
 
@@ -7574,7 +7679,7 @@ python3 $S/build.py 題庫.json 輸出資料夾 [--font 標楷體_fixed.ttf]
 
 ---
 
-### 71. 成語造句教材整理
+### 72. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -7805,7 +7910,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 72. 書商題庫分析與轉換
+### 73. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -7847,7 +7952,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 73. 特需溝通訓練互動遊戲題組生成器
+### 74. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -7914,7 +8019,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 74. 特需社會技巧互動遊戲題組生成器
+### 75. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -7986,7 +8091,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 75. 生字形近字習寫及短文選字學習單
+### 76. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -8060,7 +8165,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
-### 76. 米克師的數學簡化學習單
+### 77. 米克師的數學簡化學習單
 
 > 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
 
@@ -8497,7 +8602,7 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 77. 試卷雙欄圖解-from陳東甫老師
+### 78. 試卷雙欄圖解-from陳東甫老師
 
 > 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
 
@@ -8600,7 +8705,7 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 78. 部首部件動畫遊戲
+### 79. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -8716,7 +8821,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 79. context-compact
+### 80. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -8772,7 +8877,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 80. family-pet-sticker-generator-OPENCODE版-v1
+### 81. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -8940,7 +9045,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 81. chengyu-four-panel-comic
+### 82. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -9061,7 +9166,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 82. exam-board-html
+### 83. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -9135,7 +9240,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 83. zhuyin-hanzi-tracing-pdf
+### 84. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -9201,7 +9306,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 84. 國小國語期中期末複習學習單生成技能
+### 85. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -9280,7 +9385,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 85. 國小國語期中期末試卷命題技能
+### 86. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -9479,7 +9584,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 86. 國小國語生字語詞習寫單技能
+### 87. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -9544,7 +9649,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 87. chinese-word-card-data
+### 88. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -9615,7 +9720,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 88. cross-device-worklog
+### 89. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -9672,7 +9777,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 89. idiom-layered-teaching-presentation
+### 90. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -9760,7 +9865,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 90. kahoot-quiz-creator
+### 91. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -9815,7 +9920,7 @@ metadata:
 
 ---
 
-### 91. kahoot-cli
+### 92. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -9900,7 +10005,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 92. shutdown-sync
+### 93. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -9933,7 +10038,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 93. startup-sync
+### 94. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
