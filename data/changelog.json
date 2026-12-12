@@ -3,6 +3,15 @@
     {
       "date": "2026-12-12",
       "agent": "antigravity",
+      "action": "更新",
+      "skills": [
+        "multi-purpose-six-panel-comic"
+      ],
+      "summary": "完成 A/B/C/D/E1/E2 六大模式全套實圖與學習單驗收：新增模式 D 去標籤通用設計原則（不聚焦聽輔具外觀，涵蓋傾聽澄清、因果完整句與衝動煞車接話）及前格退場／動作防殘留連貫檢核（codex-worklogs PR #386）。"
+    },
+    {
+      "date": "2026-12-12",
+      "agent": "antigravity",
       "action": "新增",
       "skills": [
         "multi-purpose-six-panel-comic"
