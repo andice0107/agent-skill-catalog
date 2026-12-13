@@ -5,6 +5,15 @@
       "agent": "claude",
       "action": "更新",
       "skills": [
+        "whiteboard-guoyu-hanzi-idiom"
+      ],
+      "summary": "生字照課文出現順序；語詞全列或補到兩個；造句一句一框；一組一頁字盡量放大；情境圖畫出所有語詞並逐張檢查人物一致性。"
+    },
+    {
+      "date": "2026-12-14",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
         "exam-rewrite-resource-class"
       ],
       "summary": "名稱加註適用科目，改為「國語數學考卷改寫資源班版（andice調整版，from陳東甫老師）」。"
