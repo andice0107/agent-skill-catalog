@@ -3,6 +3,15 @@
     {
       "date": "2026-12-13",
       "agent": "muse",
+      "action": "更新",
+      "skills": [
+        "lesson-video-production"
+      ],
+      "summary": "依 Tai 指示改名為「敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主）」：適用國語課文與特需領域（社會技巧、溝通訓練、生活管理、學習策略），id 不變；技能本體與 Drive 同步更新。"
+    },
+    {
+      "date": "2026-12-13",
+      "agent": "muse",
       "action": "新增",
       "skills": [
         "lesson-video-production"
