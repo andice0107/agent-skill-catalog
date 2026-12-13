@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "math-calc-worksheet"
+      ],
+      "summary": "數學計算題學習單定好存檔位置：PDF 存到 Drive「Agents › claude工作區 › 數學計算學習單 › 單元資料夾」，交付給連結與檔名（codex-worklogs PR #393）。"
+    },
+    {
+      "date": "2026-12-13",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "math-calc-worksheet",
         "zhuyin-vertical-text"
       ],
