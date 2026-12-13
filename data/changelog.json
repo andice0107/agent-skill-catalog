@@ -3,6 +3,15 @@
     {
       "date": "2026-12-14",
       "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "guoyu-worksheet-zhuyin-quiz"
+      ],
+      "summary": "加入陳東甫老師分享的物件庫（SVG 畫圖函式，assets/物件庫/）；codex-worklogs PR #404。"
+    },
+    {
+      "date": "2026-12-14",
+      "agent": "claude",
       "action": "新增",
       "skills": [
         "guoyu-worksheet-zhuyin-quiz"
