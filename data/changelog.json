@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "agent": "muse",
+      "action": "新增",
+      "skills": [
+        "lesson-video-production"
+      ],
+      "summary": "新增「課文影片製作（旁白＋字幕＋人物一致，通用版）」：定裝圖逐段錨定、年齡鎖、三同步剪輯；技能本體入共用庫（codex-worklogs PR #395），Drive「Agents共用」同步，目錄新增 muse agent 代號。"
+    },
+    {
+      "date": "2026-12-13",
       "agent": "claude-mac",
       "action": "更新",
       "skills": [
