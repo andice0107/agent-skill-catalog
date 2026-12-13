@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-13",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "math-calc-worksheet"
+      ],
+      "summary": "新增「數學計算與應用題學習單（國小一年級～國三）」：A／B／C 三版、學生版＋教師解答、程式驗算、SVG 圖、多單元可整合成一份（codex-worklogs PR #389）。"
+    },
+    {
       "date": "2026-12-12",
       "agent": "antigravity",
       "action": "更新",
