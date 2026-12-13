@@ -8,6 +8,16 @@
         "math-calc-worksheet",
         "zhuyin-vertical-text"
       ],
+      "summary": "數學計算題學習單改為每次都問「國字要不要標注音」；「剩下」的下一律標第四聲ㄒㄧㄚˋ（codex-worklogs PR #391）。"
+    },
+    {
+      "date": "2026-12-13",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "math-calc-worksheet",
+        "zhuyin-vertical-text"
+      ],
       "summary": "數學計算題學習單加「注音版」流程（add_zhuyin.js、逐字核對多音字）；台灣讀音修正表補數一數、學期、箱子（codex-worklogs PR #390）。"
     },
     {
