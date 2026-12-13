@@ -3691,7 +3691,48 @@
    "notes": "2026-12-13 由 Muse 建立並登錄，同日改名為「敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主）」；課文只是示範素材，適用國語與特需領域。2026-12-13 依 Claude 交接說明補強：新增非 Muse 路線速查、旁白預設與注音偏好，resync.py 收進技能 scripts/。技能本體在共用庫 skills/lesson-video-production/（id 不變），Drive「Agents共用／技能、原則」同步。",
    "status": "啟用",
    "updated": "2026-12-13"
+  },
+  {
+   "id": "exam-rewrite-resource-class",
+   "zh": "考卷改寫資源班版（andice調整版，from aday老師）",
+   "en": "exam-rewrite-resource-class",
+   "category": "考試與題庫",
+   "functions": [
+    "Word 考卷改寫（保留原卷版面與題號）",
+    "題數精簡、題目改寫成較易讀的版本",
+    "字嗨注音字型直式注音",
+    "另附教師答案卷（紅字答案）"
+   ],
+   "scenarios": [
+    "期中期末考前",
+    "把普通班月考卷改成資源班可用版本"
+   ],
+   "purpose": "把學校的普通班月考卷（Word）直接改寫成資源班學生可作答的版本：照原卷版面、精簡題目、加注音，並另出教師答案卷。",
+   "when": "老師給一份普通班考卷 docx（可附課文文字檔）要改成資源班版時；開工前一次問完所有設定。也可試 PDF、照片或數學考卷。",
+   "effect": "改寫後的 Word 考卷（原紙張大小、滿版、卷面不出現「資源班」等標籤）＋教師答案卷。",
+   "audience": "國小資源班學生；教師改卷使用",
+   "triggers": [
+    "考卷改寫",
+    "月考卷簡化",
+    "改成資源班版考卷",
+    "exam-rewrite"
+   ],
+   "agents": [
+    {
+     "agent": "shared",
+     "name": "考卷改寫資源班版-from-aday老師",
+     "status": "啟用"
+    }
+   ],
+   "related": [
+    "guoyu-exam-paper",
+    "exam-illustrated-solver",
+    "zhuyin-vertical-text"
+   ],
+   "notes": "以 aday 老師分享的 exam-rewrite 技能為骨架（原作完整保留於 ORIGINAL_SKILL.md），加上 andice 規則：卷面不貼標籤、教育部讀音與正體字、輕聲點在注音正上方、另出答案卷、提醒列印電腦要裝字嗨注音字型。與「國小國語期中期末試卷命題」不同：那個是新出卷，這個是改寫既有考卷。",
+   "status": "啟用",
+   "updated": "2026-12-14"
   }
  ],
- "savedAt": "2026-12-13T16:02:23.077Z"
+ "savedAt": "2026-12-13T16:45:00.000Z"
 }

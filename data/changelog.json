@@ -3,6 +3,15 @@
     {
       "date": "2026-12-14",
       "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "exam-rewrite-resource-class"
+      ],
+      "summary": "新增「考卷改寫資源班版（andice調整版，from aday老師）」：以 aday 老師 exam-rewrite 為骨架，加上卷面不貼標籤、教師答案卷、教育部讀音、字嗨字型提醒；codex-worklogs PR #399，Drive 共用技能庫已同步。"
+    },
+    {
+      "date": "2026-12-14",
+      "agent": "claude",
       "action": "更新",
       "skills": [
         "lesson-video-production"
