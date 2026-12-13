@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-14",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "lesson-video-production"
+      ],
+      "summary": "使用時機補上可直接貼上的下令範例。"
+    },
+    {
       "date": "2026-12-13",
       "agent": "muse",
       "action": "更新",
