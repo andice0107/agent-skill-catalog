@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：3177cec9b15460359fd42eaca26d3ad943cbc1e0
-- 產生時間：2026-12-13 16:02
+- 來源版本：1ab70c82303e9d5f82d12a54c42bf79452317fc2
+- 產生時間：2026-12-14 00:10
 - 目錄技能數：89 筆
 - 全文收錄：96 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -3250,6 +3250,20 @@ description: 把敘事文字做成有台灣口音旁白、燒入字幕、人物�
   等使用者說「好」才動手；不要自行登入或扣點。
 - **生圖網站限制**：一律只用預設的 Gemini 網站；Canva 等其他網站
   須使用者當次同意才可用。
+
+## 使用者怎麼叫 agent 用本技能（可直接貼上）
+
+任何 agent 都適用，括號內換成實際內容：
+
+> 請用技能 lesson-video-production，把下面的（課文／情境故事）做成教學影片。
+> 先讀完這個技能，告訴我你屬於 A、B、C 哪一級、做得到什麼、預估用量，
+> 我同意後再開始。（貼上文字）
+
+- 技能位置：GitHub `andice0107/codex-worklogs` 的 `skills/lesson-video-production/SKILL.md`。
+- 讀不到 GitHub 的 agent（例如 Gemini）：改讀技能總覽全文檔
+  `https://raw.githubusercontent.com/andice0107/agent-skill-catalog/main/data/skills-full.md`
+  裡的 lesson-video-production；或到 Drive「Agent技能總覽目錄」讀 skills-full.md。
+- agent 收到後的第一步一律是自我評估能力分級並回報，不直接開工。
 
 ## Muse 專屬實作備註（其他 agent 跳過本節）
 
