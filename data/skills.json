@@ -29,6 +29,10 @@
     "antigravity": {
       "label": "Antigravity",
       "where": "GitHub codex-worklogs/agents/antigravity/skills/"
+    },
+    "muse": {
+      "label": "Muse",
+      "where": "GitHub codex-worklogs/agents/muse/ 與 Muse 本機 custom-skills"
     }
   },
   "categories": [
@@ -3655,6 +3659,54 @@
         "wayground-math-quiz"
       ],
       "notes": "2026-12-13 建立。範例：一上第8單元減一減（大量 SVG）、四上第8單元整數四則、五年級四單元綜合練習（四則、擴約分與加減、面積、乘以幾分之一）。只做列印，不做互動網頁與 Word；預設不加注音。 12-13 加注音版流程（scripts/add_zhuyin.js）。 12-13 定存檔位置：Drive claude工作區/數學計算學習單（SKILL 第8節，PR #393）。",
+      "status": "啟用",
+      "updated": "2026-12-13"
+    },
+    {
+      "id": "lesson-video-production",
+      "zh": "課文影片製作（旁白＋字幕＋人物一致，通用版）",
+      "en": "lesson-video-production",
+      "category": "圖片生成",
+      "functions": [
+        "把一課課文做成 16:9 敘事影片：台灣口音逐句旁白、燒入字幕、角色定裝圖逐段重新錨定維持人物一致",
+        "三同步剪輯：逐句量測旁白秒數排字幕、畫面長度跟劇情走不固定切秒、交付前抽查開頭中段結尾",
+        "年齡鎖：明寫角色年齡、禁止臉部特寫老化、剪掉每段開頭定裝圖閃現",
+        "能力分級：有圖生影片工具走動畫版、只有生圖改插圖推鏡版、都沒有只組裝或交旁白字幕，外部付費工具先報價取得同意"
+      ],
+      "scenarios": [
+        "國語課文全文影片",
+        "課文朗讀配音影片",
+        "故事類課文動畫化"
+      ],
+      "purpose": "讓任何 agent 用同一套方法把課文做成畫面、配音、字幕同步且人物不換人、不老化的影片；實證為第十一課「下午茶風波」十四段、約 4 分 20 秒完整版。",
+      "when": "使用者說「課文影片」「課文配音」「把課文做成影片」「課文動畫」時；開工前先評估類型一致性、盤點生成能力分級、報額度估算。",
+      "effect": "16:9 MP4 完整版（燒入字幕＋台灣口音旁白），分批預覽交付，成品存使用者指定位置並驗證。",
+      "audience": "國小學生（課文預習／複習）；國語教師",
+      "triggers": [
+        "課文影片",
+        "課文配音",
+        "把課文做成影片",
+        "課文動畫",
+        "下午茶風波那種影片"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "lesson-video-production",
+          "status": "啟用"
+        },
+        {
+          "agent": "muse",
+          "name": "lesson-video-production",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "colab-video-gen",
+        "social-scenario-story-video",
+        "interactive-teaching-video"
+      ],
+      "notes": "2026-12-13 由 Muse 建立並登錄：源自「下午茶風波」實作修正（字幕估算與固定切秒造成畫面落後、特寫把小孩老化、定裝圖閃現）。技能本體在共用庫 skills/lesson-video-production/SKILL.md，Drive「Agents共用／技能、原則」同步一份。",
       "status": "啟用",
       "updated": "2026-12-13"
     }
