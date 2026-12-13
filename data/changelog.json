@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "agent": "claude-mac",
+      "action": "更新",
+      "skills": [
+        "whiteboard-guoyu-lesson-text"
+      ],
+      "summary": "課文講解畫板的語詞區改為「一詞一框」：每個語詞（含解釋）各一個文字框，不加框線；新增 word_box.py 轉換舊專案（codex-worklogs PR #394）。"
+    },
+    {
+      "date": "2026-12-13",
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
