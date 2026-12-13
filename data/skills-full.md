@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：db461b6f6cb538af2d03ddea4d46e9ccf8db0acf
-- 產生時間：2026-12-14 02:29
-- 目錄技能數：90 筆
-- 全文收錄：98 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：d09d2ffa4bedf47dc57638ef9409a7177d3513f0
+- 產生時間：2026-12-13 18:49
+- 目錄技能數：91 筆
+- 全文收錄：100 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（90 筆）
+# 第一部分：技能目錄（91 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -103,6 +103,7 @@
 | 88 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | shared | math-calc-worksheet |
 | 89 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | shared、muse | lesson-video-production |
 | 90 | 國語數學考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | shared | exam-rewrite-resource-class |
+| 91 | 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-worksheet-zhuyin-quiz |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -186,7 +187,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 75 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 76 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -267,10 +268,11 @@
 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | Python、Node、本機檔案 |  |
 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | Python、本機檔案 |  |
 | 國語數學考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | Python |  |
+| 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | PowerShell、Node、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（98 份）
+# 第三部分：SKILL.md 全文（100 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -7660,7 +7662,155 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 72. 國語數學考卷改寫資源班版-from陳東甫老師
+### 72. 國語教材轉互動點讀選擇題-from陳東甫老師
+
+> 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/ORIGINAL_SKILL.md`
+
+---
+name: worksheet-to-zhuyin-quiz-game
+description: Convert an uploaded worksheet, PDF, image, or text document into a single-file interactive teaching and/or multiple-choice quiz web app (HTML/CSS/JS) designed for elementary and resource room students. Always asks first whether to build teaching cards only, quiz only, or both (teach-then-quiz). Features plain-language explanations, one focused everyday example sentence per item, dynamic expressive SVG character illustrations, click-to-read Traditional Chinese TTS (Google zh-TW default, rate 1.00, pitch 1.00, no auto-read on load) with clause-by-clause highlighting, large legible fonts with complete zero-missing vertical Zhuyin on the right side of every character, randomized quiz question and option order, a single-screen no-scrollbar layout, wrong-answer mastery loops, and engaging visual/audio feedback. Use whenever the user asks to turn a worksheet, handout, or text into an interactive teaching webpage, click-to-read multiple-choice game, or mastery practice app.
+---
+# Worksheet to Zhuyin Quiz Game
+
+Convert any uploaded teaching worksheet or text into a self-contained, single-file HTML/CSS/JS interactive teaching and/or multiple-choice quiz web app tailored for elementary and special education (resource room) students.
+
+## When to Use
+
+- The user uploads a PDF, Word doc, image, or pastes text from a worksheet and asks to turn it into an interactive teaching webpage or multiple-choice quiz game.
+- The user requests a click-to-read (點讀) learning/quiz app with Traditional Chinese TTS, clause-by-clause highlighting, vertical Zhuyin, animated SVG illustrations, and wrong-answer mastery tracking.
+- The user wants a tablet-friendly, no-scrollbar classroom webpage with encouraging feedback and sound effects.
+
+## Steps
+
+### 1. Ask Mode First (Mandatory Before Generating)
+
+- Unless the user has already explicitly stated which mode they want in their prompt, **always ask the user first** before generating code:
+  1. **只做教學**：製作互動點讀教學卡片（含動態 SVG 插圖、白話解釋、生活例句與逐句朗讀高亮）。
+  2. **只做測驗**：直接製作隨機順序互動選擇題與錯題精熟測驗。
+  3. **兩者都做（先學後測）**：先透過與測驗完全對應的互動教學卡片熟悉內容，再進入隨機出題的挑戰測驗。
+- Wait for the user's reply before building the webpage.
+
+### 2. Extract Content with Resource-Room Plain Language & 1:1 Example Sentences
+
+- Parse the uploaded document or text into structured teaching cards and/or multiple-choice questions. When building both modes, ensure the teaching content covers all quiz items 1:1.
+- **Plain-Language Explanations (超白話釋義):** Rewrite stiff or literary dictionary definitions into simple, concrete, everyday spoken Chinese that resource room students immediately understand (e.g., use「本來在一起，後來分開了」instead of「由聚集狀態分離」).
+- **Strictly ONE Focused Everyday Example Sentence per Item (單一焦點生活例句):** Never show isolated vocabulary words without context, and **never put two separate example sentences in the same item**. Pair each meaning/item with exactly **one** short, vivid, kid-friendly everyday sentence so it matches the illustration 1:1.
+- Extract worksheet rules, mnemonics, or tips into a quick-access reference modal (e.g., "秘笈小幫手").
+
+### 3. Build Dynamic, Expressive SVG Character Scenes
+
+- Draw lively, picture-book-style inline SVG scenes (animated smoothly with `requestAnimationFrame` or CSS animations, bold dark outlines like `#2b2233`, bouncy easing, and clear props) for every teaching item and quiz feedback panel.
+- **Match Character Personality & Emotion Accurately:** Make facial expressions, posture, and props genuinely fit the role and sentence—do **not** make villains or negative behaviors look overly cute. (e.g., evil witches with sharp slanted eyes, fangs, and dark lightning wands; bad guys caught by police with handcuffs and flashing red/blue lights; disgusted faces for unpleasant things; dramatic tear-stream crying face on wrong answers).
+- Ensure every SVG scene visually depicts the exact single example sentence beside it.
+
+### 4. Build a Single-Screen, High-Legibility, No-Scrollbar Layout
+
+- Lock the root container to `height: 100dvh; overflow: hidden;` using CSS Flexbox/Grid so students on tablets, touchscreens, or laptops never need to scroll.
+- Keep the top bar compact (title, mode switcher if both modes are enabled, progress indicator, wrong-answer counter, reference modal button, and voice settings button).
+- **Large, Student-Friendly Typography:** Use generous, easy-to-read font sizes (with `clamp()`) for definitions, vocabulary pills, example sentences, and quiz prompts so elementary students can read comfortably from a tablet or classroom screen without squinting, while keeping everything inside `100dvh`.
+
+### 5. Add Complete Vertical Zhuyin on the Right (Zero-Missing Audit)
+
+- Render Traditional Chinese characters with vertical Taiwan Zhuyin (注音符號) positioned to the **right** of each character (sized clearly, around `0.38em`–`0.42em`), with tone marks (`ˊ`, `ˇ`, `ˋ`) on the right of the Bopomofo and neutral tone dot (`˙`) centered above.
+- Implement a **phrase-first polyphone dictionary** before falling back to single-character lookup so context-dependent polyphones and neutral-tone words (e.g., 禁不起/禁止, 教書/教育, 邪惡/嫌惡, 分散/散裝, 睡午覺, 過了/穿著/弟弟/哥哥/的) are annotated accurately.
+- **Zero-Missing Character Audit (MANDATORY):** Before finalizing the HTML, audit **every** Chinese character across all teaching cards, definitions, example sentences, mnemonics, quiz prompts, options, hints, and modals to guarantee **no character is ever missing Zhuyin** (except intentionally masked target characters in quiz prompts before answering).
+
+### 6. Configure Click-to-Read TTS with Clause-by-Clause Highlighting
+
+- **Do not auto-read** on page or question load; only speak when the student taps a "逐句朗讀整張卡片" button, a sentence/clause, a question card, an option's speaker button, or a hint.
+- **Clause-by-Clause Highlighting (逐句高亮，不要逐字):** Split sentences by Chinese punctuation into `.tts-clause` segments and chain utterances via `utterance.onend` (guarded by a `ttsSessionId` to prevent overlap). Highlight the currently spoken clause with a warm yellow background and accent border/underline. Do **not** use character-by-character bouncing or flashing highlights.
+- Use `window.speechSynthesis` with default settings:
+  - **Voice priority:** (1) `Google` + `zh-TW` (e.g., `Google 國語（臺灣）`), (2) any other `zh-TW`, (3) any `zh`.
+  - **Default Rate:** `1.00` (`1.00 倍`).
+  - **Default Pitch:** `1.00`.
+- Provide a clean Voice Settings modal (voice dropdown, single speech-rate slider, single pitch slider, "試聽語音" button, and "完成設定" button).
+
+### 7. Implement Anti-Guessing Shuffling, Mastery Loop & Feedback (Quiz Mode)
+
+- **Randomized Order (防猜題隨機洗牌):** Never present quiz questions in the same order as the teaching cards. Use Fisher-Yates shuffle on **both** the question list (when entering quiz mode, restarting, or entering mastery review) **and** each question's option buttons so students cannot guess by memorizing sequence or position.
+- Mask target character Zhuyin in quiz prompts before answering to prevent spoilers; reveal full Zhuyin and explanation after answering.
+- Track every missed question in a wrong-answer set with a live counter. When a round finishes with missed items, prompt **Mastery Review Mode (錯題精熟)** serving only missed questions (reshuffled) until 100% are mastered, then show a celebration screen.
+- Synthesize offline-safe Web Audio API sound effects:
+  - **On Correct Answer:** Upbeat major-chord chime, confetti/cheering animation, reveal complete sentence/explanation + matching SVG scene, and unlock "Next".
+  - **On Wrong Answer:** Comical low-pitched descending tone, animated tear-stream crying face SVG, and a gentle plain-language hint.
+
+## Gotchas
+
+- **Voice loading race condition:** `speechSynthesis.getVoices()` often returns empty on initial load in Chrome. Always listen to `speechSynthesis.onvoiceschanged` and re-run the Google `zh-TW` default selection logic.
+- **TTS overlap on rapid clicks:** Always increment a `ttsSessionId` and call `speechSynthesis.cancel()` before starting a new clause sequence so old `onend` callbacks cannot trigger stale highlights.
+- **Missing Zhuyin & polyphone errors:** Never rely on a small partial character map. Include every character used in the generated text in the dictionary and match multi-character words first.
+- **Duplicate controls in modals:** Verify the Voice Settings modal has only one rate slider and one pitch slider.
+- **Overflow on smaller screens:** Test with `100dvh` and `min-h-0` on flex children so enlarged fonts and teaching cards never push controls off-screen.
+- **Standalone delivery:** Output a single self-contained `.html` file with no broken external asset links so teachers can save and open it offline in any browser.
+
+---
+
+### 73. 國語教材轉互動點讀選擇題-from陳東甫老師
+
+> 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/SKILL.md`
+
+---
+name: guoyu-worksheet-zhuyin-quiz
+description: 【國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師）】老師給國語（語文）學習單、書商題目擷圖、PDF、docx 或文字，要做成資源班學生用的單檔互動網頁時使用：先一次問完（只做教學卡／只做測驗／先學後測、要不要注音等），再把內容整理成題目表請老師確認；成品有白話解釋、每項一句生活例句、配合例句的動態 SVG 人物場景、教育部讀音直式注音（可開關）、Google 台灣國語預錄朗讀（逐句高亮、0.5x～2x 變速不變聲、⏸暫停停在當下那個字）、題目與選項隨機洗牌、錯題精熟、單頁不捲動滿版大字。提到國語學習單轉互動選擇題、語文教材互動測驗、點讀選擇題、改錯字題轉互動、worksheet-to-zhuyin-quiz-game 時使用。只適用國語（語文）教材；數學用「資源班互動數學網頁」。
+---
+
+# 國語教材轉互動點讀選擇題（andice 調整版，from 陳東甫老師）
+
+原作：陳東甫老師（Notion 網站 aday-classroom）分享的 Gemini skill「語文教材生成互動式選擇題」（`worksheet-to-zhuyin-quiz-game`）。原檔一字不改保留在 `ORIGINAL_SKILL.md`，來源見 `ORIGIN.md`。
+**`ORIGINAL_SKILL.md` 的 Steps 1～7 與 Gotchas 是骨架，照著做。** 本檔只補 andice 的固定規則與這個環境的做法；兩者衝突時，以本檔為準。
+
+**適用科目：國語（語文）**。例：選出正確的字或詞（「立刻／立正」）、課文文意是非與選擇、語詞解釋、成語、修辭。數學題請用 `resource-math-interactive-web`（資源班互動數學網頁）；要把整份考卷改成 Word 資源班版請用「國語數學考卷改寫資源班版」。
+
+## 和原作的差別
+| | 陳東甫老師原作（Gemini） | 本技能（andice 調整版） |
+|---|---|---|
+| 開工 | 只先問模式 | **一次問完所有設定**，題目表確認後才生成 |
+| 注音 | AI 自建字典 | **zhuyin-vertical-text**（教育部辭典＋tw-fixes.json），可開關，輕聲點在注音正上方 |
+| 語音 | 瀏覽器語音 speechSynthesis | **Google 台灣國語預錄 mp3**（一句一檔內嵌），瀏覽器語音只當缺檔備援 |
+| 速度 | 一條滑桿＋音高滑桿 | **0.5／0.75／1／1.25／1.5／1.75／2× 七段，變速不變聲**；不提供音高調整 |
+| 暫停 | 無 | **⏸ 暫停停在當下那個字，▶ 繼續從那個字接著唸** |
+| 版面 | 單頁不捲動 | 單頁不捲動＋**滿版**，左右不留大片空白 |
+| 人物 | 每次 AI 畫 | 每次生成換不同人物、場景、情境；同一份內角色外觀一致 |
+
+## andice 的固定規則（優先於原作）
+1. **一開始一次問完**（老師已講過的不再問），問完、題目表確認前不動手：
+   - 模式：只做教學／只做測驗／兩者都做（先學後測）。（原作 Step 1）
+   - **要不要標注音**：一律要問，不依年級自己判斷；要的話預設可開關。
+   - 教材：版本、年級、課次或範圍；檔案（學習單、書商題目擷圖、PDF、docx、文字）。
+   - 學生程度：照原題，或降低（題數變少、句子更短、選項由 4 個減成 3 或 2 個）。
+   - 秘笈小幫手要放什麼（原作 Step 2 的規則、口訣），沒有就略過。
+   - 存放位置（預設 project-files `國語互動選擇題/<日期>_<課名>/`）。
+2. **題目表先確認**：把每一題整理成表格給老師看：題號｜題型｜題目｜選項｜正確答案｜白話解釋｜生活例句｜場景說明（誰、在哪裡、做什麼）。原卷有錯字或答案可疑要主動提醒。
+3. **不貼標籤**：畫面、標題、檔名都不寫學生姓名、代號、障礙類別、程度；提問、提示、鼓勵都對所有學生說。
+4. **讀音與字形**：只用台灣正體字；讀音照教育部國語辭典。標注音一律用 `zhuyin-vertical-text` 技能（同一個 skills/ 資料夾，先 `npm install`），本課的特殊讀音寫成 fix 表，通用的補進該技能 `tw-fixes.json`。「剩下」的下固定ㄒㄧㄚˋ。干擾選項也不可出現簡體字。**交付前把畫面上每一個字詞的注音看過**（輸出注音總表逐行核對），不只看多音字。
+5. **測驗題的目標字**：作答前遮住目標字的注音（原作 Step 7），但非目標字的注音照常顯示；答完才顯示完整注音。
+6. **語音一律 Google 台灣國語預錄**（不用問）：
+   - 把網頁會唸的每一句（卡片的每個分句、題目、每個選項、提示、答對與答錯回饋）列成 `voice_tts.tsv`（UTF-8 帶 BOM）。多音字或副詞「地」在唸稿換同音字（興奮地→興奮的），畫面不變。
+   - 雲端連不到 Google 語音，用 Remote Control 在老師電腦跑 `interactive-teaching-video/scripts/make_voice_google.ps1 voice_tts.tsv aud`，取回後用 ffmpeg 壓成 24kbps 單聲道內嵌。
+   - **不自動朗讀**（原作 Step 6），學生點分句、題目、選項的🔊才唸。逐句高亮照原作（分句黃底，不逐字跳動）。
+   - **速度變快變慢不能變聲**：audio 元素 `playbackRate`＋`preservesPitch`；預覽環境擋 data:/blob: 音訊時改走 WebAudio，先 WSOLA 時間伸縮再以 1x 播放。音訊引擎直接沿用 `resource-math-interactive-web/template.html` 的 `CLIP`／`wsola()`／`speakList`／`pauseSpeak`（或 `social-skills-unit-lesson-page/scripts/wsola.js`）。
+   - **暫停停在當下那個字**：記住目前分句與播放位置，按 ▶ 從那裡接著唸；暫停時該分句變橘色、已唸的字變淡、當下的字亮起。
+   - 速度七段預設 1×，播放中可調、記在 localStorage。原作的「音高滑桿」與「選聲音下拉」拿掉（固定 Google 台灣國語）。
+7. **人物與場景**：原作 Step 3 的動態 SVG 照做，表情要符合角色（壞人不要畫得太可愛）。**每次生成都換不同人物、場景、情境**，不要每份都同一組角色；同一份網頁內同一角色外觀一致、同一場景牆色與道具一致。
+8. **版面**：滿版，內容隨螢幕寬度展開，字和按鈕大（題目、選項至少約 28px，按鈕夠大可觸控）；`100dvh` 不捲動（原作 Step 4）。頂端列一行：🏠、模式切換、進度、錯題數、秘笈、注音開關、慢／速度／快、⏸。
+9. **交付**：單一可離線 `.html`，加上注音總表、題目表；回報時給**完整路徑與檔名**（或可點的資料夾連結），並列出需要老師確認的讀音。交付前檢查：每句都有 Google 配音、各速度音高相同、暫停後從同一個字接著唸、題目與選項每次順序不同、錯題精熟能跑到 100%、注音零缺漏。
+
+## 原作流程（照做）
+依 `ORIGINAL_SKILL.md`：
+1. Ask Mode First → 併入上面規則 1 一次問完。
+2. Extract Content：白話解釋、**每項只一句**生活例句、教學卡與測驗 1:1 對應、秘笈小幫手。
+3. Dynamic SVG Character Scenes：場景要畫出那一句例句。
+4. Single-Screen Layout：`100dvh; overflow:hidden`、`clamp()` 大字、flex 子元素 `min-height:0`。
+5. Vertical Zhuyin on the Right：改用 zhuyin-vertical-text（規則 4），仍要做零缺漏檢查。
+6. Click-to-Read TTS：改成 Google 預錄（規則 6），保留不自動唸、分句高亮、`ttsSessionId` 防重疊。
+7. Shuffle、Mastery Loop、Feedback：題目與選項 Fisher-Yates 洗牌（進測驗、重來、錯題精熟都要重洗）、錯題精熟到 100% 才慶祝、Web Audio 答對和弦與答錯音效、答錯哭臉與白話提示。
+
+## 物件庫（選用）
+陳老師另外分享「物件庫.zip」（SVG 人物素材，給 AI 參考畫動畫人物）。尚未收進本技能；老師同意下載後可放在 `assets/物件庫/` 當參考，仍要遵守規則 7 每次換人物。
+
+---
+
+### 74. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/ORIGINAL_SKILL.md`
 
@@ -7892,7 +8042,7 @@ id: '8d9a80697c3142179f1d031b57c77ef6'
 
 ---
 
-### 73. 國語數學考卷改寫資源班版-from陳東甫老師
+### 75. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/SKILL.md`
 
@@ -8135,7 +8285,7 @@ description: 【國語數學考卷改寫資源班版（andice調整版，from陳
 
 ---
 
-### 74. 國語生字形近字多音字教材整理
+### 76. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -8398,7 +8548,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 75. 情境圖示成語語詞拖曳填空遊戲與學習單
+### 77. 情境圖示成語語詞拖曳填空遊戲與學習單
 
 > 檔案：`skills/情境圖示成語語詞拖曳填空遊戲與學習單/SKILL.md`
 
@@ -8490,7 +8640,7 @@ python3 $S/build.py 題庫.json 輸出資料夾 [--font 標楷體_fixed.ttf]
 
 ---
 
-### 76. 成語造句教材整理
+### 78. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -8721,7 +8871,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 77. 書商題庫分析與轉換
+### 79. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -8763,7 +8913,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 78. 特需溝通訓練互動遊戲題組生成器
+### 80. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -8830,7 +8980,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 79. 特需社會技巧互動遊戲題組生成器
+### 81. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -8902,7 +9052,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 80. 生字形近字習寫及短文選字學習單
+### 82. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -8976,7 +9126,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
-### 81. 米克師的數學簡化學習單
+### 83. 米克師的數學簡化學習單
 
 > 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
 
@@ -9413,7 +9563,7 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 82. 試卷雙欄圖解-from陳東甫老師
+### 84. 試卷雙欄圖解-from陳東甫老師
 
 > 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
 
@@ -9516,7 +9666,7 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 83. 部首部件動畫遊戲
+### 85. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -9632,7 +9782,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 84. context-compact
+### 86. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -9688,7 +9838,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 85. family-pet-sticker-generator-OPENCODE版-v1
+### 87. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -9856,7 +10006,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 86. chengyu-four-panel-comic
+### 88. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -9977,7 +10127,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 87. exam-board-html
+### 89. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -10051,7 +10201,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 88. zhuyin-hanzi-tracing-pdf
+### 90. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -10117,7 +10267,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 89. 國小國語期中期末複習學習單生成技能
+### 91. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -10196,7 +10346,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 90. 國小國語期中期末試卷命題技能
+### 92. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -10395,7 +10545,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 91. 國小國語生字語詞習寫單技能
+### 93. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -10460,7 +10610,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 92. chinese-word-card-data
+### 94. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -10531,7 +10681,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 93. cross-device-worklog
+### 95. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -10588,7 +10738,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 94. idiom-layered-teaching-presentation
+### 96. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -10676,7 +10826,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 95. kahoot-quiz-creator
+### 97. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -10731,7 +10881,7 @@ metadata:
 
 ---
 
-### 96. kahoot-cli
+### 98. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -10816,7 +10966,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 97. shutdown-sync
+### 99. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -10849,7 +10999,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 98. startup-sync
+### 100. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
