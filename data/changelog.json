@@ -7,6 +7,15 @@
       "skills": [
         "exam-rewrite-resource-class"
       ],
+      "summary": "名稱加註適用科目，改為「國語數學考卷改寫資源班版（andice調整版，from陳東甫老師）」。"
+    },
+    {
+      "date": "2026-12-14",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "exam-rewrite-resource-class"
+      ],
       "summary": "作者更正為陳東甫老師，技能資料夾改名「考卷改寫資源班版-from陳東甫老師」。"
     },
     {
