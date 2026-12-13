@@ -7,6 +7,15 @@
       "skills": [
         "lesson-video-production"
       ],
+      "summary": "依 Claude 交接說明補強：新增「非 Muse 路線速查」（雲端 C 級／本機 B 級插圖推鏡／Flow·Veo A 級須先告知扣點）、旁白預設 Google 台灣國語與注音偏好、resync.py 收進技能 scripts/ 並參數化；GitHub 與 Drive 兩端同步。"
+    },
+    {
+      "date": "2026-12-13",
+      "agent": "muse",
+      "action": "更新",
+      "skills": [
+        "lesson-video-production"
+      ],
       "summary": "依 Tai 指示改名為「敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主）」：適用國語課文與特需領域（社會技巧、溝通訓練、生活管理、學習策略），id 不變；技能本體與 Drive 同步更新。"
     },
     {
