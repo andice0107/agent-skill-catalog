@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：b465adb47f07e985b02c3413d7516c6964aab0d0
-- 產生時間：2026-12-13 16:43
+- 來源版本：76305766a7d2c8b8aa433158dfef72653aa8ab09
+- 產生時間：2026-12-13 16:55
 - 目錄技能數：90 筆
 - 全文收錄：98 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -102,7 +102,7 @@
 | 87 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared、antigravity | multi-purpose-six-panel-comic |
 | 88 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | shared | math-calc-worksheet |
 | 89 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | shared、muse | lesson-video-production |
-| 90 | 考卷改寫資源班版（andice調整版，from aday老師） | 考試與題庫 | shared | exam-rewrite-resource-class |
+| 90 | 考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | shared | exam-rewrite-resource-class |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -266,7 +266,7 @@
 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | Python、本機檔案 |  |
 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | Python、Node、本機檔案 |  |
 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | Python、本機檔案 |  |
-| 考卷改寫資源班版（andice調整版，from aday老師） | 考試與題庫 | Python |  |
+| 考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | Python |  |
 
 ---
 
@@ -8932,9 +8932,9 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 80. 考卷改寫資源班版-from-aday老師
+### 80. 考卷改寫資源班版-from陳東甫老師
 
-> 檔案：`skills/考卷改寫資源班版-from-aday老師/ORIGINAL_SKILL.md`
+> 檔案：`skills/考卷改寫資源班版-from陳東甫老師/ORIGINAL_SKILL.md`
 
 ---
 name: exam-rewrite
@@ -9164,18 +9164,18 @@ id: '8d9a80697c3142179f1d031b57c77ef6'
 
 ---
 
-### 81. 考卷改寫資源班版-from-aday老師
+### 81. 考卷改寫資源班版-from陳東甫老師
 
-> 檔案：`skills/考卷改寫資源班版-from-aday老師/SKILL.md`
+> 檔案：`skills/考卷改寫資源班版-from陳東甫老師/SKILL.md`
 
 ---
 name: exam-rewrite-resource-class
-description: 【考卷改寫資源班版（andice調整版，from aday老師）】老師給一份國小考卷（國語或數學；Word 最好，PDF 或照片也可），要改寫成資源班學生適用版本時使用：自動判別原卷版面並沿用；先一次問完年級、障礙類別與程度、總頁數（數學卷再問選擇題／二選一、提示、emoji／SVG）；再減題、降難度、轉題型、加作答輔助，版面跟原卷一樣、只換題目內容；附教師答案卷；交付後再問要不要做加強輔助版。提到資源班版考卷、考卷改簡單、國語考卷改寫、數學考卷改寫、照原卷排版改題目、考卷加強版、考卷字放大時使用。
+description: 【考卷改寫資源班版（andice調整版，from陳東甫老師）】老師給一份國小考卷（國語或數學；Word 最好，PDF 或照片也可），要改寫成資源班學生適用版本時使用：自動判別原卷版面並沿用；先一次問完年級、障礙類別與程度、總頁數（數學卷再問選擇題／二選一、提示、emoji／SVG）；再減題、降難度、轉題型、加作答輔助，版面跟原卷一樣、只換題目內容；附教師答案卷；交付後再問要不要做加強輔助版。提到資源班版考卷、考卷改簡單、國語考卷改寫、數學考卷改寫、照原卷排版改題目、考卷加強版、考卷字放大時使用。
 ---
 
-# 考卷改寫資源班版（andice 調整版，from aday 老師）
+# 考卷改寫資源班版（andice 調整版，from 陳東甫老師）
 
-原作：aday 老師在 Notion 公開分享的 Claude skill「月考考卷簡化」（`exam-rewrite`，顯示名稱「國語考卷改寫」）。原檔一字不改保留在 `ORIGINAL_SKILL.md`。
+原作：陳東甫老師（Notion 網站 aday-classroom）公開分享的 Claude skill「月考考卷簡化」（`exam-rewrite`，顯示名稱「國語考卷改寫」）。原檔一字不改保留在 `ORIGINAL_SKILL.md`。
 **下面「原作流程」整段是骨架，照著做。** 這一節只補 andice 的固定規則和這個環境的工具對照；兩者衝突時，以這一節為準。
 
 ## andice 的固定規則（優先於原作）
