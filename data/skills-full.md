@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：01f5df93b8b69700412735edef818e6c5830d3c5
-- 產生時間：2026-12-13 21:59
-- 目錄技能數：88 筆
-- 全文收錄：95 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：3177cec9b15460359fd42eaca26d3ad943cbc1e0
+- 產生時間：2026-12-13 16:02
+- 目錄技能數：89 筆
+- 全文收錄：96 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（88 筆）
+# 第一部分：技能目錄（89 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -101,6 +101,7 @@
 | 86 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | shared | exam-illustrated-solver |
 | 87 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared、antigravity | multi-purpose-six-panel-comic |
 | 88 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | shared | math-calc-worksheet |
+| 89 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | shared、muse | lesson-video-production |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -184,7 +185,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 73 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 74 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -263,10 +264,11 @@
 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | PowerShell、Python、Node、本機檔案 |  |
 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | Python、本機檔案 |  |
 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | Python、Node、本機檔案 |  |
+| 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | Python、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（95 份）
+# 第三部分：SKILL.md 全文（96 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -3092,7 +3094,184 @@ When 寫成時間順序（十月→幾天後→寒冬→隔天），讓學生同
 
 ---
 
-### 34. math-calc-worksheet
+### 34. lesson-video-production
+
+> 檔案：`skills/lesson-video-production/SKILL.md`
+
+---
+name: lesson-video-production
+description: 把敘事文字做成有台灣口音旁白、燒入字幕、人物一致的教學影片（通用版，跨 agent，以 Muse AI 生成為主）。適用國語課文，也適用特需領域社會技巧、溝通訓練、生活管理、學習策略的情境故事影片。使用者說「課文影片」「課文配音」「把課文做成影片」「情境故事影片」「社會技巧影片」「溝通訓練影片」「下午茶風波那種影片」時啟用。核心：角色定裝圖逐段重新錨定、年齡鎖禁止特寫老化、畫面配音字幕三同步（逐句量測旁白排字幕、畫面長度跟劇情走）、剪掉定裝圖閃現、交付前抽查開頭中段結尾。無圖生影片工具時改插圖推鏡版並先告知。
+---
+
+# 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主）
+
+把一段敘事文字做成有旁白、燒入字幕、人物一致的教學影片。適用領域不限國語課文：特需領域的社會技巧、溝通訓練、生活管理、學習策略等情境故事同樣適用；國語課文只是首次實證的示範素材。本技能不綁定特定工具：
+任何 agent 只要能取得「逐段畫面素材」＋「逐句旁白音檔」＋「FFmpeg 剪輯」，
+就能照本流程完成。差別只在畫面素材的取得方式（見能力分級）。
+
+實證案例：2026-12-13 第十一課「下午茶風波」十四段正文、30 個畫面段落、
+約 4 分 20 秒、16:9、燒入字幕、台灣口音旁白，由 Muse 內建影片工具完成。
+本文件所有「鐵律」都是該次實作中被使用者抓到錯誤後修正確認的，不是推測。
+
+## 先評估能力，再選路線
+
+開工前先盤點自己手上有什麼，誠實分級，不要假裝能做做不到的事：
+
+- **A 級（圖生影片）**：有 image-to-video 工具（Muse Video、Runway、Kling、
+  Pika、Luma、Veo 等），能餵參考圖生成約 5–10 秒片段。走完整流程。
+- **B 級（只有生圖）**：只有 image generation。改做「插圖影片」：每句旁白配一張
+  定裝錨定的插圖，用 FFmpeg 做緩慢推鏡（Ken Burns）＋交叉淡化。
+  人物一致性反而更好，代價是沒有真實動作。必須先告知使用者這是插圖版。
+- **C 級（什麼生成工具都沒有）**：只能用使用者提供的圖片／課本插圖組裝，
+  或只交付旁白＋字幕檔（.ass/.srt）。不要用來路不明的網路圖片冒充生成，
+  也不要在沒告知使用者的情況下把 B/C 級成品說成動畫影片。
+
+外部付費工具（API 金鑰、訂閱、點數）屬於付款行為：使用前先給使用者看
+預估用量與費用，取得明確同意才執行。免費額度也要先報用量再開工。
+
+## 類型選擇：一致性優先於類型
+
+- 先評估課文適不適合真人：主角是兒童、敏感場景（飲酒、疾病）、歷史服裝道具、
+  角色數量、動物／奇幻場景、對話嘴型特寫，都會讓真人一致性崩壞。
+- 真人小臉部變化就讀成換一個人；動畫／繪本風可用髮型、服裝、顏色、剪影鎖定身分。
+- 鐵律：某類型維持不了角色一致性，就放棄該類型，改用一致性好的類型。
+  不要為了「看起來高級」硬做真人，結果整片換人。
+
+## 角色定裝圖（全片只做一張，之後全部錨定它）
+
+1. 先讀課文與課本人物關係圖，列出全部角色：年齡、髮型、髮色、眼睛顏色、
+   臉型、服裝顏色與款式、身高相對關係。
+2. 生成一張全角色定裝圖（同一畫風、同一排站好），給使用者確認後才往下做。
+3. 依場景需要裁切子定裝圖（例如只出現安妮＋戴安娜的場景），
+   但裁切後必須墊成與目標影片相同的畫布比例（16:9 橫式參考圖生橫式影片，
+   直式參考圖會生出直式影片，這是實測踩過的坑）。
+
+## 逐段生成：每段重新錨定，禁止接續上一段
+
+- 每一段畫面都重新餵同一張定裝圖生成。**禁止**用「接續上一段影片」的方式
+  生成下一段：實測第 4–5 段人物就漂移成別人。
+- 每段提示詞必帶鎖定清單，逐項寫死：
+  - 畫面比例：16:9 horizontal widescreen（或使用者指定比例），寫進提示詞也墊進參考圖。
+  - 畫風：與定裝圖完全相同（例如 warm watercolor storybook）。
+  - 每個角色：**年齡**（明寫「11 歲小孩」）、臉型、眼睛顏色、髮型、服裝。
+  - 年齡鎖鐵律：明寫「小孩不可變大人、大人不可變老人」。
+    臉部特寫最容易把小孩老化成成人（實測戴安娜被生成成成年婦人），
+    所以要求全程中遠景、不要特寫；中年角色明寫約幾歲、不是老人、無深皺紋。
+  - 本段只出現哪些人（寫「Only these N people」），防止多生路人。
+  - 場景與動作：一句話講清誰在哪裡做什麼；空間邏輯要正確
+    （看電視的人要面對電視、扶人走路要扶著手臂等）。
+  - 禁止項：no text, no subtitles in video, no spoken dialogue
+    （字幕與旁白一律後製加上，生成畫面裡的字必糊、嘴型必亂）。
+- 工具若有每批上限（例如 Muse 每則訊息最多 6 段、每段約 10 秒），
+  先把整課切成批次規劃表給使用者看，再分批生成，不要一次丟整課。
+
+## 三同步：畫面、配音、字幕必須同步（最重要）
+
+錯誤做法（實測被使用者抓到）：字幕用估算時間排、畫面每段固定切 10 秒，
+結果配音字幕先講到下一個劇情，畫面還停在上一段。
+
+正確做法：
+
+1. **逐句生成旁白**：把課文切成句子，一句一個音檔，量測每句實際秒數
+   （ffprobe）。字幕切換時間＝句子秒數累計，量測出來的，不是估的。
+2. **畫面長度跟著劇情走**：每段畫面的長度＝它對應的旁白句子秒數總和，
+   用裁切或微拉長（stretch 盡量 ≤1.25 倍）調整，禁止固定秒數硬切。
+   某劇情點沒有對應畫面時，補生一段，不要拿別段畫面硬湊。
+3. **旁白規格**：台灣口音（台灣華語）不可用中國口音；生成前先給試聽確認。
+   速度以自然為準，不要為了湊影片長度把旁白加速到不自然；
+   長度不合時調整畫面，不要扭曲語音。
+   - 預設聲音：Google 台灣國語語音，全片同一個聲音，不用變聲效果。
+   - 若交付的是含朗讀功能的網頁：朗讀速度可調 0.5x～2x，用調整播放速度
+     而非換聲音；要有暫停（停在當下字、再按續念）。
+   - 字音字形照台灣教育部國語辭典，只用正體字；若加注音，
+     輕聲「˙」放在注音符號正上方。
+   - 每次生成前先問使用者要不要標注音（學習單類「先問完資訊」的規則
+     不適用本技能，但這一問要保留）。
+4. **字幕規格**：燒入畫面（burned-in），白字粗體＋半透明黑底、底部置中，
+   一行不超過約 24 個中文字，太長在標點處斷成兩行。
+   字幕文字與旁白逐字一致。
+5. 組裝用 FFmpeg：逐段 trim＋setpts 調長度、scale/crop 統一解析度、
+   concat、ass 字幕燒入、旁白音軌取代生成影片原音。
+
+## 定裝圖閃現必須剪掉
+
+- 圖生影片的第一格往往就是餵進去的定裝參考圖，約 0.9 秒內過渡到場景，
+  造成每段開頭閃現定裝圖（實測，使用者截圖指出「不到一秒的畫面不要出現」）。
+- 每段開頭剪掉過渡段（約 0.9 秒，逐段檢查，過渡長的剪更多），
+  再微拉長補回目標秒數。
+- 交付前檢查每段接縫前後影格，確認沒有定裝圖閃現、沒有人物重影
+  （過渡未完成時可能出現同一個人兩個身影）。
+
+## 交付前品管（自己查完才交付，不讓使用者當品管）
+
+逐批、逐段抽幀檢查，缺一不可：
+
+1. **一致性**：每段開頭／中段／結尾三格，對照定裝圖查臉、髮型、服裝、年齡感。
+   只查中段會漏掉結尾特寫老化（實測教訓）。
+2. **三同步**：每個劇情段落中段抽一格，核對畫面內容＝當下字幕＝當下旁白。
+3. **接縫**：段與段之間無定裝圖閃現、無重影、字幕連續。
+4. **規格**：解析度、比例、音軌存在、全片可解碼（ffmpeg null 輸出驗證）。
+5. 發現漂移就重生該段並重剪，不要把有問題的版本先丟給使用者。
+   重生時加強鎖定清單（年齡、遠景、禁止項），不要原提示詞重抽碰運氣。
+6. 每版預覽用新檔名（同檔名會被使用者端快取成舊檔），
+   修正版送出前先與原版對照，確認變化肉眼可見。
+7. 誠實報告檢查範圍：抽查就說抽查，不要宣稱逐格檢查全片；
+   還看得出來的瑕疵（例如某角色衣服顏色偏深）主動明說。
+
+## 額度與進度溝通
+
+- 開工前估算：整課旁白總秒數、需要幾段畫面、分幾批、每批耗多少額度。
+- 額度池的扣款順序若未實測，標註未確認；實測結果要回報
+  （案例：Muse 先扣每週免費額度，用完自動轉額外符元，無手動切換）。
+- 小進度不用通知；只在整批完成、卡住、或需要使用者核准時傳訊息。
+  每批交付時附上該批影片本身，不要只報檔名讓使用者自己找。
+
+## 存檔
+
+- 成品存到使用者指定的位置並驗證檔案存在、大小一致後才算完成。
+- Tai 的慣例（其他使用者依其指示）：生成檔案存掛載的 Google 私人帳號 Drive
+  `我的雲端硬碟/Agents/muse/工作區/`，不用每次問；名稱含 codex 的資料夾
+  是 Codex 的地盤，其他 agent 不要存進去。
+- 學生資料、IEP、教材原文、密碼不上 GitHub；對外傳送前先給使用者看內容。
+
+## 非 Muse 路線速查（Claude / Codex 等其他 agent 看這節）
+
+先對照前面「先評估能力，再選路線」的分級，認清自己是哪一級：
+
+- **雲端版 Claude Code / Codex**：沒有生圖、生影片、登入網站的能力，
+  屬 **C 級**。只能做腳本、分鏡、生成提示詞、旁白配音、字幕與
+  FFmpeg 組裝；畫面素材要由使用者供圖。不要假裝能生成畫面。
+- **本機 agent（Antigravity、本機 Claude Code / Codex）能操作 Chrome**：
+  可到 Gemini 預設網站生圖，做 **B 級「插圖推鏡版」**——每句旁白配一張
+  定裝錨定插圖，FFmpeg 緩慢推鏡（zoompan）＋交叉淡化，旁白字幕照三同步。
+  開工前先告知使用者這是插圖版，不是動畫版。
+- **A 級（Flow / Veo 等圖生影片）**：若使用者的 Google AI Pro 可用
+  Flow／Veo，每次動手前先告知用途、要開的網頁、會扣多少點、由誰操作，
+  等使用者說「好」才動手；不要自行登入或扣點。
+- **生圖網站限制**：一律只用預設的 Gemini 網站；Canva 等其他網站
+  須使用者當次同意才可用。
+
+## Muse 專屬實作備註（其他 agent 跳過本節）
+
+- 畫面：Muse Video，每段約 10 秒、每則訊息最多 6 段成功生成，
+  用定裝圖作 image 輸入逐段重新錨定，不要用 resume 接續。
+- 定裝圖：Muse Image 生成，裁切後墊 1920×1080 橫式畫布。
+- 旁白：內建 TTS 指定 zh-TW，逐句生成、ffprobe 量秒。
+- 剪輯：本機 FFmpeg。三同步組裝腳本收在本技能 `scripts/resync.py`
+  （逐句量測旁白→字幕累計→畫面依劇情調長→燒字幕→抽幀驗證），
+  所有 agent 都可直接取用，路徑一律用參數、不寫死本機位置。
+  用法：`python3 scripts/resync.py --config batches.json [--workdir .] [--tts-cmd '...'] [批次名 ...]`
+  輸入：config JSON（clip_glob 畫面樣板、clip_seconds、batches 內的
+  out 與 lines，每句含 text／clip／start，start=null 表示併入前一段畫面）；
+  旁白音檔放 `narr-<批次>/01.mp3` 起，已存在就直接量測，
+  不存在時用 --tts-cmd 樣板（可用 {text_file} {out}）生成。
+  輸出：批次影片、`subtitles-<批次>-sync.ass`、`frames/<批次>sync/` 中段驗證影格。
+  需要 ffmpeg／ffprobe 在 PATH。
+- 額度：先扣每週免費額度，100% 後自動轉額外符元（2026-12-13 實測）。
+
+---
+
+### 35. math-calc-worksheet
 
 > 檔案：`skills/math-calc-worksheet/SKILL.md`
 
@@ -3217,7 +3396,7 @@ const r = await page.$$eval('.cell,.page', xs => xs
 
 ---
 
-### 35. multi-purpose-six-panel-comic
+### 36. multi-purpose-six-panel-comic
 
 > 檔案：`skills/multi-purpose-six-panel-comic/SKILL.md`
 
@@ -3323,7 +3502,7 @@ python3 <本技能資料夾>/scripts/build_materials.py spec.json --out <輸出�
 
 ---
 
-### 36. original-theme-sticker-designer
+### 37. original-theme-sticker-designer
 
 > 檔案：`skills/original-theme-sticker-designer/SKILL.md`
 
@@ -3387,7 +3566,7 @@ description: "設計原創主題貼圖：先核准角色與主視覺，再生成
 
 ---
 
-### 37. phrase-pattern-animation-web
+### 38. phrase-pattern-animation-web
 
 > 檔案：`skills/phrase-pattern-animation-web/SKILL.md`
 
@@ -3646,7 +3825,7 @@ description: "國語教材互動動畫網頁＋作業單（短語、句型、修
 
 ---
 
-### 38. project-init-sync
+### 39. project-init-sync
 
 > 檔案：`skills/project-init-sync/SKILL.md`
 
@@ -3679,7 +3858,7 @@ description: 初始化或補齊教學工具專案的工作模式。當使用者�
 
 ---
 
-### 39. resource-math-interactive-web
+### 40. resource-math-interactive-web
 
 > 檔案：`skills/resource-math-interactive-web/SKILL.md`
 
@@ -3754,7 +3933,7 @@ python3 $SK/tools/test.py $W               # 首頁、每關第一題、作業�
 
 ---
 
-### 40. sentence-comic-worksheet
+### 41. sentence-comic-worksheet
 
 > 檔案：`skills/sentence-comic-worksheet/SKILL.md`
 
@@ -3850,7 +4029,7 @@ description: "為國小國語課文製作四格漫畫造句學習單：四格串
 
 ---
 
-### 41. shutdown-sync
+### 42. shutdown-sync
 
 > 檔案：`skills/shutdown-sync/SKILL.md`
 
@@ -3901,7 +4080,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 42. skill-catalog-update
+### 43. skill-catalog-update
 
 > 檔案：`skills/skill-catalog-update/SKILL.md`
 
@@ -3991,7 +4170,7 @@ python <本技能資料夾>/scripts/export_skills_full.py --catalog data/skills.
 
 ---
 
-### 43. social-scenario-animated-reader
+### 44. social-scenario-animated-reader
 
 > 檔案：`skills/social-scenario-animated-reader/SKILL.md`
 
@@ -4060,7 +4239,7 @@ description: 社會技巧情境動畫教材：為國小 ADHD、ASD 等特殊需�
 
 ---
 
-### 44. social-scenario-story-video
+### 45. social-scenario-story-video
 
 > 檔案：`skills/social-scenario-story-video/SKILL.md`
 
@@ -4143,7 +4322,7 @@ description: 特需領域情境動畫影片（社會技巧／溝通訓練／生�
 
 ---
 
-### 45. social-skills-unit-lesson-page
+### 46. social-skills-unit-lesson-page
 
 > 檔案：`skills/social-skills-unit-lesson-page/SKILL.md`
 
@@ -4246,7 +4425,7 @@ node <本技能>/scripts/zcheck.js          # 列出多音字讀音逐一核對
 
 ---
 
-### 46. startup-sync
+### 47. startup-sync
 
 > 檔案：`skills/startup-sync/SKILL.md`
 
@@ -4269,7 +4448,7 @@ description: 開啟共享工作日誌並恢復既有專案的工作脈絡。當�
 
 ---
 
-### 47. teacher-ppt-zh-tw
+### 48. teacher-ppt-zh-tw
 
 > 檔案：`skills/teacher-ppt-zh-tw/SKILL.md`
 
@@ -4429,7 +4608,7 @@ description: 為臺灣教學與校務情境製作繁體中文、視覺一致的�
 
 ---
 
-### 48. teaching-html-slides
+### 49. teaching-html-slides
 
 > 檔案：`skills/teaching-html-slides/SKILL.md`
 
@@ -4485,7 +4664,7 @@ Report the generated project path, how to run it, verified presentation behavior
 
 ---
 
-### 49. third-party-software-update
+### 50. third-party-software-update
 
 > 檔案：`skills/third-party-software-update/SKILL.md`
 
@@ -4813,7 +4992,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 
 ---
 
-### 50. vocab-picture-book-web
+### 51. vocab-picture-book-web
 
 > 檔案：`skills/vocab-picture-book-web/SKILL.md`
 
@@ -4934,7 +5113,7 @@ python3 vocab-reader-web/tools/frames.py out/語詞點讀繪本_<課名>.html ch
 
 ---
 
-### 51. vocab-word-cloud-worksheet
+### 52. vocab-word-cloud-worksheet
 
 > 檔案：`skills/vocab-word-cloud-worksheet/SKILL.md`
 
@@ -5001,7 +5180,7 @@ spec.json 欄位：`semester`、`edition`、`lesson`、`lesson_title`、`words`�
 
 ---
 
-### 52. wayground-math-quiz
+### 53. wayground-math-quiz
 
 > 檔案：`skills/wayground-math-quiz/SKILL.md`
 
@@ -5205,7 +5384,7 @@ Do not hand off browser cookies or account secrets. A new agent should start fro
 
 ---
 
-### 53. web-image-gen
+### 54. web-image-gen
 
 > 檔案：`skills/web-image-gen/SKILL.md`
 
@@ -5365,7 +5544,7 @@ andice 2026-12-09 要求：角色一致是基本，**場景也要一致**。同�
 
 ---
 
-### 54. windows-system-optimize
+### 55. windows-system-optimize
 
 > 檔案：`skills/windows-system-optimize/SKILL.md`
 
@@ -5537,7 +5716,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 55. windows-system-update
+### 56. windows-system-update
 
 > 檔案：`skills/windows-system-update/SKILL.md`
 
@@ -5701,7 +5880,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 56. wordwall-activity-creator
+### 57. wordwall-activity-creator
 
 > 檔案：`skills/wordwall-activity-creator/SKILL.md`
 
@@ -5807,7 +5986,7 @@ description: 將教材轉成 Wordwall 互動活動、作業與成績匯出流程
 
 ---
 
-### 57. wrap-up
+### 58. wrap-up
 
 > 檔案：`skills/wrap-up/SKILL.md`
 
@@ -5860,7 +6039,7 @@ description: "將目前任務濃縮成可續作交接摘要。只在使用者明
 
 ---
 
-### 58. yaml-image-deck
+### 59. yaml-image-deck
 
 > 檔案：`skills/yaml-image-deck/SKILL.md`
 
@@ -5954,7 +6133,7 @@ Keep formulas, precise geometry, charts, and numeric evidence native/editable wh
 
 ---
 
-### 59. zhuyin-hanzi-tracing-pdf
+### 60. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -6020,7 +6199,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 60. zhuyin-vertical-text
+### 61. zhuyin-vertical-text
 
 > 檔案：`skills/zhuyin-vertical-text/SKILL.md`
 
@@ -6105,7 +6284,7 @@ description: 做網頁、網頁工具、遊戲、生字卡、課文朗讀頁時�
 
 ---
 
-### 61. 三師爸的Flow拍片技能
+### 62. 三師爸的Flow拍片技能
 
 > 檔案：`skills/三師爸的Flow拍片技能/SKILL.md`
 
@@ -6214,7 +6393,7 @@ description: 使用官方 chrome-devtools MCP 操作 Google Flow（flow.google.c
 
 ---
 
-### 62. 共用畫板-主題式漫畫簡報技能
+### 63. 共用畫板-主題式漫畫簡報技能
 
 > 檔案：`skills/共用畫板-主題式漫畫簡報技能/SKILL.md`
 
@@ -6573,7 +6752,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 
 ---
 
-### 63. 共用畫板-國語生字字音字形成語教材專案
+### 64. 共用畫板-國語生字字音字形成語教材專案
 
 > 檔案：`skills/共用畫板-國語生字字音字形成語教材專案/SKILL.md`
 
@@ -6741,7 +6920,7 @@ description: 為國小國語（資源班；學生程度規則：四年級以下�
 
 ---
 
-### 64. 共用畫板-國語課文講解教材專案
+### 65. 共用畫板-國語課文講解教材專案
 
 > 檔案：`skills/共用畫板-國語課文講解教材專案/SKILL.md`
 
@@ -6930,7 +7109,7 @@ description: 為國小國語（資源班；學生程度依 §0.5 規則：四年
 
 ---
 
-### 65. 共用畫板-特需課程設計規劃技能
+### 66. 共用畫板-特需課程設計規劃技能
 
 > 檔案：`skills/共用畫板-特需課程設計規劃技能/SKILL.md`
 
@@ -7027,7 +7206,7 @@ description: 臨時為國小資源班規劃社會技巧、溝通訓練、生活�
 
 ---
 
-### 66. 共用畫板國語學習策略生成技能
+### 67. 共用畫板國語學習策略生成技能
 
 > 檔案：`skills/共用畫板國語學習策略生成技能/SKILL.md`
 
@@ -7119,7 +7298,7 @@ description: 為國小（資源班）做「共用畫板」國語闖關／練習�
 
 ---
 
-### 67. 共用畫板教材生成通則
+### 68. 共用畫板教材生成通則
 
 > 檔案：`skills/共用畫板教材生成通則/SKILL.md`
 
@@ -7237,7 +7416,7 @@ python3 scripts/validate_wbproj.py 專案檔.wbproj.json
 
 ---
 
-### 68. 共用畫板數學學習策略生成技能
+### 69. 共用畫板數學學習策略生成技能
 
 > 檔案：`skills/共用畫板數學學習策略生成技能/SKILL.md`
 
@@ -7311,7 +7490,7 @@ description: 為國小（資源班）做「共用畫板」數學闖關／練習�
 
 ---
 
-### 69. 國小國語期中期末複習學習單生成技能
+### 70. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -7390,7 +7569,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 70. 國小國語生字語詞習寫單技能
+### 71. 國小國語生字語詞習寫單技能
 
 > 檔案：`skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -7459,7 +7638,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 71. 國語生字形近字多音字教材整理
+### 72. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -7722,7 +7901,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 72. 情境圖示成語語詞拖曳填空遊戲與學習單
+### 73. 情境圖示成語語詞拖曳填空遊戲與學習單
 
 > 檔案：`skills/情境圖示成語語詞拖曳填空遊戲與學習單/SKILL.md`
 
@@ -7814,7 +7993,7 @@ python3 $S/build.py 題庫.json 輸出資料夾 [--font 標楷體_fixed.ttf]
 
 ---
 
-### 73. 成語造句教材整理
+### 74. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -8045,7 +8224,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 74. 書商題庫分析與轉換
+### 75. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -8087,7 +8266,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 75. 特需溝通訓練互動遊戲題組生成器
+### 76. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -8154,7 +8333,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 76. 特需社會技巧互動遊戲題組生成器
+### 77. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -8226,7 +8405,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 77. 生字形近字習寫及短文選字學習單
+### 78. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -8300,7 +8479,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
-### 78. 米克師的數學簡化學習單
+### 79. 米克師的數學簡化學習單
 
 > 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
 
@@ -8737,7 +8916,7 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 79. 試卷雙欄圖解-from陳東甫老師
+### 80. 試卷雙欄圖解-from陳東甫老師
 
 > 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
 
@@ -8840,7 +9019,7 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 80. 部首部件動畫遊戲
+### 81. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -8956,7 +9135,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 81. context-compact
+### 82. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -9012,7 +9191,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 82. family-pet-sticker-generator-OPENCODE版-v1
+### 83. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -9180,7 +9359,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 83. chengyu-four-panel-comic
+### 84. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -9301,7 +9480,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 84. exam-board-html
+### 85. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -9375,7 +9554,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 85. zhuyin-hanzi-tracing-pdf
+### 86. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -9441,7 +9620,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 86. 國小國語期中期末複習學習單生成技能
+### 87. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -9520,7 +9699,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 87. 國小國語期中期末試卷命題技能
+### 88. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -9719,7 +9898,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 88. 國小國語生字語詞習寫單技能
+### 89. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -9784,7 +9963,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 89. chinese-word-card-data
+### 90. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -9855,7 +10034,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 90. cross-device-worklog
+### 91. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -9912,7 +10091,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 91. idiom-layered-teaching-presentation
+### 92. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -10000,7 +10179,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 92. kahoot-quiz-creator
+### 93. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -10055,7 +10234,7 @@ metadata:
 
 ---
 
-### 93. kahoot-cli
+### 94. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -10140,7 +10319,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 94. shutdown-sync
+### 95. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -10173,7 +10352,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 95. startup-sync
+### 96. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
