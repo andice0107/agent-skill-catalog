@@ -3,6 +3,15 @@
     {
       "date": "2026-12-14",
       "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "guoyu-worksheet-zhuyin-quiz"
+      ],
+      "summary": "新增「國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師）」：以陳老師 Gemini skill 為骨架，加上 Google 台灣國語預錄、不變聲變速、暫停、教育部注音；codex-worklogs PR #403，Drive 已同步。"
+    },
+    {
+      "date": "2026-12-14",
+      "agent": "claude",
       "action": "更新",
       "skills": [
         "whiteboard-guoyu-hanzi-idiom"
