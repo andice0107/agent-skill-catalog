@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-15",
+      "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "mastery-practice-worksheet"
+      ],
+      "summary": "新增「國數社自精熟練習卷與複習學習單出題」：依能力年段改寫題幹、難度分析、自動配分、分級提示、彩色精準 SVG、出題不重複、獨立解答檔；codex-worklogs PR 408。"
+    },
+    {
       "date": "2026-12-14",
       "agent": "claude",
       "action": "更新",
