@@ -3,6 +3,15 @@
     {
       "date": "2026-12-15",
       "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "mastery-practice-worksheet"
+      ],
+      "summary": "精熟練習卷技能：難易度改為只依學生實際能力年級，拿掉 A／B／C；codex-worklogs PR 409。"
+    },
+    {
+      "date": "2026-12-15",
+      "agent": "claude",
       "action": "新增",
       "skills": [
         "mastery-practice-worksheet"
