@@ -2,6 +2,21 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common",
+        "whiteboard-guoyu-strategy",
+        "whiteboard-math-strategy",
+        "whiteboard-comic-slides",
+        "whiteboard-guoyu-hanzi-idiom",
+        "whiteboard-guoyu-lesson-text",
+        "whiteboard-special-ed-lesson-planner"
+      ],
+      "summary": "7 個共用畫板技能加入「文字換行原則」：文字框不可按 Enter 排版，換行靠調整文字框寬度；檢查程式新增句中換行檢查。"
+    },
+    {
+      "date": "2026-12-14",
       "agent": "claude",
       "action": "更新",
       "skills": [
