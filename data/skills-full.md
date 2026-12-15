@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：889c286474f98e948b7812f2d21ec091bbc8196c
-- 產生時間：2026-12-15 18:07
-- 目錄技能數：92 筆
-- 全文收錄：101 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：489d08d4668dd42d92625b59ee89c32bd8856a04
+- 產生時間：2026-12-15 18:38
+- 目錄技能數：93 筆
+- 全文收錄：102 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（92 筆）
+# 第一部分：技能目錄（93 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -77,34 +77,35 @@
 | 62 | 共用畫板教材生成通則 | 考試與題庫 | shared | whiteboard-material-common |
 | 63 | 共用畫板國語學習策略生成技能 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-strategy |
 | 64 | 共用畫板數學學習策略生成技能 | 考試與題庫 | shared | whiteboard-math-strategy |
-| 65 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | shared | whiteboard-comic-slides |
-| 66 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-hanzi-idiom |
-| 67 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-lesson-text |
-| 68 | 上下文壓縮與新對話交接 | 工作流程與電腦維護 | shared、antigravity | context-compact |
-| 69 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | shared | whiteboard-special-ed-lesson-planner |
-| 70 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-lesson-worksheet-bundle |
-| 71 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | shared、claude-cloud | gsyan-game-filler |
-| 72 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | shared | phrase-pattern-animation-web |
-| 73 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
-| 74 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
-| 75 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
-| 76 | 三師爸的Flow拍片技能 | 圖片生成 | shared | flow-video |
-| 77 | 部首部件動畫遊戲 | 國語生字與語詞學習單 | shared | radical-component-game |
-| 78 | 情境圖示成語語詞拖曳填空遊戲與學習單 | 成語教學 | shared | idiom-drag-cloze-game |
-| 79 | 直式注音文字排版技能 | 國語生字與語詞學習單 | shared | zhuyin-vertical-text |
-| 80 | 課文階層圖動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | lesson-hierarchy-animation |
-| 81 | 資源班互動數學網頁（andice調整版，from陳東甫老師） | 考試與題庫 | shared | resource-math-interactive-web |
-| 82 | Zelva Studio 風格課文動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | illustrated-story-animation |
-| 83 | 社會技巧連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | social-skills-unit-lesson-page |
-| 84 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | communication-training-unit-lesson-page |
-| 85 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | shared | lesson-mindmap-project |
-| 86 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | shared | exam-illustrated-solver |
-| 87 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared、antigravity | multi-purpose-six-panel-comic |
-| 88 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | shared | math-calc-worksheet |
-| 89 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | shared、muse | lesson-video-production |
-| 90 | 國語數學考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | shared | exam-rewrite-resource-class |
-| 91 | 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-worksheet-zhuyin-quiz |
-| 92 | 國數社自精熟練習卷與複習學習單出題（國小一年級～國三） | 考試與題庫 | shared | mastery-practice-worksheet |
+| 65 | 共用畫板-數學單元概念講解專案 | 考試與題庫 | shared | whiteboard-math-concept-lecture |
+| 66 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | shared | whiteboard-comic-slides |
+| 67 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-hanzi-idiom |
+| 68 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-lesson-text |
+| 69 | 上下文壓縮與新對話交接 | 工作流程與電腦維護 | shared、antigravity | context-compact |
+| 70 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | shared | whiteboard-special-ed-lesson-planner |
+| 71 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-lesson-worksheet-bundle |
+| 72 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | shared、claude-cloud | gsyan-game-filler |
+| 73 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | shared | phrase-pattern-animation-web |
+| 74 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
+| 75 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
+| 76 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
+| 77 | 三師爸的Flow拍片技能 | 圖片生成 | shared | flow-video |
+| 78 | 部首部件動畫遊戲 | 國語生字與語詞學習單 | shared | radical-component-game |
+| 79 | 情境圖示成語語詞拖曳填空遊戲與學習單 | 成語教學 | shared | idiom-drag-cloze-game |
+| 80 | 直式注音文字排版技能 | 國語生字與語詞學習單 | shared | zhuyin-vertical-text |
+| 81 | 課文階層圖動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | lesson-hierarchy-animation |
+| 82 | 資源班互動數學網頁（andice調整版，from陳東甫老師） | 考試與題庫 | shared | resource-math-interactive-web |
+| 83 | Zelva Studio 風格課文動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | illustrated-story-animation |
+| 84 | 社會技巧連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | social-skills-unit-lesson-page |
+| 85 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | communication-training-unit-lesson-page |
+| 86 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | shared | lesson-mindmap-project |
+| 87 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | shared | exam-illustrated-solver |
+| 88 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared、antigravity | multi-purpose-six-panel-comic |
+| 89 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | shared | math-calc-worksheet |
+| 90 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | shared、muse | lesson-video-production |
+| 91 | 國語數學考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | shared | exam-rewrite-resource-class |
+| 92 | 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-worksheet-zhuyin-quiz |
+| 93 | 國數社自精熟練習卷與複習學習單出題（國小一年級～國三） | 考試與題庫 | shared | mastery-practice-worksheet |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -188,7 +189,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 77 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 78 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -244,6 +245,7 @@
 | 共用畫板教材生成通則 | 考試與題庫 | Python、本機檔案 |  |
 | 共用畫板國語學習策略生成技能 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 共用畫板數學學習策略生成技能 | 考試與題庫 | Python、本機檔案 |  |
+| 共用畫板-數學單元概念講解專案 | 考試與題庫 | Python、本機檔案 |  |
 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | Python、本機檔案 |  |
 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | PowerShell、Python、本機檔案 |  |
@@ -274,7 +276,7 @@
 
 ---
 
-# 第三部分：SKILL.md 全文（101 份）
+# 第三部分：SKILL.md 全文（102 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -7255,7 +7257,97 @@ description: 為國小國語（資源班；學生程度依 §0.5 規則：四年
 
 ---
 
-### 67. 共用畫板-特需課程設計規劃技能
+### 67. 共用畫板-數學單元概念講解專案
+
+> 檔案：`skills/共用畫板-數學單元概念講解專案/SKILL.md`
+
+---
+name: 共用畫板-數學單元概念講解專案
+description: 為國小資源班（學障生）做「共用畫板」數學單元概念講解專案檔（.wbproj.json），給老師上課講解用：照課本小單元與學習重點排，從教冊補充題、習教類似題、挑戰題找類題改編（避開課本、習作題目與情境），每題拆成細小步驟用黃色遮板逐步揭開，搭配 SVG 示意圖、螢光重點劃記、💡重點框、抓錯頁與馬上試試看。使用者說「數學概念講解專案」「單元概念教學專案」「上課講解用的數學畫板」時使用；學生自己練習的闖關題改用「共用畫板數學學習策略生成技能」。
+---
+
+# 共用畫板：數學單元概念講解專案
+
+> 使用者：國小資源班老師（不熟技術，一律用台灣繁體中文、白話回覆）。2026-12-16 與老師以康軒四上第九單元〈分數〉實作定案。
+> 底層格式先讀 `共用畫板教材生成通則`；數學的教材來源、SVG 示意圖規則讀 `共用畫板數學學習策略生成技能`（第 1、7 節）。本技能只寫「講解專案」特有的部分。
+> 工具在 `scripts/`：`lecture_lib.py`（版面積木）、`example_unit9_fractions.py`（第九單元分數完整範例，16 頁）。
+
+## 0. 和練習技能的分工
+
+| | 數學學習策略生成技能（練習） | 本技能（講解） |
+|---|---|---|
+| 誰用 | 學生自己寫 | 老師帶著講 |
+| 頁面 | 闖關題，留大作答框 | 一題分好幾步，遮板逐步揭開 |
+| 選題 | 抽出概念，換情境重新出題 | 從題庫挑「學生沒做過的類題」改編 |
+| 題數 | 至少 20 題 | 依小單元，一個小單元約 3～4 頁 |
+
+同一範圍可以先做講解專案、再做練習專案；練習專案要避開講解用過的題目與情境。
+
+## 1. 老師定的原則（每次都要做到）
+
+1. **小單元直接照課本的小單元分**（例：9-1、9-2、9-3、9-4），每個小單元要講的重點參考課本該小單元的核心學習重點。
+2. **不用課本、習作原題**：學生在原班上過了，會覺得「上過了」而不想聽。從教冊補充題、習教類似題、挑戰題找類題，改數字、改情境；情境也要避開課本用過的（先讀課本題目列出情境清單再避開）。
+3. **排版清楚、美觀，要有重點劃記**：題目關鍵字（「用掉」「還剩」「比較遠」「每箱」「幾個」等）用螢光底＋底線標出；每頁講解有「💡 重點」框，只放一兩句規則。
+4. **對象是學障生：解題步驟要具體細緻，每個細節明確簡要**。一步只做一件事（列式、判斷分母要不要動、分子相加、換成帶分數、回答問題各自一步），一個講解題 5～6 步；用詞短、具體，不跳步、不說「顯然」。
+5. 畫圖有助思考或講解就一定畫 SVG 示意圖（沿用數學技能第 7 節）。
+6. 不用 `hd:true`；答案、步驟一律用黃色遮板 `cover()` 蓋住。
+
+## 2. 流程
+
+1. **讀課本**：Drive 題庫資料夾（數學技能第 1 節）「04_課本」該單元各小單元檔：記下小單元名稱、學習重點，和**課本題目的情境、數字**（要避開）。
+2. **讀類題來源**：「06_教冊補充題」「05_習教類似題」「07_挑戰題」該單元的檔案。Drive 轉文字時分數會不見（只剩整數部分），**數字以自己重新設定為準**，只借用題目結構與情境類型，記下題號當出處。
+3. **規劃**：每個小單元挑 1～2 個核心概念，每個概念一個講解題；再配一頁抓錯、一頁馬上試試看（可兩個小單元合一頁）。逐題自己驗算。
+4. **生成**：用 `lecture_lib.py` 寫一支產生程式（照 `example_unit9_fractions.py` 的結構）。
+5. **檢查**：`python3 <通則>/scripts/validate_wbproj.py 專案檔 --lecture`（講解模式不檢查「至少 20 題」）；再用 `out(..., nocover_path=…)` 產生拿掉遮板的檢查檔，逐頁截圖看答案、步驟、圖、字有沒有重疊或超出。
+6. **交付**：檔案放 `/mnt/project-files/math4/`（或對應年級），檔名「四上第N單元_單元名_概念講解N頁.wbproj.json」，附在回覆；說明頁數、每個小單元放在哪幾頁、題目改編自哪裡。
+
+## 3. 頁面種類與版面（畫布 1600×900）
+
+標題列（0～100）依種類換顏色，右側「種類　N / 總頁數」：
+
+| 種類 | 顏色 | 內容 |
+|---|---|---|
+| 地圖（第 1 頁） | 紫 | 表格：課本小單元｜這節課要講懂的重點｜頁碼｜題目改編自（題號） |
+| 講解 | 藍 | 上：題目（關鍵字螢光）。左欄（x 40～780）：SVG 示意圖＋💡重點框。右欄（x 800～1570）：5～6 個步驟格，每格一塊遮板 |
+| 抓錯 | 橘 | 左：「某某的算法」黃色便條（錯誤做法）。右：大的「改正寫在這裡」框。下：遮板蓋住「錯在哪裡＋正確做法」 |
+| 試試看 | 綠 | 1～2 題同概念換數字；分數作答格（整數格＋分子格／分數線／分母格），右側小遮板放答案 |
+
+**每個小單元的順序**：講解（1～2 頁）→ 抓錯 → 試試看。抓錯要選學障生最常犯的錯（例：帶分數換假分數時拿整數乘分子；帶分數減法把分數部分倒過來減；帶分數乘整數只乘整數部分）。
+
+### 3.1 步驟遮板寫法
+
+- 遮板上寫**老師的提問**（`🔒 ① 分母要相加嗎？`），遮板下是紅字答案（`不用！分母不變，還是 8`）。遮板上的字不能有分數圖，分數用國字寫（「五分之三」）。
+- 每格只放一行答案；放不下就再拆一步，不要擠兩行。
+- 最後一步一定是「回答問題」（完整寫出單位）。
+
+### 3.2 劃記與重點框
+
+- 題目字串裡用 `[[關鍵字]]` 標螢光重點（黃底＋藍字＋藍底線）；一題 1～4 個，只標「決定用什麼方法」或「題目問什麼」的字。
+- `key('規則一句', y=…)` 放在左欄示意圖下方，高度自動；規則裡也可以用 `[[ ]]` 和分數。
+
+## 4. `lecture_lib.py` 速查
+
+- `rich(x, y, maxw, fs, 字串, 顏色)`：排版一段文字；`{3/4}` 畫成直式分數、`{2 1/3}` 帶分數、`[[字]]` 螢光重點；分數前後的半形空白會自動處理。回傳（物件們, 下一行 y）。
+- `question(字串)`：頁面上方題目（fs 42）。
+- `steps([(提問, 答案), …], y0=…)`：右欄逐步揭開（4 步字 36、5 步以上字 32）。
+- `key(字串, y=…)`：💡重點框。`note(x, y, w, h, 標題, 字串)`：抓錯頁的錯誤做法便條。
+- `frac_box(x, y, mixed=True)`：分數作答格（高 210）。`ans_cover(x, y, w, h, 字串)`：遮板＋紅字答案。
+- 分數示意圖：`fbars(分母, 分子, 單位)` 分數條（每條＝1 個單位）；`fline(分母, 最大整數, 點們, start=起點, stagger=True, jumps=(步長, 次數))` 分數數線（點上標直式分數、可畫跳躍弧）；`ftape(段們, 總數)` 線段圖（標籤可放分數）；`borrow_svg()` 帶分數減法「借 1」圖（範例專用，其他單元照樣自己畫）。`place((svg, w, h), x, y)` 放進畫板。
+- 其他單元（小數、四則、角度…）的圖用數學技能的 `math_svg.py`。
+- `pg(種類, 標題, 物件們)` 加頁；`out(名稱, 路徑, nocover_path)` 輸出。
+
+## 5. 檢查表（交付前）
+
+- 小單元與課本一致；每頁標題寫小單元編號。
+- 沒有課本、習作原題，情境也不同於課本；地圖頁列出改編來源題號。
+- 每個講解題 5～6 步、一步一件事、最後一步回答問題；每步答案自己驗算。
+- 每頁講解都有示意圖、螢光關鍵字、💡重點框；抓錯頁的錯誤是真的常見錯誤，遮板下有「錯在哪裡＋正確做法」。
+- `validate_wbproj.py --lecture` 0 個 ✗；拿掉遮板的檢查檔逐頁截圖無重疊、無超出畫布、分數清楚。
+- 回覆老師：頁數、各小單元頁碼、題目來源；提醒雲端截圖字型會是替代字，實際畫板會用正楷體。
+
+---
+
+### 68. 共用畫板-特需課程設計規劃技能
 
 > 檔案：`skills/共用畫板-特需課程設計規劃技能/SKILL.md`
 
@@ -7352,7 +7444,7 @@ description: 臨時為國小資源班規劃社會技巧、溝通訓練、生活�
 
 ---
 
-### 68. 共用畫板國語學習策略生成技能
+### 69. 共用畫板國語學習策略生成技能
 
 > 檔案：`skills/共用畫板國語學習策略生成技能/SKILL.md`
 
@@ -7444,7 +7536,7 @@ description: 為國小（資源班）做「共用畫板」國語闖關／練習�
 
 ---
 
-### 69. 共用畫板教材生成通則
+### 70. 共用畫板教材生成通則
 
 > 檔案：`skills/共用畫板教材生成通則/SKILL.md`
 
@@ -7562,7 +7654,7 @@ python3 scripts/validate_wbproj.py 專案檔.wbproj.json
 
 ---
 
-### 70. 共用畫板數學學習策略生成技能
+### 71. 共用畫板數學學習策略生成技能
 
 > 檔案：`skills/共用畫板數學學習策略生成技能/SKILL.md`
 
@@ -7576,6 +7668,8 @@ description: 為國小（資源班）做「共用畫板」數學闖關／練習�
 先讀「共用畫板教材生成通則」（格式、作答空間、亂序、分頁、不重複、檢查流程）。本技能補數學專屬規則。工具：通則的 `scripts/wb_lib.py`，加上本技能的 `scripts/math_svg.py`（SVG 示意圖，見第 7 節）。
 
 **為什麼和國語分開、又共用通則**：版面與作答規則兩科相同，放在通則；題型、教材來源、計算空間是數學才有，所以各自一份技能，之後特教領域（社會技巧、溝通訓練等）也照這個結構新增。
+
+**練習 vs. 講解**：本技能做學生自己寫的闖關／練習專案。老師上課要講解單元概念（照課本小單元、逐步揭開、抓錯頁）改用「共用畫板-數學單元概念講解專案」。
 
 **字型**：漢字預設全字庫正楷體；要標注音的漢字用「注音芫荽」（id `fnkwtbhycqu1`）。細節見通則 §2.5。
 
@@ -7679,7 +7773,7 @@ description: 為國小（資源班）做「共用畫板」數學闖關／練習�
 
 ---
 
-### 71. 國小國語期中期末複習學習單生成技能
+### 72. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -7758,7 +7852,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 72. 國小國語生字語詞習寫單技能
+### 73. 國小國語生字語詞習寫單技能
 
 > 檔案：`skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -7827,7 +7921,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 73. 國語教材轉互動點讀選擇題-from陳東甫老師
+### 74. 國語教材轉互動點讀選擇題-from陳東甫老師
 
 > 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/ORIGINAL_SKILL.md`
 
@@ -7910,7 +8004,7 @@ Convert any uploaded teaching worksheet or text into a self-contained, single-fi
 
 ---
 
-### 74. 國語教材轉互動點讀選擇題-from陳東甫老師
+### 75. 國語教材轉互動點讀選擇題-from陳東甫老師
 
 > 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/SKILL.md`
 
@@ -7975,7 +8069,7 @@ description: 【國語教材轉互動點讀選擇題（andice調整版，from陳
 
 ---
 
-### 75. 國語數學考卷改寫資源班版-from陳東甫老師
+### 76. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/ORIGINAL_SKILL.md`
 
@@ -8207,7 +8301,7 @@ id: '8d9a80697c3142179f1d031b57c77ef6'
 
 ---
 
-### 76. 國語數學考卷改寫資源班版-from陳東甫老師
+### 77. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/SKILL.md`
 
@@ -8450,7 +8544,7 @@ description: 【國語數學考卷改寫資源班版（andice調整版，from陳
 
 ---
 
-### 77. 國語生字形近字多音字教材整理
+### 78. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -8713,7 +8807,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 78. 情境圖示成語語詞拖曳填空遊戲與學習單
+### 79. 情境圖示成語語詞拖曳填空遊戲與學習單
 
 > 檔案：`skills/情境圖示成語語詞拖曳填空遊戲與學習單/SKILL.md`
 
@@ -8805,7 +8899,7 @@ python3 $S/build.py 題庫.json 輸出資料夾 [--font 標楷體_fixed.ttf]
 
 ---
 
-### 79. 成語造句教材整理
+### 80. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -9036,7 +9130,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 80. 書商題庫分析與轉換
+### 81. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -9078,7 +9172,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 81. 特需溝通訓練互動遊戲題組生成器
+### 82. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -9145,7 +9239,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 82. 特需社會技巧互動遊戲題組生成器
+### 83. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -9217,7 +9311,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 83. 生字形近字習寫及短文選字學習單
+### 84. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -9291,7 +9385,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
-### 84. 米克師的數學簡化學習單
+### 85. 米克師的數學簡化學習單
 
 > 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
 
@@ -9728,7 +9822,7 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 85. 試卷雙欄圖解-from陳東甫老師
+### 86. 試卷雙欄圖解-from陳東甫老師
 
 > 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
 
@@ -9831,7 +9925,7 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 86. 部首部件動畫遊戲
+### 87. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -9947,7 +10041,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 87. context-compact
+### 88. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -10003,7 +10097,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 88. family-pet-sticker-generator-OPENCODE版-v1
+### 89. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -10171,7 +10265,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 89. chengyu-four-panel-comic
+### 90. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -10292,7 +10386,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 90. exam-board-html
+### 91. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -10366,7 +10460,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 91. zhuyin-hanzi-tracing-pdf
+### 92. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -10432,7 +10526,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 92. 國小國語期中期末複習學習單生成技能
+### 93. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -10511,7 +10605,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 93. 國小國語期中期末試卷命題技能
+### 94. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -10710,7 +10804,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 94. 國小國語生字語詞習寫單技能
+### 95. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -10775,7 +10869,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 95. chinese-word-card-data
+### 96. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -10846,7 +10940,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 96. cross-device-worklog
+### 97. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -10903,7 +10997,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 97. idiom-layered-teaching-presentation
+### 98. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -10991,7 +11085,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 98. kahoot-quiz-creator
+### 99. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -11046,7 +11140,7 @@ metadata:
 
 ---
 
-### 99. kahoot-cli
+### 100. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -11131,7 +11225,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 100. shutdown-sync
+### 101. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -11164,7 +11258,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 101. startup-sync
+### 102. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
