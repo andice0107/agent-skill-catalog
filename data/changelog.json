@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "whiteboard-math-strategy"
+      ],
+      "summary": "數學畫板技能：凡畫圖有助思考或講解的題目一律附 SVG 示意圖，新增 math_svg.py 工具；codex-worklogs PR 410。"
+    },
+    {
       "date": "2026-12-15",
       "agent": "claude",
       "action": "更新",
