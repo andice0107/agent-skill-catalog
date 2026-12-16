@@ -1092,6 +1092,15 @@
         "whiteboard-guoyu-hanzi-idiom"
       ],
       "summary": "生字字音字形成語技能：一詞一框的造句改為整段一個框（老師要一次唸完），新增 merge_sent.py。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-comic-slides"
+      ],
+      "summary": "主題式漫畫簡報的影片選項 E 修正：情境動畫影片社會技巧／溝通訓練／生活管理皆可用，刪除重複選項。"
     }
   ]
 }
