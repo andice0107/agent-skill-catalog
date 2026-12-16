@@ -1133,6 +1133,18 @@
         "whiteboard-special-ed-lesson-planner"
       ],
       "summary": "題目即遮板配色：底層答案卡固定白色，題目卡依簡報風格配有顏色的淡色調，不可和答案卡同色。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common",
+        "whiteboard-comic-slides",
+        "multi-purpose-six-panel-comic",
+        "web-image-gen"
+      ],
+      "summary": "生圖與簡報交付檢查：每張圖的人物、動作、方向、地點要和文字逐句對照，重複使用的圖依新頁重對，不一致就重生。"
     }
   ]
 }
