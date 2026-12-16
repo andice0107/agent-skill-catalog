@@ -1,6 +1,78 @@
 {
   "entries": [
     {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "whiteboard-math-concept-lecture"
+      ],
+      "summary": "數學單元概念講解專案：遮板上的提問、遮板下答案、便條裡的分數也改成直式分數（不寫國字「七分之三」），每格答案只用一個文字框；codex-worklogs PR 415。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "whiteboard-math-concept-lecture"
+      ],
+      "summary": "數學單元概念講解專案：共用畫板文字框支援上下排分數後，題目裡的分數改成直式分數（仍是同一個文字框，唸讀自動唸成「八分之五」），算式也併進題目框；codex-worklogs PR 414。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "whiteboard-math-concept-lecture"
+      ],
+      "summary": "數學單元概念講解專案：每題題目（含試試看、重點框）整段放同一個文字框，畫板唸讀才順；分數寫 5/8、2又1/3（不寫國字），唸讀自動唸成「八分之五」；codex-worklogs PR 413。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "whiteboard-math-concept-lecture"
+      ],
+      "summary": "數學單元概念講解專案：加注音模式（注音芫荽右側注音、版面自動放寬與縮字），每次生成前先問要不要標注音；codex-worklogs PR 412。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "whiteboard-math-concept-lecture"
+      ],
+      "summary": "新增「共用畫板-數學單元概念講解專案」：照課本小單元、類題改編避開課本習作、細步驟遮板逐步揭開、螢光重點與重點框、抓錯／試試看頁；codex-worklogs PR 411。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "whiteboard-math-strategy"
+      ],
+      "summary": "數學畫板技能：凡畫圖有助思考或講解的題目一律附 SVG 示意圖，新增 math_svg.py 工具；codex-worklogs PR 410。"
+    },
+    {
+      "date": "2026-12-15",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "mastery-practice-worksheet"
+      ],
+      "summary": "精熟練習卷技能：難易度改為只依學生實際能力年級，拿掉 A／B／C；codex-worklogs PR 409。"
+    },
+    {
+      "date": "2026-12-15",
+      "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "mastery-practice-worksheet"
+      ],
+      "summary": "新增「國數社自精熟練習卷與複習學習單出題」：依能力年段改寫題幹、難度分析、自動配分、分級提示、彩色精準 SVG、出題不重複、獨立解答檔；codex-worklogs PR 408。"
+    },
+    {
       "date": "2026-12-14",
       "agent": "claude-cloud",
       "action": "更新",
@@ -1035,6 +1107,70 @@
         "whiteboard-guoyu-hanzi-idiom"
       ],
       "summary": "生字字音字形成語技能：一詞一框的造句改為整段一個框（老師要一次唸完），新增 merge_sent.py。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-comic-slides"
+      ],
+      "summary": "主題式漫畫簡報的影片選項 E 修正：情境動畫影片社會技巧／溝通訓練／生活管理皆可用，刪除重複選項。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common",
+        "whiteboard-comic-slides"
+      ],
+      "summary": "共用畫板：圖上的標籤、名牌、提示卡不可遮擋人臉、關鍵動作與情境，交付前逐張截圖確認。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common",
+        "whiteboard-comic-slides",
+        "whiteboard-special-ed-lesson-planner"
+      ],
+      "summary": "簡報解答改用「題目即遮板」：每題題目卡就是那題答案的遮板，移開就看到答案，底層保留小字題目方便對照；不再用一大塊遮板蓋住所有答案。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common",
+        "whiteboard-comic-slides",
+        "whiteboard-special-ed-lesson-planner"
+      ],
+      "summary": "題目即遮板配色：底層答案卡固定白色，題目卡依簡報風格配有顏色的淡色調，不可和答案卡同色。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common",
+        "whiteboard-comic-slides",
+        "multi-purpose-six-panel-comic",
+        "web-image-gen"
+      ],
+      "summary": "生圖與簡報交付檢查：每張圖的人物、動作、方向、地點要和文字逐句對照，重複使用的圖依新頁重對，不一致就重生。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "web-image-gen",
+        "whiteboard-comic-slides",
+        "multi-purpose-six-panel-comic"
+      ],
+      "summary": "生圖驗收補：推拉動作的前後位置要合理、人體姿勢自然、重畫單格要保持同一場景。"
     }
   ]
 }
