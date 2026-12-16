@@ -2618,7 +2618,7 @@
       ],
       "status": "啟用",
       "updated": "2026-12-16",
-      "notes": "2026-12-01 建立（codex-worklogs PR 261，合併後上架）。底層格式先讀「共用畫板教材生成通則」，生圖用 web-image-gen；影片頁可用 animate（只在桌面版跑得了）。檢查程式 validate_wbproj.py 新增簡報模式 --deck 人數。 2026-12-01 改版：風格、角色、IP 類型每次重新規劃（不固定用參考圖的貓頭鷹），提案提 3 個不同組合，新增流行 IP 類型清單（codex-worklogs PR 262）。 2026-12-01 再改版：影片形式一律讓老師確認，影片必須有語音與繁中字幕，純程式動畫與點讀網頁類技能不當影片選項（codex-worklogs PR 263）。 2026-12-16 修正：影片選項 E 的情境動畫影片（social-scenario-story-video）改為社會技巧／溝通訓練／生活管理三領域皆可用，刪除重複的 E 列（codex-worklogs PR 416）。"
+      "notes": "2026-12-01 建立（codex-worklogs PR 261，合併後上架）。底層格式先讀「共用畫板教材生成通則」，生圖用 web-image-gen；影片頁可用 animate（只在桌面版跑得了）。檢查程式 validate_wbproj.py 新增簡報模式 --deck 人數。 2026-12-01 改版：風格、角色、IP 類型每次重新規劃（不固定用參考圖的貓頭鷹），提案提 3 個不同組合，新增流行 IP 類型清單（codex-worklogs PR 262）。 2026-12-01 再改版：影片形式一律讓老師確認，影片必須有語音與繁中字幕，純程式動畫與點讀網頁類技能不當影片選項（codex-worklogs PR 263）。 2026-12-16 修正：影片選項 E 的情境動畫影片（social-scenario-story-video）改為社會技巧／溝通訓練／生活管理三領域皆可用，刪除重複的 E 列（codex-worklogs PR 417）。"
     },
     {
       "id": "whiteboard-guoyu-hanzi-idiom",
