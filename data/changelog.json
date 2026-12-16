@@ -7,6 +7,15 @@
       "skills": [
         "whiteboard-math-concept-lecture"
       ],
+      "summary": "數學單元概念講解專案：每題題目（含試試看、重點框）整段放同一個文字框，畫板唸讀才順；分數寫 5/8、2又1/3（不寫國字），唸讀自動唸成「八分之五」；codex-worklogs PR 413。"
+    },
+    {
+      "date": "2026-12-16",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "whiteboard-math-concept-lecture"
+      ],
       "summary": "數學單元概念講解專案：加注音模式（注音芫荽右側注音、版面自動放寬與縮字），每次生成前先問要不要標注音；codex-worklogs PR 412。"
     },
     {
