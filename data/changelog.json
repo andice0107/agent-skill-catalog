@@ -1111,6 +1111,17 @@
         "whiteboard-comic-slides"
       ],
       "summary": "共用畫板：圖上的標籤、名牌、提示卡不可遮擋人臉、關鍵動作與情境，交付前逐張截圖確認。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common",
+        "whiteboard-comic-slides",
+        "whiteboard-special-ed-lesson-planner"
+      ],
+      "summary": "簡報解答改用「題目即遮板」：每題題目卡就是那題答案的遮板，移開就看到答案，底層保留小字題目方便對照；不再用一大塊遮板蓋住所有答案。"
     }
   ]
 }
