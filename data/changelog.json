@@ -1145,6 +1145,17 @@
         "web-image-gen"
       ],
       "summary": "生圖與簡報交付檢查：每張圖的人物、動作、方向、地點要和文字逐句對照，重複使用的圖依新頁重對，不一致就重生。"
+    },
+    {
+      "date": "2026-12-17",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "web-image-gen",
+        "whiteboard-comic-slides",
+        "multi-purpose-six-panel-comic"
+      ],
+      "summary": "生圖驗收補：推拉動作的前後位置要合理、人體姿勢自然、重畫單格要保持同一場景。"
     }
   ]
 }
