@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-17",
+      "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "chinese-composition-training"
+      ],
+      "summary": "新增「國語作文訓練（三年級到國三）」：擬題、四格漫畫引導、年段範文與點評、學生創作、批改評比（國小星星制、國中六級分），含題材、思維、立意、反思、文藻、句型修辭指導與學習單產生腳本；codex-worklogs PR 424。"
+    },
+    {
       "date": "2026-12-16",
       "agent": "claude",
       "action": "更新",
