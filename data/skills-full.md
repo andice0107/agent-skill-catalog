@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：b373a03618540b6f8daa918cbcad040971813807
-- 產生時間：2026-12-17 17:32
+- 來源版本：c21bb95cad0a03df3021bf9ae2aa1e5480768e42
+- 產生時間：2026-12-17 18:10
 - 目錄技能數：94 筆
 - 全文收錄：103 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -4235,7 +4235,7 @@ description: 更新「Agent 技能總覽目錄」（andice0107/agent-skill-catal
 
 # 技能目錄更新（保護使用者編輯）
 
-> **開始前先讀 `AGENT_GUIDE.md`**（repo `andice0107/agent-skill-catalog` 根目錄；本共用庫 `principles/Agent技能總覽目錄_說明.md` 與 Drive「Agents共用／技能、原則」也有同一份）。它說明目錄是什麼、該讀哪些資料檔，以及「兩端」指哪兩端（GitHub ＋ Drive「Agents共用」），不必再問使用者。
+> **開始前先讀 `AGENT_GUIDE.md`**（repo `andice0107/agent-skill-catalog` 根目錄；本共用庫 `principles/Agent技能總覽目錄_說明.md` 與 Drive「Agents/Agent技能總覽目錄」也有同一份）。它說明目錄是什麼、該讀哪些資料檔，以及「兩端」指哪兩端（GitHub ＋ Drive 私帳「Agents/共用技能庫/<技能id>/」），不必再問使用者。
 
 ## 觸發詞
 
@@ -4273,7 +4273,7 @@ description: 更新「Agent 技能總覽目錄」（andice0107/agent-skill-catal
    - 使用者沒答覆就不改，維持原樣並在回報列為待辦。
 7. **重產全文檔**：技能有新增、改版、改名、暫停或移除時，用腳本重產 `data/skills-full.md`（見下一節），不要手改。
 8. **開 PR**：分支 `update/<agent識別名>/<YYYYMMDD>-<簡述>`。PR 說明必須列出：更新了哪些技能、**略過了哪些使用者改過的項目**、若有非改不可的項目則列出等待確認的清單。
-9. **合併與同步**：依使用者既有指示，CI 通過後合併；合併後確認 GitHub 與 Drive 兩端（GitHub ＋ Drive「Agents共用」）一致，一次回報，不重複詢問。
+9. **合併與同步**：依使用者既有指示，CI 通過後合併；合併後確認 GitHub 與 Drive 兩端（GitHub ＋ Drive 私帳「Agents/共用技能庫/<技能id>/」）一致，一次回報，不重複詢問。
    - 兩端同步不只 `SKILL.md`：重產後的 `data/skills-full.md` 也要放一份到 Drive「Agent技能總覽目錄」，供使用者直接給外部 AI 讀。
 
 ## 重產全文檔（`data/skills-full.md`）
@@ -6902,7 +6902,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 
 ## 附錄二：維護
 
-- 正式來源：GitHub `andice0107/codex-worklogs` 的 `skills/共用畫板-主題式漫畫簡報技能/SKILL.md`（走 core/ 分支開 PR，老師說「合併」才合併）；Drive「Agents共用／技能、原則」放備份；新增後登錄技能總覽目錄（先啟動 skill-catalog-update）。
+- 正式來源：GitHub `andice0107/codex-worklogs` 的 `skills/共用畫板-主題式漫畫簡報技能/SKILL.md`（走 core/ 分支開 PR，老師說「合併」才合併）；Drive「Agents/共用技能庫/<技能id>/」放備份；新增後登錄技能總覽目錄（先啟動 skill-catalog-update）。
 - 檢查程式 `validate_wbproj.py` 的簡報模式隨本技能一併更新。
 - 影片技能名稱以技能目錄為準：colab-video-gen（Colab 影片生成）、animate（程式化動畫短片，必須含旁白字幕才可用）、social-scenario-story-video（特需領域情境動畫影片，社會技巧／溝通訓練／生活管理皆可用，單檔 HTML，畫板可直接播放）。
 
@@ -7087,7 +7087,7 @@ description: 為國小國語（資源班；學生程度規則：四年級以下�
 - auto 模式不允許 `pip install`；缺套件改用內建能力或請使用者決定。
 - Playwright 內建 Chromium 版本可能對不上，用 `channel='chrome'`。
 - 外部送出（GitHub、Drive 共享）前依 `PERSONAL_RULES.md`：技能走 PR；學生個資、教材原檔不上 GitHub。
-- 技能新增或改版後：GitHub 正式建置＋Drive「Agents共用／技能、原則」備份，並提醒更新「Agent 技能總覽目錄」。
+- 技能新增或改版後：GitHub 正式建置＋Drive「Agents/共用技能庫/<技能id>/」備份，並提醒更新「Agent 技能總覽目錄」。
 
 ---
 
@@ -7745,7 +7745,7 @@ python3 scripts/validate_wbproj.py 專案檔.wbproj.json
 
 ## 7. 技能維護
 
-- 正式來源：GitHub `andice0107/codex-worklogs` 的 `skills/共用畫板教材生成通則/`（走 core/ 分支開 PR），Drive「Agents共用／技能、原則」放備份。新增或改版要登錄到技能目錄（啟用 skill-catalog-update）。
+- 正式來源：GitHub `andice0107/codex-worklogs` 的 `skills/共用畫板教材生成通則/`（走 core/ 分支開 PR），Drive「Agents/共用技能庫/<技能id>/」放備份。新增或改版要登錄到技能目錄（啟用 skill-catalog-update）。
 
 ---
 
