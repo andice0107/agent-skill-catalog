@@ -7,6 +7,15 @@
       "skills": [
         "chinese-composition-training"
       ],
+      "summary": "國語作文訓練：四格生圖先寫動作邏輯表（前後、方向、誰拿物品），範文、圖、教師答案要一致；人物外觀表更細並逐張驗收；codex-worklogs PR 428。"
+    },
+    {
+      "date": "2026-12-18",
+      "agent": "claude",
+      "action": "更新",
+      "skills": [
+        "chinese-composition-training"
+      ],
       "summary": "國語作文訓練：四格引導單一定要有四格漫畫圖（開工只問畫風）；學習單腳本新增寫作反思單與教師版參考答案；codex-worklogs PR 425、426。"
     },
     {
