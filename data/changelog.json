@@ -1208,6 +1208,15 @@
         "multi-purpose-six-panel-comic"
       ],
       "summary": "生圖驗收補：推拉動作的前後位置要合理、人體姿勢自然、重畫單格要保持同一場景。"
+    },
+    {
+      "date": "2026-12-20",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-comic-slides"
+      ],
+      "summary": "主題式漫畫簡報技能新增範例資料夾：每次發動先參考老師持續增加的範例，原有規則照守。"
     }
   ]
 }
