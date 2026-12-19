@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：13f73148045ee5acd7084972716e9b5cae5bd3ff
-- 產生時間：2026-12-17 18:20
-- 目錄技能數：94 筆
-- 全文收錄：103 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：6b51145d4cf9a09ec31856d322656b0a30085575
+- 產生時間：2026-12-19 22:04
+- 目錄技能數：96 筆
+- 全文收錄：105 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（94 筆）
+# 第一部分：技能目錄（96 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -61,52 +61,54 @@
 | 46 | 國語教學遊戲產生器 | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-game-builder |
 | 47 | Windows 系統更新 | 工作流程與電腦維護 | shared | windows-system-update |
 | 48 | Windows 系統優化 | 工作流程與電腦維護 | shared | windows-system-optimize |
-| 49 | 國小國語生字語詞習寫單技能（自製甲乙本） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-writing-practice-sheet |
-| 50 | 技能目錄更新（保護使用者編輯） | 工作流程與電腦維護 | shared | skill-catalog-update |
-| 51 | 生字躲貓貓學習單 | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-hide-seek-worksheet |
-| 52 | 字根偵探學習單 | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-component-detective-worksheet |
-| 53 | 生字三合一學習單（部件組字遊戲學習單） | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-trio-worksheet |
-| 54 | 生字形近字習寫及短文選字學習單 | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-similar-cloze-worksheet |
-| 55 | 搞笑動畫語詞教材（語詞點讀繪本）（from陳東甫老師） | 國語生字與語詞學習單 | shared | vocab-picture-book-web |
-| 56 | 語詞點讀動畫教材（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-vocab-animated-reader |
-| 57 | 社會技巧情境動畫教材 | 特教：社會技巧、溝通訓練與 IEP | shared | social-scenario-animated-reader |
-| 58 | 特需領域情境動畫影片（社會技巧／溝通訓練／生活管理） | 特教：社會技巧、溝通訓練與 IEP | shared | social-scenario-story-video |
-| 59 | 程式化動畫短片（animate） | 圖片生成 | claude-local、opencode | animate |
-| 60 | 免費生圖（draw-free） | 圖片生成 | opencode | draw-free |
-| 61 | 漢字部件筆畫繪圖（打不出來的部件用畫的） | 國語生字與語詞學習單 | shared | hanzi-part-drawing-from-strokes |
-| 62 | 共用畫板教材生成通則 | 考試與題庫 | shared | whiteboard-material-common |
-| 63 | 共用畫板國語學習策略生成技能 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-strategy |
-| 64 | 共用畫板數學學習策略生成技能 | 考試與題庫 | shared | whiteboard-math-strategy |
-| 65 | 共用畫板-數學單元概念講解專案 | 考試與題庫 | shared | whiteboard-math-concept-lecture |
-| 66 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | shared | whiteboard-comic-slides |
-| 67 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-hanzi-idiom |
-| 68 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-lesson-text |
-| 69 | 上下文壓縮與新對話交接 | 工作流程與電腦維護 | shared、antigravity | context-compact |
-| 70 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | shared | whiteboard-special-ed-lesson-planner |
-| 71 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-lesson-worksheet-bundle |
-| 72 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | shared、claude-cloud | gsyan-game-filler |
-| 73 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | shared | phrase-pattern-animation-web |
-| 74 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
-| 75 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
-| 76 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
-| 77 | 三師爸的Flow拍片技能 | 圖片生成 | shared | flow-video |
-| 78 | 部首部件動畫遊戲 | 國語生字與語詞學習單 | shared | radical-component-game |
-| 79 | 情境圖示成語語詞拖曳填空遊戲與學習單 | 成語教學 | shared | idiom-drag-cloze-game |
-| 80 | 直式注音文字排版技能 | 國語生字與語詞學習單 | shared | zhuyin-vertical-text |
-| 81 | 課文階層圖動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | lesson-hierarchy-animation |
-| 82 | 資源班互動數學網頁（andice調整版，from陳東甫老師） | 考試與題庫 | shared | resource-math-interactive-web |
-| 83 | Zelva Studio 風格課文動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | illustrated-story-animation |
-| 84 | 社會技巧連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | social-skills-unit-lesson-page |
-| 85 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | communication-training-unit-lesson-page |
-| 86 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | shared | lesson-mindmap-project |
-| 87 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | shared | exam-illustrated-solver |
-| 88 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared、antigravity | multi-purpose-six-panel-comic |
-| 89 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | shared | math-calc-worksheet |
-| 90 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | shared、muse | lesson-video-production |
-| 91 | 國語數學考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | shared | exam-rewrite-resource-class |
-| 92 | 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-worksheet-zhuyin-quiz |
-| 93 | 國數社自精熟練習卷與複習學習單出題（國小一年級～國三） | 考試與題庫 | shared | mastery-practice-worksheet |
-| 94 | 國語作文訓練（三年級到國三） | 造句教學 | shared | chinese-composition-training |
+| 49 | macOS 系統更新 | 工作流程與電腦維護 | shared | macos-system-update |
+| 50 | macOS 系統優化 | 工作流程與電腦維護 | shared | macos-system-optimize |
+| 51 | 國小國語生字語詞習寫單技能（自製甲乙本） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-writing-practice-sheet |
+| 52 | 技能目錄更新（保護使用者編輯） | 工作流程與電腦維護 | shared | skill-catalog-update |
+| 53 | 生字躲貓貓學習單 | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-hide-seek-worksheet |
+| 54 | 字根偵探學習單 | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-component-detective-worksheet |
+| 55 | 生字三合一學習單（部件組字遊戲學習單） | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-trio-worksheet |
+| 56 | 生字形近字習寫及短文選字學習單 | 國語生字與語詞學習單 | shared、claude-cloud | hanzi-similar-cloze-worksheet |
+| 57 | 搞笑動畫語詞教材（語詞點讀繪本）（from陳東甫老師） | 國語生字與語詞學習單 | shared | vocab-picture-book-web |
+| 58 | 語詞點讀動畫教材（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-vocab-animated-reader |
+| 59 | 社會技巧情境動畫教材 | 特教：社會技巧、溝通訓練與 IEP | shared | social-scenario-animated-reader |
+| 60 | 特需領域情境動畫影片（社會技巧／溝通訓練／生活管理） | 特教：社會技巧、溝通訓練與 IEP | shared | social-scenario-story-video |
+| 61 | 程式化動畫短片（animate） | 圖片生成 | claude-local、opencode | animate |
+| 62 | 免費生圖（draw-free） | 圖片生成 | opencode | draw-free |
+| 63 | 漢字部件筆畫繪圖（打不出來的部件用畫的） | 國語生字與語詞學習單 | shared | hanzi-part-drawing-from-strokes |
+| 64 | 共用畫板教材生成通則 | 考試與題庫 | shared | whiteboard-material-common |
+| 65 | 共用畫板國語學習策略生成技能 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-strategy |
+| 66 | 共用畫板數學學習策略生成技能 | 考試與題庫 | shared | whiteboard-math-strategy |
+| 67 | 共用畫板-數學單元概念講解專案 | 考試與題庫 | shared | whiteboard-math-concept-lecture |
+| 68 | 共用畫板-主題式漫畫簡報技能 | 簡報製作 | shared | whiteboard-comic-slides |
+| 69 | 共用畫板-國語生字字音字形成語教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-hanzi-idiom |
+| 70 | 共用畫板-國語課文講解教材專案 | 國語生字與語詞學習單 | shared | whiteboard-guoyu-lesson-text |
+| 71 | 上下文壓縮與新對話交接 | 工作流程與電腦維護 | shared、antigravity | context-compact |
+| 72 | 共用畫板-特需課程設計規劃技能 | 特教：社會技巧、溝通訓練與 IEP | shared | whiteboard-special-ed-lesson-planner |
+| 73 | 一課全套平時作業學習單（總指揮） | 國語生字與語詞學習單 | shared、claude-cloud | guoyu-lesson-worksheet-bundle |
+| 74 | 雄網站遊戲套教材 | 國語生字與語詞學習單 | shared、claude-cloud | gsyan-game-filler |
+| 75 | 國語教材互動動畫網頁（短語・句型・修辭・成語・多音字・課文）（from陳東甫老師） | 國語生字與語詞學習單 | shared | phrase-pattern-animation-web |
+| 76 | 國語教材動畫網頁（andice調整版） | 國語生字與語詞學習單 | shared | guoyu-phrase-pattern-animation |
+| 77 | 互動網頁教學影片（國數通用） | 簡報製作 | shared | interactive-teaching-video |
+| 78 | 米克師的數學簡化學習單 | 考試與題庫 | shared、gemini | math-simplified-worksheet |
+| 79 | 三師爸的Flow拍片技能 | 圖片生成 | shared | flow-video |
+| 80 | 部首部件動畫遊戲 | 國語生字與語詞學習單 | shared | radical-component-game |
+| 81 | 情境圖示成語語詞拖曳填空遊戲與學習單 | 成語教學 | shared | idiom-drag-cloze-game |
+| 82 | 直式注音文字排版技能 | 國語生字與語詞學習單 | shared | zhuyin-vertical-text |
+| 83 | 課文階層圖動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | lesson-hierarchy-animation |
+| 84 | 資源班互動數學網頁（andice調整版，from陳東甫老師） | 考試與題庫 | shared | resource-math-interactive-web |
+| 85 | Zelva Studio 風格課文動畫（andice調整版，from陳東甫老師） | 簡報製作 | shared | illustrated-story-animation |
+| 86 | 社會技巧連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | social-skills-unit-lesson-page |
+| 87 | 溝通訓練連續四格漫畫單元教學生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared | communication-training-unit-lesson-page |
+| 88 | 課文心智圖專案生成技能 | 國語生字與語詞學習單 | shared | lesson-mindmap-project |
+| 89 | 試卷雙欄圖解（from陳東甫老師） | 考試與題庫 | shared | exam-illustrated-solver |
+| 90 | 多層次應用的六格漫畫生成技能 | 特教：社會技巧、溝通訓練與 IEP | shared、antigravity | multi-purpose-six-panel-comic |
+| 91 | 數學計算與應用題學習單（國小一年級～國三） | 考試與題庫 | shared | math-calc-worksheet |
+| 92 | 敘事教學影片製作（旁白＋字幕＋人物一致，以 Muse AI 生成為主） | 圖片生成 | shared、muse | lesson-video-production |
+| 93 | 國語數學考卷改寫資源班版（andice調整版，from陳東甫老師） | 考試與題庫 | shared | exam-rewrite-resource-class |
+| 94 | 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-worksheet-zhuyin-quiz |
+| 95 | 國數社自精熟練習卷與複習學習單出題（國小一年級～國三） | 考試與題庫 | shared | mastery-practice-worksheet |
+| 96 | 國語作文訓練（三年級到國三） | 造句教學 | shared | chinese-composition-training |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -190,7 +192,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 79 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 81 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -230,6 +232,8 @@
 | 國語教學遊戲產生器 | 國語生字與語詞學習單 | Python、Node、本機檔案 |  |
 | Windows 系統更新 | 工作流程與電腦維護 | PowerShell、Node、本機檔案 |  |
 | Windows 系統優化 | 工作流程與電腦維護 | PowerShell、本機檔案 |  |
+| macOS 系統更新 | 工作流程與電腦維護 | Python、Node、本機檔案 |  |
+| macOS 系統優化 | 工作流程與電腦維護 | Python、Node、本機檔案 |  |
 | 國小國語生字語詞習寫單技能（自製甲乙本） | 國語生字與語詞學習單 | Python、Node、本機檔案 |  |
 | 技能目錄更新（保護使用者編輯） | 工作流程與電腦維護 | Python、Node、本機檔案 |  |
 | 生字躲貓貓學習單 | 國語生字與語詞學習單 | Python、Node、本機檔案 |  |
@@ -278,7 +282,7 @@
 
 ---
 
-# 第三部分：SKILL.md 全文（103 份）
+# 第三部分：SKILL.md 全文（105 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -3295,7 +3299,351 @@ description: 把敘事文字做成有台灣口音旁白、燒入字幕、人物�
 
 ---
 
-### 35. mastery-practice-worksheet
+### 35. macos-system-optimize
+
+> 檔案：`skills/macos-system-optimize/SKILL.md`
+
+---
+name: macos-system-optimize
+description: 診斷並優化 macOS 的空間與效能：唯讀盤點系統碟空間占用、登入項目與背景項目、CPU／記憶體占用、硬碟 SMART、電池、近期當機紀錄；低風險的清理（7 天前的使用者快取、30 天前的記錄檔）直接做，清空垃圾桶、Xcode DerivedData、失效模擬器、停用登入項目等需確認的才詢問；做完給前後對比。不裝第三方「清理／加速」工具、不用 sudo，不處理系統更新（用 macos-system-update）與第三方軟體更新（用 third-party-software-update），Windows 電腦請用 windows-system-optimize。適用於「Mac 變慢」「Mac 空間快滿了」「清一下系統碟」「看看有什麼可以優化」（在 Mac 上）。
+metadata:
+  short-description: 診斷 macOS 空間與效能並安全清理
+---
+
+# macOS 系統優化
+
+一句話：**先診斷、分級、低風險直接做、要確認的才問、做完對比。**
+
+本技能是 `windows-system-optimize` 的 macOS 對應版，規則與回報方式相同，只有指令與清理項目不同。
+
+## 先確認作業系統
+
+開始前先確認這台是 macOS（`sw_vers` 或 `uname`）。**不是 macOS 就停用本技能**，Windows 改用 `windows-system-optimize`。
+
+## 與其他技能的分界
+
+| 要做的事 | 用哪個技能 |
+|---|---|
+| Mac 空間、登入項目、效能診斷、使用者快取清理 | **本技能** |
+| macOS 系統更新 | `macos-system-update` |
+| 第三方軟體更新，以及 Homebrew／pip／npm／playwright 快取、安裝檔、舊版 App 備份清理 | `third-party-software-update`（第 6、7 步） |
+| Windows 電腦 | `windows-system-optimize` |
+
+## 預設授權原則（沿用使用者對更新技能的指示）
+
+使用者沒有特別說不要的**低風險項目**一律視為要處理，診斷後直接做；只有「需要使用者確認」的項目才提出詢問，其餘不必等。使用者說過的排除或偏好優先。
+
+**直接做（低風險、App 會自動重建）：**
+- 診斷（永遠唯讀）。
+- 清除 7 天前的使用者快取（`UserCaches`）：自動略過 Apple 系統快取、雲端同步快取、playwright／Homebrew／pip／npm 與各 agent 的快取；瀏覽器執行中就略過該瀏覽器的快取。
+- 清除 30 天前的使用者記錄檔（`UserLogs`）。
+
+**需要使用者確認**（發現才提出，說明大小與後果）：
+1. **清空垃圾桶**（`EmptyTrash`）：裡面是使用者刪除的檔案，清空後無法救回。先列出大小，提醒使用者可先打開垃圾桶看一眼。
+2. **Xcode DerivedData**（`DerivedData`）：移到垃圾桶；刪了下次編譯較久。
+3. **失效的 iOS 模擬器**（`SimUnavailable`）：只刪已無對應系統版本的。
+4. **停用登入項目或背景項目**：影響開機後的程式行為；由使用者在「系統設定 → 一般 → 登入項目與延伸功能」操作，agent 幫忙打開畫面並說明要關哪幾個。
+5. **iPhone／iPad 備份、Time Machine 本機快照、郵件附件下載**：只報告，建議使用者在 Finder 或「系統設定」自行管理。
+6. 任何會刪除或移動**使用者資料**（桌面、下載、文件、照片、雲端同步資料夾）的動作。
+
+## 不可違反的規則
+
+1. **不裝第三方「清理／加速」工具**（CleanMyMac 類），不關閉 SIP、Gatekeeper、FileVault、防火牆、Spotlight 或自動更新，不改系統安全設定。
+2. **永遠不刪**：`/System`、`/Library` 內的系統檔、`~/Library/CloudStorage`（Google Drive、iCloud、OneDrive、pCloud 等雲端同步資料夾）、`~/Library/Mobile Documents`、照片圖庫、使用者資料夾內容、瀏覽器登入資料與設定檔、`~/Library/Application Support` 內的 App 資料。
+3. **不用 `sudo`，不索取或輸入密碼。** 需要管理員權限的項目（例如刪 Time Machine 快照）只說明做法，由使用者自己操作。
+4. **刪除前先報告大小與後果**；能移垃圾桶的優先移垃圾桶。快取與記錄檔屬可重建的暫存，直接刪除。
+5. **需確認的項目要使用者明確同意後，才加 `--confirmed` 執行**；不得為了省事自己加。
+6. **每項動作都回報**：開始、完成（含釋放空間或結果），失敗與跳過立即說。
+7. 清理前後各量一次系統碟剩餘空間，**如實**回報實際釋放量；移到垃圾桶的要說明「清空垃圾桶後才會真的釋放」。
+8. 不對 SSD 做任何「重組」或「抹除可用空間」。
+
+## 流程
+
+| 步驟 | 做什麼 | 回報 |
+|---|---|---|
+| 0 | 確認作業系統 | 一句話 |
+| 1 | 診斷（唯讀） | 概況與分類清單 |
+| 2 | 分級與建議 | 可直接做、需確認、不建議 |
+| 3 | 直接做低風險項目 | 每項開始／完成 |
+| 4 | 只問需確認的項目 | 大小＋後果＋建議 |
+| 5 | 驗證與對比 | 前後對比表 |
+
+### 第 1 步：診斷
+
+技能位於工作庫 `skills/macos-system-optimize/`（先找到本機 clone 或 Drive「Agents/共用技能庫」位置；不要複製到別處）。
+
+```bash
+python3 <工作庫>/skills/macos-system-optimize/scripts/diagnose.py --json ~/Documents/macoptimize-scan.json
+```
+
+唯讀、免密碼、約 15 秒～2 分鐘（視快取檔案數量）。輸出：
+
+- 概況：macOS 版本、已開機天數、系統碟已用／剩餘、記憶體大小、可用比例與置換檔用量。
+- 空間占用，依分類：可安全清理／需確認／使用者資料／不動（雲端同步）。
+- 開機自動執行：登入項目、LaunchAgent、LaunchDaemon（第一次讀登入項目時，系統可能跳出「允許控制 System Events」，請使用者按「好」；拒絕也沒關係，改看系統設定）。
+- 資源占用：CPU 前五、記憶體前八。
+- 健康：硬碟 SMART、電池循環與最大容量（筆電）、FileVault／Gatekeeper／SIP 狀態（只讀）、近 7 天當機紀錄與前幾名 App。
+
+### 第 2 步：分級與建議
+
+整理成三張表（Markdown），欄位固定：
+
+- **A. 直接做**：項目、預估可釋放、風險。
+- **B. 需要確認**：項目、大小、後果、建議（做／不做與理由）。
+- **C. 不建議／不動**：項目與原因（例如雲端同步資料夾、iPhone 備份）。
+
+另外依診斷提出觀察與建議，**不自行改設定**：
+- 登入項目、背景項目很多：列出可能不需要的（例如已移除 App 留下的更新程式），建議停用哪些（需確認）。
+- 記憶體可用比例低或置換檔持續變大：點名占用大的程式（瀏覽器分頁、Electron App）。
+- `kernel_task` 或 `WindowServer` 長期很高：多半是過熱或外接螢幕，建議檢查散熱與螢幕設定，不要結束系統程序。
+- Spotlight 相關程序（`mds`、`mdworker`、`spotlightknowledged`）暫時很高：通常是更新後重建索引，等它跑完即可。
+- 近 7 天當機紀錄集中在同一個 App：建議更新或重裝該 App（交給 `third-party-software-update`）。
+- 硬碟 SMART 不是 Verified：**先提醒備份**，再談其他。
+- 電池最大容量低於 80%：提醒可至 Apple 檢測，不影響清理。
+- FileVault、Gatekeeper、SIP 沒開：只提醒，不代為更改。
+- 系統碟剩餘空間：低於 20GB 要明確提醒，低於 10GB 視為緊急（系統更新與置換檔需要空間）。
+- 大型使用者資料（桌面、下載、文件）：只報告大小，由使用者決定要不要整理。
+
+### 第 3 步：直接做低風險項目
+
+先複述範圍再開始（不必等回覆）：
+
+```bash
+# 預演
+python3 <工作庫>/skills/macos-system-optimize/scripts/cleanup.py --items UserCaches,UserLogs --dry-run
+# 實際執行
+python3 <工作庫>/skills/macos-system-optimize/scripts/cleanup.py --items UserCaches,UserLogs
+```
+
+腳本逐項輸出 `【n/N】項目 開始` → `完成：已清除 X 個檔，約 Y GB`，最後輸出前後剩餘空間與實際增加量。
+
+### 第 4 步：需確認的項目
+
+只問發現的那幾項，每項寫清楚**大小、後果、建議**；**A 類不必等回覆**。使用者同意後才加 `--confirmed`：
+
+```bash
+python3 <工作庫>/skills/macos-system-optimize/scripts/cleanup.py --items DerivedData,SimUnavailable --confirmed   # 移垃圾桶／刪失效模擬器
+python3 <工作庫>/skills/macos-system-optimize/scripts/cleanup.py --items EmptyTrash --confirmed                   # 清空後無法救回
+```
+
+停用登入項目（可還原，免密碼）：幫使用者打開設定畫面，說明要關哪幾個，由使用者按：
+
+```bash
+open "x-apple.systempreferences:com.apple.LoginItems-Settings.extension"
+```
+
+### 第 5 步：驗證與對比
+
+重新量系統碟剩餘空間，給成果表：
+
+```
+## 優化完成
+
+| 項目 | 做了什麼 | 結果 |
+|---|---|---|
+| 使用者快取 | 清除 7 天前檔案 | 釋放 3.5 GB |
+| 記錄檔 | 清除 30 天前檔案 | 釋放 0.0 GB |
+
+系統碟剩餘：226.4 GB → 229.9 GB（實測）
+未處理：垃圾桶（9.9 GB，等待確認）
+不動：雲端同步資料夾、iPhone 備份
+```
+
+若剩餘空間仍偏低，說明**剩下的主要是使用者資料或系統必要占用**，列出前幾名，由使用者決定，不替使用者刪。
+
+## 修復建議（只在診斷顯示異常時，先說明再做）
+
+- 磁碟疑似有問題（SMART 異常、檔案讀寫錯誤）：先備份，再請使用者開「磁碟工具程式 → 急救」；agent 可以先跑唯讀的 `diskutil verifyVolume /` 檢查。
+- 某 App 反覆當機：查看 `~/Library/Logs/DiagnosticReports` 該 App 最新紀錄的摘要，建議更新或重裝，不自行刪除它的設定檔。
+- Spotlight 搜尋異常：建議使用者在「系統設定 → Spotlight」排除再加回資料夾，不用 `sudo mdutil -E`。
+
+## 例外處理
+
+| 情況 | 處理 |
+|---|---|
+| 讀不到某些資料夾（隱私權限） | 標「取不到」，不當成 0；需要時請使用者給終端機「完整磁碟取用權限」 |
+| 清理後釋放空間比預估少 | 如實回報；快取可能被執行中的 App 重新寫入，或 APFS 空間由系統延後回收 |
+| 剩餘空間顯示的「可用」比實際大 | APFS 會把可清除空間（快照、iCloud 最佳化）算進去，以 `df -h` 與診斷結果為準 |
+| 公司或學校管理的 Mac（MDM） | 部分項目可能被描述檔限制；說明後以使用者要求為準 |
+| 診斷中途失敗 | 如實說明哪一段失敗，不用空白或 0 代替 |
+
+## 品質檢核（回覆前自問）
+
+- [ ] 有沒有先確認這台是 macOS？
+- [ ] 有沒有先診斷、分級再動手？
+- [ ] 低風險項目有沒有直接做，沒有多餘地停下來問？
+- [ ] 需確認的項目（垃圾桶、DerivedData、模擬器、登入項目）有沒有先說明大小與後果，並等使用者同意才加 `--confirmed`？
+- [ ] 有沒有碰到「永遠不刪」清單內的東西？（不得）
+- [ ] 有沒有用 sudo 或要密碼？（不得）
+- [ ] 有沒有如實回報前後剩餘空間，並說明垃圾桶內的檔案還沒釋放？
+
+---
+
+### 36. macos-system-update
+
+> 檔案：`skills/macos-system-update/SKILL.md`
+
+---
+name: macos-system-update
+description: 檢查並安裝 macOS 作業系統更新（macOS 小版本與安全性更新、背景安全性回應、Safari、Command Line Tools），先唯讀盤點；使用者沒特別說不要的更新一律視為要處理，只有盤點時發現需要使用者確認的項目（大版本升級、測試版、空間不足）才提出詢問；安裝需要的密碼一律由使用者自己輸入，絕不自動重開機。只處理 macOS 系統更新；第三方軟體（Homebrew、App、pip、npm）請用 third-party-software-update，Windows 電腦請用 windows-system-update。適用於「檢查 Mac 更新」「把系統更新裝一裝」「更新電腦」（在 Mac 上）。
+metadata:
+  short-description: 盤點並安裝 macOS 系統更新
+---
+
+# macOS 系統更新
+
+一句話：**先盤點、需確認的才問、密碼由使用者輸入、逐項回報、重開機要問。**
+
+本技能是 `windows-system-update` 的 macOS 對應版，規則與回報方式相同，只有指令與權限做法不同。
+
+## 先確認作業系統
+
+開始前先確認這台是 macOS（`sw_vers` 或 `uname`）。**不是 macOS 就停用本技能**，Windows 改用 `windows-system-update`。
+使用者說「更新電腦」但沒講清楚時，先問是系統還是第三方軟體，或兩個都要（先系統、後第三方，分開回報）。
+
+## 預設授權原則（使用者指示）
+
+**使用者沒有特別說不要的更新，一律視為要處理。** 盤點後不必逐項徵求同意：
+
+- 同一大版本內的 macOS 更新、安全性更新、背景安全性回應、Safari、Command Line Tools → 列出清單後**直接進入安裝**。
+- 只有盤點時發現「需要使用者確認」的項目，才單獨提出、說明原因並等回覆；其餘不必等。
+- 使用者說過的排除或偏好優先於預設。
+
+**需要使用者確認的情況**（發現才提出，沒有就不問）：
+
+1. **大版本升級**（例如 macOS 27 → 28）：耗時長、可能影響 App 與外掛相容性。
+2. 測試版（beta、RC）或開發者預覽。
+3. 磁碟剩餘空間不足（安裝 macOS 更新建議至少多留 20GB）。
+4. 公司或學校管理的 Mac（MDM 控管更新來源）。
+5. 其他你判斷有風險而不確定的項目。
+
+重開機一律不在預設授權內：永遠由使用者決定時間。
+
+## 與其他技能的分界
+
+| 要更新的東西 | 用哪個技能 |
+|---|---|
+| macOS 更新、安全性回應、Safari、Command Line Tools | **本技能** |
+| Homebrew、獨立 App、pip、npm 等第三方軟體 | `third-party-software-update` |
+| App Store 的 App | 請使用者開 App Store →「更新」（或第三方技能有安裝 `mas` 時由它盤點） |
+| Windows 電腦 | `windows-system-update` |
+| Mac 空間與效能 | `macos-system-optimize` |
+
+## 不可違反的規則
+
+1. **先盤點並回報清單，再安裝。** 沒有盤點結果不得動手。
+2. **只用 macOS 內建機制**（`softwareupdate`、「系統設定 → 一般 → 軟體更新」）。不裝第三方更新工具，不手動下載安裝器。
+3. **不索取、不輸入任何密碼。** macOS 安裝更新需要管理員密碼：由使用者在「系統設定」按「立即更新」，或使用者自己在終端機執行 agent 提供的指令並輸入密碼。agent 不用 `sudo -S`、不把密碼寫進指令或檔案。
+4. **絕不自動重開機。** 不用 `softwareupdate -R`、`--restart`、`shutdown`；需要重開機時說明並由使用者決定時間，提醒先存檔。
+5. **每項都回報**：開始、完成（含結果）；失敗、跳過立即說。
+6. **「需要使用者確認」的項目不得自行安裝**，須使用者逐項明確同意。
+7. **不修改系統與安全設定**（自動更新開關、Gatekeeper、SIP、MDM 設定）。不延後、不隱藏更新（`--ignore` 已被系統淘汰，也不要用）。
+8. 不刪除任何檔案；更新下載暫存由系統自行管理。
+
+## 流程
+
+| 步驟 | 做什麼 | 回報 |
+|---|---|---|
+| 0 | 確認作業系統與範圍 | 一句話 |
+| 1 | 盤點（唯讀、免密碼） | 清單＋系統狀態 |
+| 2 | 分類與風險 | 處理順序、預估時間、待確認項目 |
+| 3 | 複述範圍；有待確認項目才詢問 | 複述 |
+| 4 | 安裝（使用者輸入密碼） | 每項開始／完成 |
+| 5 | 驗證與重開機決定 | 成果表 |
+
+### 第 1 步：盤點
+
+技能位於工作庫 `skills/macos-system-update/`（先找到本機 clone 或 Drive「Agents/共用技能庫」位置；不要複製到別處）。
+
+```bash
+python3 <工作庫>/skills/macos-system-update/scripts/scan_updates.py --json ~/Documents/macupdate-scan.json
+```
+
+腳本唯讀、免密碼、需連網，約 30 秒～3 分鐘（`softwareupdate --list` 要連 Apple 伺服器）。輸出：
+
+- 系統：版本、組建號、晶片、上次開機與已開機天數。
+- 系統碟剩餘空間：低於 20GB 先提醒，低於 10GB 不建議裝 macOS 更新。
+- 目前帳號是否在 admin 群組（不在就要請管理員帳號操作）。
+- 自動更新設定（只讀）。
+- 可用更新：名稱、類別、大小、是否需重開機、需確認原因，以及安裝用的 Label。
+
+查詢失敗時腳本會印出錯誤，**不可當成「沒有更新」**。
+
+### 第 2 步：建議與風險
+
+分四類呈現（Markdown 表格）：
+
+- **A. 直接安裝**：同大版本的 macOS 更新、安全性回應、Safari、Command Line Tools。
+- **B. 需要使用者確認**：大版本升級、測試版、空間不足等（只有真的發現才列，寫明原因）。
+- **C. 已略過**：無。
+- **D. 系統狀態**：剩餘空間、已開機天數、自動更新設定。
+
+處理順序：先不需重開機的（Command Line Tools、Safari、安全性回應），最後才是需重開機的 macOS 更新。
+預估時間：macOS 更新下載＋準備通常 20～60 分鐘，重開機後還會再跑一段安裝，不要承諾精確時間。
+**沒有 B 類時不要提問，直接進第 3 步；有 B 類時只問那幾項，A 類不必等。**
+
+### 第 3 步：複述範圍並開始
+
+例如：「這次安裝 2 項：Command Line Tools 27.3（不需重開機）、macOS 27.3（需重開機，約 6GB）。安裝要輸入您的 Mac 密碼，我不會代輸入，也不會自動重開機。」
+
+### 第 4 步：安裝（由使用者輸入密碼）
+
+macOS 安裝更新需要管理員密碼，agent 無法也不應代為輸入。依項目給使用者最省事的做法：
+
+**做法一（建議，免打指令）**：請使用者開「系統設定 → 一般 → 軟體更新」，按「立即更新」或「立即升級」，輸入密碼。可以幫使用者打開這個畫面：
+
+```bash
+open "x-apple.systempreferences:com.apple.Software-Update-Settings.extension"
+```
+
+**做法二（指令）**：給使用者一行一項、可直接貼上的指令，讓使用者在自己的終端機執行並輸入密碼。Label 照抄盤點結果，不加 `-R`：
+
+```bash
+sudo softwareupdate -i "Command Line Tools for Xcode 27.3-27.3"
+```
+
+```bash
+sudo softwareupdate -i "macOS 27.3-26C62"
+```
+
+- 不需重開機的項目（Command Line Tools、Safari）裝完即生效。
+- 需重開機的 macOS 更新：指令會下載並準備好，之後由使用者決定何時重開機完成安裝。
+- 回報節奏同 `third-party-software-update`：每項「開始」與「完成」各一次；單項超過 2 分鐘先送一行「仍在處理〈項目〉」。等待使用者輸入密碼時，說清楚「正在等您在〈畫面〉輸入密碼」。
+
+### 第 5 步：驗證與重開機
+
+1. 重新執行盤點，確認該項已不在清單（需重開機的 macOS 更新要重開後才算完成）。
+2. Command Line Tools：`xcode-select -p` 與 `clang --version` 確認可用。
+3. 給成果表：項目、更新前、更新後、結果、是否需重開機。
+4. 需要重開機：說明原因，問使用者「現在重開機還是稍後」，提醒先存檔、關閉重要程式。**一律由使用者自己重開機**（蘋果選單 → 重新開機），agent 不執行重開機指令。
+5. 重開機後（使用者回來接續時）用 `sw_vers` 確認版本並再盤點一次。
+
+## 例外處理
+
+| 情況 | 處理 |
+|---|---|
+| 查詢失敗／無網路 | 如實回報錯誤，不假裝「沒有更新」；請檢查網路或 MDM |
+| 帳號不是管理員 | 只做盤點；安裝請有管理員權限的人操作 |
+| 公司或學校管理的 Mac（MDM） | 更新可能被延後或限定版本；說明後以使用者要求為準 |
+| 下載或安裝失敗 | 回報錯誤訊息，不重試超過一次，不改系統設定；建議改用「系統設定」再試 |
+| 磁碟空間不足 | 停止，建議先用 `macos-system-optimize` 盤點空間，不由本技能刪檔 |
+| 更新後 Command Line Tools 失效 | 再盤點一次；若出現新版本 Command Line Tools 一併安裝 |
+| 盤點顯示大版本升級 | 列為 B 類，說明相容性風險，使用者同意才裝 |
+
+## 品質檢核（回覆前自問）
+
+- [ ] 有沒有先確認這台是 macOS？
+- [ ] 有沒有先盤點並回報清單才安裝？
+- [ ] 剩餘空間與需重開機項目有沒有說清楚？
+- [ ] 需要確認的項目（大版本、測試版、空間不足）有沒有自行安裝？（不得）
+- [ ] 沒有待確認項目時，有沒有多餘地停下來問？（不該）
+- [ ] 有沒有索取或輸入密碼？（不得）
+- [ ] 有沒有自動重開機？（不得）
+- [ ] 查詢失敗時有沒有如實說，而不是回「沒有更新」？
+
+---
+
+### 37. mastery-practice-worksheet
 
 > 檔案：`skills/mastery-practice-worksheet/SKILL.md`
 
@@ -3415,7 +3763,7 @@ description: 國數社自精熟練習卷與複習學習單出題（國小一年�
 
 ---
 
-### 36. math-calc-worksheet
+### 38. math-calc-worksheet
 
 > 檔案：`skills/math-calc-worksheet/SKILL.md`
 
@@ -3540,7 +3888,7 @@ const r = await page.$$eval('.cell,.page', xs => xs
 
 ---
 
-### 37. multi-purpose-six-panel-comic
+### 39. multi-purpose-six-panel-comic
 
 > 檔案：`skills/multi-purpose-six-panel-comic/SKILL.md`
 
@@ -3646,7 +3994,7 @@ python3 <本技能資料夾>/scripts/build_materials.py spec.json --out <輸出�
 
 ---
 
-### 38. original-theme-sticker-designer
+### 40. original-theme-sticker-designer
 
 > 檔案：`skills/original-theme-sticker-designer/SKILL.md`
 
@@ -3710,7 +4058,7 @@ description: "設計原創主題貼圖：先核准角色與主視覺，再生成
 
 ---
 
-### 39. phrase-pattern-animation-web
+### 41. phrase-pattern-animation-web
 
 > 檔案：`skills/phrase-pattern-animation-web/SKILL.md`
 
@@ -3969,7 +4317,7 @@ description: "國語教材互動動畫網頁＋作業單（短語、句型、修
 
 ---
 
-### 40. project-init-sync
+### 42. project-init-sync
 
 > 檔案：`skills/project-init-sync/SKILL.md`
 
@@ -4002,7 +4350,7 @@ description: 初始化或補齊教學工具專案的工作模式。當使用者�
 
 ---
 
-### 41. resource-math-interactive-web
+### 43. resource-math-interactive-web
 
 > 檔案：`skills/resource-math-interactive-web/SKILL.md`
 
@@ -4077,7 +4425,7 @@ python3 $SK/tools/test.py $W               # 首頁、每關第一題、作業�
 
 ---
 
-### 42. sentence-comic-worksheet
+### 44. sentence-comic-worksheet
 
 > 檔案：`skills/sentence-comic-worksheet/SKILL.md`
 
@@ -4173,7 +4521,7 @@ description: "為國小國語課文製作四格漫畫造句學習單：四格串
 
 ---
 
-### 43. shutdown-sync
+### 45. shutdown-sync
 
 > 檔案：`skills/shutdown-sync/SKILL.md`
 
@@ -4224,7 +4572,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 44. skill-catalog-update
+### 46. skill-catalog-update
 
 > 檔案：`skills/skill-catalog-update/SKILL.md`
 
@@ -4314,7 +4662,7 @@ python <本技能資料夾>/scripts/export_skills_full.py --catalog data/skills.
 
 ---
 
-### 45. social-scenario-animated-reader
+### 47. social-scenario-animated-reader
 
 > 檔案：`skills/social-scenario-animated-reader/SKILL.md`
 
@@ -4383,7 +4731,7 @@ description: 社會技巧情境動畫教材：為國小 ADHD、ASD 等特殊需�
 
 ---
 
-### 46. social-scenario-story-video
+### 48. social-scenario-story-video
 
 > 檔案：`skills/social-scenario-story-video/SKILL.md`
 
@@ -4466,7 +4814,7 @@ description: 特需領域情境動畫影片（社會技巧／溝通訓練／生�
 
 ---
 
-### 47. social-skills-unit-lesson-page
+### 49. social-skills-unit-lesson-page
 
 > 檔案：`skills/social-skills-unit-lesson-page/SKILL.md`
 
@@ -4569,7 +4917,7 @@ node <本技能>/scripts/zcheck.js          # 列出多音字讀音逐一核對
 
 ---
 
-### 48. startup-sync
+### 50. startup-sync
 
 > 檔案：`skills/startup-sync/SKILL.md`
 
@@ -4592,7 +4940,7 @@ description: 開啟共享工作日誌並恢復既有專案的工作脈絡。當�
 
 ---
 
-### 49. teacher-ppt-zh-tw
+### 51. teacher-ppt-zh-tw
 
 > 檔案：`skills/teacher-ppt-zh-tw/SKILL.md`
 
@@ -4752,7 +5100,7 @@ description: 為臺灣教學與校務情境製作繁體中文、視覺一致的�
 
 ---
 
-### 50. teaching-html-slides
+### 52. teaching-html-slides
 
 > 檔案：`skills/teaching-html-slides/SKILL.md`
 
@@ -4808,7 +5156,7 @@ Report the generated project path, how to run it, verified presentation behavior
 
 ---
 
-### 51. third-party-software-update
+### 53. third-party-software-update
 
 > 檔案：`skills/third-party-software-update/SKILL.md`
 
@@ -4842,7 +5190,7 @@ metadata:
 6. 其他你判斷有風險而不確定的項目。
 
 這份技能處理「本機第三方軟體」：套件管理器安裝的程式、獨立 App、各專案的 Python／Node 環境。
-不處理作業系統更新（macOS／Windows Update）與 App Store 內購項目；Windows 系統更新請改用 `windows-system-update` 技能。
+不處理作業系統更新（macOS／Windows Update）與 App Store 內購項目；Windows 系統更新請改用 `windows-system-update` 技能，macOS 系統更新請改用 `macos-system-update` 技能。系統空間與效能優化：Windows 用 `windows-system-optimize`，macOS 用 `macos-system-optimize`。
 
 ## 不可違反的規則
 
@@ -5029,6 +5377,7 @@ A 表直接做；B 表（需人工確認）只在使用者逐項回覆後才做�
 - npm 全域套件用 `npm install -g <套件>@latest`；出現 install-scripts 警告時如實回報，不自行放寬。
 - 更新前把舊版 App 備份到 `~/Downloads/app-backups/<App>-<舊版>.app`（`ditto`），供退回。
 - 更新前確認磁碟空間足夠（至少留 5GB）。
+- **macOS Homebrew 升完整批後一定要跑 `brew linkage --test`**，並實際執行常用工具（`ffmpeg -version`、`magick -version` 等）。函式庫改名（例如 x265 升版後 `libx265` 版號改變）時，Homebrew 不一定會連帶重裝相依套件，工具會直接打不開；發現斷線就 `brew reinstall <該套件>`，再驗證一次。
 
 ## 第 5 步：驗證與成果
 
@@ -5102,6 +5451,8 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 若有失敗，逐項寫原因（權限、檔案使用中、路徑不存在），不要籠統寫「部分失敗」。
 最後補一句垃圾桶目前是否清空，以及哪些是刻意保留的。
 
+**macOS 要特別講清楚**：移到垃圾桶的檔案仍占用系統碟，清空垃圾桶後才會真的釋放；回報「實際增加的可用空間」時要把「在垃圾桶裡、尚未釋放」的量分開寫。使用者要清空垃圾桶時，用 `macos-system-optimize` 的 `EmptyTrash`（需使用者確認）。
+
 ---
 
 ## 例外處理
@@ -5118,6 +5469,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 | 權限不足 | 停下說明需要管理員權限的指令，請使用者授權或自行執行 |
 | 磁碟空間不足 | 先做第 6 步清理，再繼續更新 |
 | 更新後開不起來 | 立即停止該批，從備份還原舊版，回報錯誤訊息 |
+| Homebrew 套件升級後其他工具打不開（函式庫斷線） | `brew linkage --test` 找出斷線套件，`brew reinstall <套件>`，再實際執行驗證 |
 
 ## 平台細節
 
@@ -5133,10 +5485,11 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 - [ ] 刪除前是否取得明確確認？
 - [ ] 刪除後是否逐項回報結果與釋放空間？
 - [ ] 有沒有把「無法確認」講成「已是最新」？
+- [ ] macOS：Homebrew 升級後有沒有跑 `brew linkage --test` 並實測常用工具？
 
 ---
 
-### 52. vocab-picture-book-web
+### 54. vocab-picture-book-web
 
 > 檔案：`skills/vocab-picture-book-web/SKILL.md`
 
@@ -5257,7 +5610,7 @@ python3 vocab-reader-web/tools/frames.py out/語詞點讀繪本_<課名>.html ch
 
 ---
 
-### 53. vocab-word-cloud-worksheet
+### 55. vocab-word-cloud-worksheet
 
 > 檔案：`skills/vocab-word-cloud-worksheet/SKILL.md`
 
@@ -5324,7 +5677,7 @@ spec.json 欄位：`semester`、`edition`、`lesson`、`lesson_title`、`words`�
 
 ---
 
-### 54. wayground-math-quiz
+### 56. wayground-math-quiz
 
 > 檔案：`skills/wayground-math-quiz/SKILL.md`
 
@@ -5528,7 +5881,7 @@ Do not hand off browser cookies or account secrets. A new agent should start fro
 
 ---
 
-### 55. web-image-gen
+### 57. web-image-gen
 
 > 檔案：`skills/web-image-gen/SKILL.md`
 
@@ -5692,7 +6045,7 @@ andice 2026-12-09 要求：角色一致是基本，**場景也要一致**。同�
 
 ---
 
-### 56. windows-system-optimize
+### 58. windows-system-optimize
 
 > 檔案：`skills/windows-system-optimize/SKILL.md`
 
@@ -5714,7 +6067,7 @@ metadata:
 | 空間、啟動項目、效能診斷、系統碟清理 | **本技能** |
 | Windows 更新、安全性修補、驅動 | `windows-system-update` |
 | 第三方軟體更新、安裝檔與快取清理 | `third-party-software-update` |
-| macOS | 都不處理（Mac 版另行規劃） |
+| macOS（Mac 電腦） | `macos-system-optimize`（開始前先確認作業系統；是 macOS 就改用它） |
 
 ## 預設授權原則（沿用使用者對更新技能的指示）
 
@@ -5864,7 +6217,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 57. windows-system-update
+### 59. windows-system-update
 
 > 檔案：`skills/windows-system-update/SKILL.md`
 
@@ -5905,6 +6258,9 @@ metadata:
 | Windows 累積更新、安全性修補、.NET、Defender 定義、驅動、功能更新 | **本技能** |
 | winget／scoop／choco／pip／npm 與各第三方 App | `third-party-software-update` |
 | Microsoft Store 的 App | 都不處理，請使用者開 Microsoft Store →「下載」 |
+| macOS 系統更新（Mac 電腦） | `macos-system-update` |
+
+開始前先確認這台是 Windows；是 macOS 就改用 `macos-system-update`。
 
 使用者說「更新電腦」但沒講清楚時，先問是系統還是第三方軟體，或兩個都要（先系統、後第三方，並分開回報）。
 
@@ -6028,7 +6384,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<工作庫>\skills\windows-
 
 ---
 
-### 58. wordwall-activity-creator
+### 60. wordwall-activity-creator
 
 > 檔案：`skills/wordwall-activity-creator/SKILL.md`
 
@@ -6134,7 +6490,7 @@ description: 將教材轉成 Wordwall 互動活動、作業與成績匯出流程
 
 ---
 
-### 59. wrap-up
+### 61. wrap-up
 
 > 檔案：`skills/wrap-up/SKILL.md`
 
@@ -6187,7 +6543,7 @@ description: "將目前任務濃縮成可續作交接摘要。只在使用者明
 
 ---
 
-### 60. yaml-image-deck
+### 62. yaml-image-deck
 
 > 檔案：`skills/yaml-image-deck/SKILL.md`
 
@@ -6281,7 +6637,7 @@ Keep formulas, precise geometry, charts, and numeric evidence native/editable wh
 
 ---
 
-### 61. zhuyin-hanzi-tracing-pdf
+### 63. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -6347,7 +6703,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 62. zhuyin-vertical-text
+### 64. zhuyin-vertical-text
 
 > 檔案：`skills/zhuyin-vertical-text/SKILL.md`
 
@@ -6432,7 +6788,7 @@ description: 做網頁、網頁工具、遊戲、生字卡、課文朗讀頁時�
 
 ---
 
-### 63. 三師爸的Flow拍片技能
+### 65. 三師爸的Flow拍片技能
 
 > 檔案：`skills/三師爸的Flow拍片技能/SKILL.md`
 
@@ -6541,7 +6897,7 @@ description: 使用官方 chrome-devtools MCP 操作 Google Flow（flow.google.c
 
 ---
 
-### 64. 共用畫板-主題式漫畫簡報技能
+### 66. 共用畫板-主題式漫畫簡報技能
 
 > 檔案：`skills/共用畫板-主題式漫畫簡報技能/SKILL.md`
 
@@ -6908,7 +7264,7 @@ description: 把一個主題做成共用畫板（.wbproj.json）的漫畫式教�
 
 ---
 
-### 65. 共用畫板-國語生字字音字形成語教材專案
+### 67. 共用畫板-國語生字字音字形成語教材專案
 
 > 檔案：`skills/共用畫板-國語生字字音字形成語教材專案/SKILL.md`
 
@@ -7091,7 +7447,7 @@ description: 為國小國語（資源班；學生程度規則：四年級以下�
 
 ---
 
-### 66. 共用畫板-國語課文講解教材專案
+### 68. 共用畫板-國語課文講解教材專案
 
 > 檔案：`skills/共用畫板-國語課文講解教材專案/SKILL.md`
 
@@ -7289,7 +7645,7 @@ description: 為國小國語（資源班；學生程度依 §0.5 規則：四年
 
 ---
 
-### 67. 共用畫板-數學單元概念講解專案
+### 69. 共用畫板-數學單元概念講解專案
 
 > 檔案：`skills/共用畫板-數學單元概念講解專案/SKILL.md`
 
@@ -7395,7 +7751,7 @@ description: 為國小資源班（學障生、低年級、識字困難學生）�
 
 ---
 
-### 68. 共用畫板-特需課程設計規劃技能
+### 70. 共用畫板-特需課程設計規劃技能
 
 > 檔案：`skills/共用畫板-特需課程設計規劃技能/SKILL.md`
 
@@ -7501,7 +7857,7 @@ description: 臨時為國小資源班規劃社會技巧、溝通訓練、生活�
 
 ---
 
-### 69. 共用畫板國語學習策略生成技能
+### 71. 共用畫板國語學習策略生成技能
 
 > 檔案：`skills/共用畫板國語學習策略生成技能/SKILL.md`
 
@@ -7602,7 +7958,7 @@ description: 為國小（資源班）做「共用畫板」國語闖關／練習�
 
 ---
 
-### 70. 共用畫板教材生成通則
+### 72. 共用畫板教材生成通則
 
 > 檔案：`skills/共用畫板教材生成通則/SKILL.md`
 
@@ -7749,7 +8105,7 @@ python3 scripts/validate_wbproj.py 專案檔.wbproj.json
 
 ---
 
-### 71. 共用畫板數學學習策略生成技能
+### 73. 共用畫板數學學習策略生成技能
 
 > 檔案：`skills/共用畫板數學學習策略生成技能/SKILL.md`
 
@@ -7877,7 +8233,7 @@ description: 為國小（資源班）做「共用畫板」數學闖關／練習�
 
 ---
 
-### 72. 國小國語期中期末複習學習單生成技能
+### 74. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -7956,7 +8312,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 73. 國小國語生字語詞習寫單技能
+### 75. 國小國語生字語詞習寫單技能
 
 > 檔案：`skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -8025,7 +8381,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 74. 國語作文訓練三年級到國三
+### 76. 國語作文訓練三年級到國三
 
 > 檔案：`skills/國語作文訓練三年級到國三/SKILL.md`
 
@@ -8123,7 +8479,7 @@ python3 scripts/build_worksheet.py --config examples/example_config.json --type 
 
 ---
 
-### 75. 國語教材轉互動點讀選擇題-from陳東甫老師
+### 77. 國語教材轉互動點讀選擇題-from陳東甫老師
 
 > 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/ORIGINAL_SKILL.md`
 
@@ -8206,7 +8562,7 @@ Convert any uploaded teaching worksheet or text into a self-contained, single-fi
 
 ---
 
-### 76. 國語教材轉互動點讀選擇題-from陳東甫老師
+### 78. 國語教材轉互動點讀選擇題-from陳東甫老師
 
 > 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/SKILL.md`
 
@@ -8271,7 +8627,7 @@ description: 【國語教材轉互動點讀選擇題（andice調整版，from陳
 
 ---
 
-### 77. 國語數學考卷改寫資源班版-from陳東甫老師
+### 79. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/ORIGINAL_SKILL.md`
 
@@ -8503,7 +8859,7 @@ id: '8d9a80697c3142179f1d031b57c77ef6'
 
 ---
 
-### 78. 國語數學考卷改寫資源班版-from陳東甫老師
+### 80. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/SKILL.md`
 
@@ -8746,7 +9102,7 @@ description: 【國語數學考卷改寫資源班版（andice調整版，from陳
 
 ---
 
-### 79. 國語生字形近字多音字教材整理
+### 81. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -9009,7 +9365,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 80. 情境圖示成語語詞拖曳填空遊戲與學習單
+### 82. 情境圖示成語語詞拖曳填空遊戲與學習單
 
 > 檔案：`skills/情境圖示成語語詞拖曳填空遊戲與學習單/SKILL.md`
 
@@ -9101,7 +9457,7 @@ python3 $S/build.py 題庫.json 輸出資料夾 [--font 標楷體_fixed.ttf]
 
 ---
 
-### 81. 成語造句教材整理
+### 83. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -9332,7 +9688,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 82. 書商題庫分析與轉換
+### 84. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -9374,7 +9730,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 83. 特需溝通訓練互動遊戲題組生成器
+### 85. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -9441,7 +9797,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 84. 特需社會技巧互動遊戲題組生成器
+### 86. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -9513,7 +9869,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 85. 生字形近字習寫及短文選字學習單
+### 87. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -9587,7 +9943,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
-### 86. 米克師的數學簡化學習單
+### 88. 米克師的數學簡化學習單
 
 > 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
 
@@ -10024,7 +10380,7 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 87. 試卷雙欄圖解-from陳東甫老師
+### 89. 試卷雙欄圖解-from陳東甫老師
 
 > 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
 
@@ -10127,7 +10483,7 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 88. 部首部件動畫遊戲
+### 90. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -10243,7 +10599,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 89. context-compact
+### 91. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -10299,7 +10655,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 90. family-pet-sticker-generator-OPENCODE版-v1
+### 92. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -10467,7 +10823,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 91. chengyu-four-panel-comic
+### 93. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -10588,7 +10944,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 92. exam-board-html
+### 94. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -10662,7 +11018,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 93. zhuyin-hanzi-tracing-pdf
+### 95. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -10728,7 +11084,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 94. 國小國語期中期末複習學習單生成技能
+### 96. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -10807,7 +11163,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 95. 國小國語期中期末試卷命題技能
+### 97. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -11006,7 +11362,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 96. 國小國語生字語詞習寫單技能
+### 98. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -11071,7 +11427,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 97. chinese-word-card-data
+### 99. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -11142,7 +11498,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 98. cross-device-worklog
+### 100. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -11199,7 +11555,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 99. idiom-layered-teaching-presentation
+### 101. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -11287,7 +11643,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 100. kahoot-quiz-creator
+### 102. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -11342,7 +11698,7 @@ metadata:
 
 ---
 
-### 101. kahoot-cli
+### 103. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -11427,7 +11783,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 102. shutdown-sync
+### 104. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -11460,7 +11816,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 103. startup-sync
+### 105. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 

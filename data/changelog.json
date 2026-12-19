@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "date": "2026-12-19",
+      "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "macos-system-update",
+        "macos-system-optimize"
+      ],
+      "summary": "新增 macOS 系統更新、macOS 系統優化（Windows 兩技能的 Mac 對應版）；第三方軟體更新補 Homebrew 升級後連結檢查與垃圾桶未釋放的回報；Windows 兩技能只加上 Mac 對應指引；codex-worklogs PR 435。"
+    },
+    {
       "date": "2026-12-18",
       "agent": "claude",
       "action": "更新",
