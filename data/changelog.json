@@ -3,6 +3,15 @@
     {
       "date": "2026-12-21",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "guoyu-idiom-live-action-video"
+      ],
+      "summary": "成語真人情境教學影片：教學文字依老師教材庫優先、教育部次之；不可有簡體字或中國大陸社經文化圖騰（全域原則第二十五節）。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "guoyu-idiom-live-action-video"
