@@ -7,6 +7,15 @@
       "skills": [
         "guoyu-readalong-comic-animation"
       ],
+      "summary": "國語課文互動繪本動畫：預設改為一格一頁繪本式，圖等比例不變形，整頁放進一個畫面。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "guoyu-readalong-comic-animation"
+      ],
       "summary": "國語課文互動繪本動畫：首次完整實作四上第十一課；新增注音預設開關、注音關閉時字幕緊排、版面不超出畫面，收錄生圖與讀音實作經驗。"
     },
     {
