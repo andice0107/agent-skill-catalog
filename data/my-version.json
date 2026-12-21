@@ -4045,7 +4045,56 @@
    "notes": "2026-12-17 建立（codex-worklogs PR #424）。整合 Gem 27、30、32、41/42；造句類 Gem 4、31、52 僅作句型參考。目錄分類暫放「造句教學」，如需獨立「作文教學」分類請 andice 決定。試作範文與學習單待實跑。 12-18 實跑〈如果我可以重來一次〉；腳本加反思單與教師版（PR #425）；四格引導單一定要有圖（PR #426）。 12-18 四格生圖加動作邏輯表、範文／圖／答案一致、人物一致性與逐張驗收（PR #428）。",
    "status": "啟用",
    "updated": "2026-12-18"
+  },
+  {
+   "id": "guoyu-idiom-live-action-video",
+   "zh": "國語成語語詞真人情境教學影片（以Muse為主，from陳東甫老師）",
+   "en": "guoyu-idiom-live-action-video",
+   "category": "成語教學",
+   "functions": [
+    "固定七幕成語教學影片",
+    "真人演戲風畫面、人物不開口",
+    "慢速 Google 台灣國語旁白與大字幕",
+    "轉場咻＋鈴音效、背景音樂自動避讓",
+    "非 Muse 路線組片腳本 scripts/assemble.py"
+   ],
+   "scenarios": [
+    "成語教學",
+    "語詞教學",
+    "資源班"
+   ],
+   "purpose": "把一個成語或語詞做成給資源班學生看的教學短片：老師旁白開場→原來的意思→拆開來看→引申的意思→兩個類化例句→結尾。",
+   "when": "老師給一個成語或語詞要做教學影片時；先一次問完設定、把七幕教學文字給老師確認後才生成。Muse 用內建工具；其他 agent 依能力用 Google Flow／Colab 生影片、Gemini 生圖推鏡或程式動畫，再用 assemble.py 組片。只適用國語成語、語詞。",
+   "effect": "約 1～2 分鐘 16:9 影片檔（燒入左上角標題與大字幕、旁白、轉場音效、背景音樂），附每幕抽格。",
+   "audience": "國小資源班學生；教師製作教材使用",
+   "triggers": [
+    "成語教學影片",
+    "語詞教學影片",
+    "野心勃勃那種影片",
+    "成語影片"
+   ],
+   "agents": [
+    {
+     "agent": "shared",
+     "name": "guoyu-idiom-live-action-video",
+     "status": "啟用"
+    },
+    {
+     "agent": "muse",
+     "name": "guoyu-idiom-live-action-video",
+     "status": "啟用"
+    }
+   ],
+   "related": [
+    "lesson-video-production",
+    "guoyu-phrase-pattern-animation",
+    "colab-video-gen",
+    "web-image-gen"
+   ],
+   "notes": "以陳東甫老師請 Muse 反生的「野心勃勃」成語教學影片提示詞為骨架（原文保留），補可換成語範本、A/B/C 路線與組片腳本；教學文字對照教育部成語典、正體字、台灣場景（新臺幣）、每次換人物。",
+   "status": "啟用",
+   "updated": "2026-12-21"
   }
  ],
- "savedAt": "2026-12-21T08:44:12.063Z"
+ "savedAt": "2026-12-21T09:10:00.000Z"
 }
