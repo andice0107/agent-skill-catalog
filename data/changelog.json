@@ -7,6 +7,15 @@
       "skills": [
         "guoyu-readalong-comic-animation"
       ],
+      "summary": "國語課文互動繪本動畫：分格時先列大小比例表，每格提示詞寫明角色與物件的相對大小，生完逐格對表檢查。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "guoyu-readalong-comic-animation"
+      ],
       "summary": "國語課文互動繪本動畫：預設改為一格一頁繪本式，圖等比例不變形，整頁放進一個畫面。"
     },
     {
