@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-21",
+      "agent": "claude",
+      "action": "新增",
+      "skills": [
+        "guoyu-shengzi-writing-worksheet"
+      ],
+      "summary": "新增「國語生字書寫練習單（所有agent通用版，from陳東甫老師）」：把陳老師的 Muse AI 技能改成所有 agent 通用，生圖改用預設管道；codex-worklogs PR #444，Drive 已同步。"
+    },
+    {
       "date": "2026-12-19",
       "agent": "claude",
       "action": "新增",
