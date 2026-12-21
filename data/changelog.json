@@ -3,6 +3,15 @@
     {
       "date": "2026-12-21",
       "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "guoyu-idiom-live-action-video"
+      ],
+      "summary": "新增國語成語語詞真人情境教學影片（以Muse為主，from陳東甫老師）：固定七幕、慢速台灣國語旁白、大字幕、轉場音效，其他 agent 可用 Flow／Colab／插圖推鏡／程式動畫加 assemble.py 組片。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "guoyu-lesson-worksheet-bundle",
