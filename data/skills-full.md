@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：0ffc4a8d9a72abd46f752cf224dc6c206248c40a
-- 產生時間：2026-12-20 02:52
-- 目錄技能數：96 筆
-- 全文收錄：105 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：18947b26b1e911592a4db033336d8972ed8c5f5e
+- 產生時間：2026-12-21 06:15
+- 目錄技能數：97 筆
+- 全文收錄：107 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（96 筆）
+# 第一部分：技能目錄（97 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -109,6 +109,7 @@
 | 94 | 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-worksheet-zhuyin-quiz |
 | 95 | 國數社自精熟練習卷與複習學習單出題（國小一年級～國三） | 考試與題庫 | shared | mastery-practice-worksheet |
 | 96 | 國語作文訓練（三年級到國三） | 造句教學 | shared | chinese-composition-training |
+| 97 | 國語生字書寫練習單（所有agent通用版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-shengzi-writing-worksheet |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -192,7 +193,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 81 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 82 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -279,10 +280,11 @@
 | 國語教材轉互動點讀選擇題（andice調整版，from陳東甫老師） | 國語生字與語詞學習單 | PowerShell、Node、本機檔案 |  |
 | 國數社自精熟練習卷與複習學習單出題（國小一年級～國三） | 考試與題庫 | Python、Node、本機檔案 |  |
 | 國語作文訓練（三年級到國三） | 造句教學 | Python、本機檔案 |  |
+| 國語生字書寫練習單（所有agent通用版，from陳東甫老師） | 國語生字與語詞學習單 | Python、Node、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（105 份）
+# 第三部分：SKILL.md 全文（107 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -9442,7 +9444,159 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 82. 情境圖示成語語詞拖曳填空遊戲與學習單
+### 82. 國語生字書寫練習單-from陳東甫老師
+
+> 檔案：`skills/國語生字書寫練習單-from陳東甫老師/SKILL.md`
+
+---
+name: guoyu-shengzi-writing-worksheet
+description: 【國語生字書寫練習單（所有agent通用版，from陳東甫老師）】老師給一課的國語生字（可附課文）要做生字書寫練習時使用：先一次問完要做哪幾種（改錯字、克漏字挑戰版、克漏字提示版、短文克漏字、互動網頁）與其他設定，題目表確認後才生成；生字順序打亂、每字一句生活化句子、教育部讀音直書注音、情境插圖（用老師預設的生圖管道）、大田字格，輸出 A4 PDF／JPG、互動網頁、快速綜合列印 PDF 與全部成品 ZIP。提到生字書寫練習單、生字改錯字、生字克漏字、短文克漏字、shengzi_writing_worksheet 時使用。只適用國語生字。
+---
+
+# 國語生字書寫練習單（所有 agent 通用版，from 陳東甫老師）
+
+原作：陳東甫老師用 Muse AI 安裝的「生字書寫練習單」skill（`shengzi_writing_worksheet`），原檔一字不改放在 `original/`，來源見 `ORIGIN.md`。
+**`original/SKILL.md` 的題型規格與檢查規則是骨架，照著做。** 本檔把它改成**任何 agent 都能跑**（Claude、Codex、OpenCode、Gemini、Antigravity…），並加上 andice 的固定規則；兩者衝突時以本檔為準。
+
+**適用科目：國語（生字）。**
+
+## 和原作的差別
+| | 原作（Muse AI） | 本技能（所有 agent 通用） |
+|---|---|---|
+| 題目資料 | 寫死在每支腳本裡 | **一份 `unit.json`**，三支腳本共用，換課只改這一份 |
+| 注音 | 手打注音字串 | **`tools/make_zhuyin.py` 用 zhuyin-vertical-text 標教育部讀音**，產生注音總表逐行核對 |
+| 情境圖 | Muse 內建生圖（檔名寫死） | **老師預設的生圖管道**：`web-image-gen` 技能的 Gemini 圖片生成器；`tools/image_prompts.py` 產生提示詞 |
+| 字型 | 只找 Linux 路徑（克漏字、短文） | 三支都自動找 Windows／Mac／Linux 字型，可用環境變數指定 |
+| 互動網頁 | 寬 900px、自己排注音 | **滿版大字**；注音用 zhuyin-vertical-text 零件（輕聲點在注音正上方），有「注音：開／關」 |
+| 打包 | 口頭規格 | `tools/pack.py` 產生「快速綜合列印.pdf」與全部成品 ZIP |
+
+只需要：Python 3＋Pillow、node（標注音用）；互動網頁檢查可用任何瀏覽器。不依賴特定 agent 的工具。
+
+## andice 的固定規則（優先於原作）
+1. **一開始一次問完**（老師講過的不再問），問完、題目表確認前不動手：
+   - 要做哪幾種（可複選）：①改錯字 ②克漏字挑戰版 ③克漏字提示版 ④短文克漏字 ⑤互動網頁。（原作第一步）
+   - 教材：學期、書商、年級、課次、課名、生字（可附課文）。
+   - **要不要標注音**：一律要問，不依年級判斷。（本技能版面預設有注音；不要時告訴老師，PDF 版面需另調）
+   - 抬頭要不要放校名、資源班名稱（寫在 `unit.json` 的 `school`、`class_name`）。
+   - 存放位置（預設 project-files `生字書寫練習單/<日期>_<課名>/`）。
+2. **題目表先給老師確認**：生字｜句子｜改錯字用的錯字｜三個混淆字｜情境圖說明（誰、在哪裡、做什麼）；做短文時附整篇短文與左右兩張圖的說明。
+3. **讀音與字形**：只用台灣正體字，讀音照教育部國語辭典；「剩下」的下固定ㄒㄧㄚˋ；混淆字不可有簡體字或「本身也正確的異體字」（脣的選項不可放唇）。**交付前把「注音總表.md」每一個字看過**，錯的寫進本課 `fix.json` 用 `--fix` 重跑，通用的補進 zhuyin-vertical-text 的 `tw-fixes.json`。
+4. **生圖一律用老師預設的生圖管道**：照 `web-image-gen` 技能（Gemini 圖片生成器）做，先做 §2.1 預檢。這個 agent 跑不了時照 §2.2 寫交接檔請桌面版接手，**不可自己改用 Canva、Muse 或 agent 內建生圖**（要老師當次同意）。每次生成換不同人物、場景、情境；同一份內同一角色外觀一致。圖裡不可有文字、擬聲字。
+5. **不貼標籤**：卷面、檔名不寫學生姓名、代號、障礙類別、程度。
+6. **交付**：給完整路徑與每個檔名（或可點的資料夾連結）；ZIP 一併附上；列出需要老師確認的讀音。
+
+## 製作流程
+```bash
+SK=<本技能資料夾>        # 同一個 skills/ 裡要有 zhuyin-vertical-text（先在該資料夾 npm install）與 web-image-gen
+W=<工作資料夾>           # 放 unit.json（格式照 examples/課例_14字/unit.json）
+python3 $SK/tools/make_zhuyin.py $W [--fix $W/fix.json]   # → zy.json、注音總表.md（逐行核對）
+python3 $SK/tools/image_prompts.py $W                      # → 生圖/instr.txt、prompts.txt（P1…PN、L1、R1）
+#   依 web-image-gen 用預設管道生圖（建議 4:3），照代碼存成 $W/panels/P1.jpg…、L1.jpg、R1.jpg
+python3 $SK/tools/make_gaicuo.py $W     # ① 改錯字：學生版／答案版 PDF、JPG、改錯字互動練習.html
+python3 $SK/tools/make_cloze.py $W      # ②③ 克漏字挑戰版／提示版／答案版 PDF、JPG、克漏字互動練習.html（--only challenge|hint）
+python3 $SK/tools/make_passage.py $W    # ④ 短文克漏字（學生版、答案版）
+python3 $SK/tools/pack.py $W            # 快速綜合列印.pdf（改錯字學生版＋短文＋挑戰版，不含解答）＋全部成品 ZIP
+```
+成品在 `$W/成品/`。沒勾的種類就不要跑那支腳本（互動網頁是改錯字、克漏字腳本順便產生的）。缺圖時腳本會畫灰框並警告，**有灰框不可交付**。
+
+## unit.json 重點
+- `items`：每個生字一筆：`char`（生字）、`sentence`（含生字的完整句子，生字在句中只出現一次）、`wrong`（改錯字用的同音／形近錯字，不可原句已有）、`confusables`（三個混淆字，不含正確字）、`scene`（情境圖英文說明，要畫出整句意思，不是單一物件）。
+- 改錯字句子含標點最多 12 字（太長會撞到右邊的圖）；克漏字挑戰版長句會自動換行，標點不放行首。
+- `passage`：整篇短文，用 `{寧}` 標出每個挖空的生字（每個生字剛好一次）；`passage_scenes.L1`／`R1`：左圖對應上半段、右圖對應下半段。
+- `seed`：打亂順序用的種子，改了所有成品一起換順序（PDF 與網頁題目順序一致）。
+
+## 交付前檢查（原作規則＋本版）
+- 逐題把答案填回挖空處讀一遍：挖空位置是生字本身、句子通順、□旁注音和生字讀音一致。（腳本會先擋：生字在句中出現兩次、混淆字含正確字、錯字原句已有、短文挖空與生字不符）
+- 逐頁打開 JPG／PDF 看：注音位置、格子大小、圖片不重疊、不拆詞、句號不孤行、內容在一頁內（腳本超出一頁會警告）。
+- 互動網頁：點錯字→四選一→即時 ✅／❌ 與計分、💡提示反黃；克漏字四選一會把正確字填進□；注音開關有效；與 PDF 同題目同順序。
+- 注音總表每一個字都對（不只多音字），輕聲點在注音正上方。
+
+## 檔案
+| 檔案 | 用途 |
+|---|---|
+| `tools/common.py` | 字型、讀 unit.json／zy.json、出題列、情境圖（缺圖灰框）、存 PDF |
+| `tools/make_zhuyin.py` | 呼叫 zhuyin-vertical-text 標教育部讀音 → zy.json、注音總表.md |
+| `tools/image_prompts.py` | 產生給 web-image-gen 的 instr.txt、prompts.txt |
+| `tools/make_gaicuo.py`、`make_cloze.py`、`make_passage.py` | 三種練習單（版面沿用原作） |
+| `tools/zyhtml.py` | 互動網頁共用樣式（滿版大字、內嵌注音零件、注音開關） |
+| `tools/pack.py` | 快速綜合列印.pdf＋全部成品 ZIP |
+| `examples/課例_14字/` | 原作的 14 個生字範例（unit.json、fix.json） |
+| `original/` | 原作 SKILL.md 與三支腳本（不要改） |
+
+---
+
+### 83. original
+
+> 檔案：`skills/國語生字書寫練習單-from陳東甫老師/original/SKILL.md`
+
+---
+name: shengzi_writing_worksheet
+description: 生字書寫練習單：給生字後先詢問勾選要做哪些類型（改錯字、克漏字挑戰版、克漏字提示版、短文克漏字、互動網頁），再依勾選生成 PDF/JPG/HTML。注音右側直書、情境插圖表達句意、大田字格書寫。
+---
+
+# 生字書寫練習單
+
+## 呼叫方式
+使用者給生字（可附課文）並說「用生字書寫練習單 skill 做」。
+
+## 第一步：先詢問勾選（必做，不可跳過）
+先列出以下類型請使用者勾選要做哪些（可複選），等使用者回覆後再動工；若使用者已在同一句話指明類型，直接做該類型不再問：
+1. 改錯字練習（學生版＋答案版 PDF/JPG）
+2. 克漏字挑戰版（無協助，大字句子，右邊田字格書寫）
+3. 克漏字提示版（四個形近／同音混淆字選一，再書寫）
+4. 短文克漏字（所有生字串成一篇短文，上半部左右兩圖對應上下半段，下半部文字挖空）
+5. 互動網頁（改錯字點選＋💡提示反黃，或克漏字四選一猜答案，含即時對答案計分）
+
+## 共通規格（所有類型）
+- 生字順序先打亂，每個生字只出一次。
+- 句子生活化、貼近學生日常；每句只考一個生字。
+- 注音在國字右邊直書，符合台灣注音：聲調 ˊˇˋ 在注音右側，輕聲圓點 ˙ 在注音欄最上方；破音字逐句核對讀音。
+- 插圖必須表達完整句意，不可只有單一物件（例：漁網纏住海龜且海龜在哭，不是只有海龜）。用情境插圖，不用單純 emoji 充當句意圖。
+- 版面填滿頁面，不浪費空間；姓名日期放最上方標題旁。
+- 交付前逐題把答案填回挖空處讀一遍：挖空位置必須是生字本身、填入後句子通順、□旁注音與生字讀音一致（不可挖到下一個字，如「愉□地」答案卻是愉）；混淆字不可含本身也正確的異體字（如脣的選項不可放唇）。
+- 交付前逐頁打開檢查：注音位置、格子大小、圖片不重疊、不拆詞、句號不孤行、內容在一頁內。
+
+## 各類型規格
+### 1. 改錯字
+- 每字一句，句中一個常見同音／形近錯字；錯字在句中只能出現一次（避免「常一常」這種兩處都錯）。
+- 錯字的注音標「正確字」的讀音（例：餅盤的餅標 ㄆㄧㄥ），讓學生讀出正確詞再抓錯字。
+- 學生版＋答案版（答案紅字）PDF 與 JPG 預覽。範本：make_gaicuo.py。
+
+### 2. 克漏字挑戰版
+- 無任何協助；句子字體放大（約提示版兩倍），長句自動換行；每頁 8 題、兩頁（15 字時）。
+- 句中紅框標示挖空位置，右邊大田字格書寫（長寬約頁寬 1/11，印出來學生能寫，不要過大）。
+- 情境圖放大填滿中間空間。範本：make_cloze.py（level 1）。
+
+### 3. 克漏字提示版
+- 每題四個選項：正確生字＋三個形近／同音混淆字，順序打亂，放在句子下方；選好再寫進右邊田字格。
+- 範本：make_cloze.py（level 2）；答案版 level 3，圖片縮小不重疊、紅字對照。
+
+### 4. 短文克漏字
+- 所有生字串成一篇短文，每字挖空一次、編號；紅框長寬約一般字格 1.5 倍，注音在紅框外面右側，字距壓縮，全部保持一頁。
+- 上半部圖片分成左右：左圖對應短文上半段描述，右圖對應下半段描述；下半部文字。
+- 姓名日期在最上方；圖片放大填滿空白。範本：make_passage.py。
+
+### 5. 互動網頁
+- 單檔 HTML、離線可玩；注音右側直書固定位置（寬度不浪費、注音不與下一個字重疊、高度與國字中段對齊）。
+- 改錯字：點錯字→四選一→即時 ✅/❌ 與計分；每題💡提示按鈕，按下錯字反黃。
+- 克漏字：四個混淆字點選猜答案，□填入正確字，即時對答案計分；情境圖嵌入。
+- 與 PDF 同題目同順序。
+
+## 範本檔案（同目錄）
+- make_gaicuo.py：改錯字 PDF/JPG/HTML（跨平台自動找字型，需 Python＋Pillow）
+- make_cloze.py：克漏字挑戰／提示／答案＋互動 HTML（需 panels/ 情境圖）
+- make_passage.py：短文克漏字（需左右兩張情境圖）
+換新課生字時改範本中的 data（句子、注音、正確字、混淆字）與情境圖，版面參數沿用。
+
+## 補充規格（2026-12-18 使用者指定）
+- 改錯字互動網頁也要用情境插圖（與克漏字同一組圖），不用 emoji。
+- 交付時把所有成品（PDF/JPG/HTML）打包成一個 ZIP 給使用者。
+- 另附「快速綜合列印.pdf」：改錯字學生版＋短文克漏字＋克漏字挑戰版合併成一個 PDF，不含解答，方便一次列印；一併打包進 ZIP。
+- 改錯字 PDF 字體稍大，右邊用情境插圖不用 emoji/SVG。
+
+---
+
+### 84. 情境圖示成語語詞拖曳填空遊戲與學習單
 
 > 檔案：`skills/情境圖示成語語詞拖曳填空遊戲與學習單/SKILL.md`
 
@@ -9534,7 +9688,7 @@ python3 $S/build.py 題庫.json 輸出資料夾 [--font 標楷體_fixed.ttf]
 
 ---
 
-### 83. 成語造句教材整理
+### 85. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -9765,7 +9919,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 84. 書商題庫分析與轉換
+### 86. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -9807,7 +9961,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 85. 特需溝通訓練互動遊戲題組生成器
+### 87. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -9874,7 +10028,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 86. 特需社會技巧互動遊戲題組生成器
+### 88. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -9946,7 +10100,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 87. 生字形近字習寫及短文選字學習單
+### 89. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -10020,7 +10174,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
-### 88. 米克師的數學簡化學習單
+### 90. 米克師的數學簡化學習單
 
 > 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
 
@@ -10457,7 +10611,7 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 89. 試卷雙欄圖解-from陳東甫老師
+### 91. 試卷雙欄圖解-from陳東甫老師
 
 > 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
 
@@ -10560,7 +10714,7 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 90. 部首部件動畫遊戲
+### 92. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -10676,7 +10830,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 91. context-compact
+### 93. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -10732,7 +10886,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 92. family-pet-sticker-generator-OPENCODE版-v1
+### 94. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -10900,7 +11054,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 93. chengyu-four-panel-comic
+### 95. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -11021,7 +11175,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 94. exam-board-html
+### 96. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -11095,7 +11249,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 95. zhuyin-hanzi-tracing-pdf
+### 97. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -11161,7 +11315,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 96. 國小國語期中期末複習學習單生成技能
+### 98. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -11240,7 +11394,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 97. 國小國語期中期末試卷命題技能
+### 99. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -11439,7 +11593,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 98. 國小國語生字語詞習寫單技能
+### 100. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -11504,7 +11658,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 99. chinese-word-card-data
+### 101. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -11575,7 +11729,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 100. cross-device-worklog
+### 102. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -11632,7 +11786,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 101. idiom-layered-teaching-presentation
+### 103. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -11720,7 +11874,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 102. kahoot-quiz-creator
+### 104. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -11775,7 +11929,7 @@ metadata:
 
 ---
 
-### 103. kahoot-cli
+### 105. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -11860,7 +12014,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 104. shutdown-sync
+### 106. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -11893,7 +12047,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 105. startup-sync
+### 107. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
