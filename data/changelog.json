@@ -2,6 +2,16 @@
   "entries": [
     {
       "date": "2026-12-21",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "guoyu-lesson-worksheet-bundle",
+        "guoyu-shengzi-writing-worksheet"
+      ],
+      "summary": "全套平時作業學習單加入國語生字書寫練習單（字音字形階段第 12 份），並新增相近學習單分工規則，讓語詞、錯字、短文文體不重複。"
+    },
+    {
+      "date": "2026-12-21",
       "agent": "claude",
       "action": "新增",
       "skills": [

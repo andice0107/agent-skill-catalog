@@ -2518,7 +2518,7 @@
     "造句"
    ],
    "purpose": "老師指定某一課，就依當下共用庫裡所有「平時作業學習單」技能逐一生成，一個技能一個檔案；技能清單會隨老師增刪而變動。",
-   "when": "老師說「第○課全套學習單」「這課的作業都做出來」時。開工先列出這次要生成哪些學習單，並把各技能的必確認項目合併成一張清單請老師確認；確認後直接全部生成，中途不再逐一詢問。不含期中期末試卷、複習學習單、描寫版 PDF、教學遊戲、成語四格漫畫（老師點名才做）。",
+   "when": "老師說「第○課全套學習單」「這課的作業都做出來」時。開工先列出這次要生成哪些學習單，並把各技能的必確認項目合併成一張清單請老師確認；確認後直接全部生成，中途不再逐一詢問。不含期中期末試卷、複習學習單、描寫版 PDF、教學遊戲、成語四格漫畫（老師點名才做）。性質相近的學習單（例：字音字形階段的填入正確的國字、形近字短文選字、錯別字偵探、生字書寫練習單）會先排分工對照表，語詞、錯字、短文文體儘量不重複。",
    "effect": "每個學習單技能各一個檔案（Word 或 PDF，依各技能規定，有教師解答版的一併附上），放在同一個資料夾，並附需要老師核對的清單。",
    "audience": "國小國語（資源班）學生；教師出作業使用",
    "triggers": [
@@ -2550,10 +2550,12 @@
     "correct-word-worksheet",
     "correct-idiom-worksheet",
     "hanzi-flower-word-worksheet",
-    "hanzi-similar-mindmap-worksheet"
+    "hanzi-similar-mindmap-worksheet",
+    "guoyu-shengzi-writing-worksheet",
+    "hanzi-similar-cloze-worksheet"
    ],
    "status": "啟用",
-   "updated": "2026-12-08"
+   "updated": "2026-12-21"
   },
   {
    "id": "correct-word-worksheet",
@@ -3917,12 +3919,13 @@
     "correct-hanzi-worksheet",
     "hanzi-similar-cloze-worksheet",
     "web-image-gen",
-    "zhuyin-vertical-text"
+    "zhuyin-vertical-text",
+    "guoyu-lesson-worksheet-bundle"
    ],
-   "notes": "以陳東甫老師用 Muse AI 安裝的 shengzi_writing_worksheet 為骨架（原檔保留），改成所有 agent 通用：題目抽成 unit.json、注音用 zhuyin-vertical-text（教育部讀音）、情境圖用老師預設的 web-image-gen 管道（不用 Muse）、跨平台字型、互動網頁滿版加注音開關。",
+   "notes": "以陳東甫老師用 Muse AI 安裝的 shengzi_writing_worksheet 為骨架（原檔保留），改成所有 agent 通用：題目抽成 unit.json、注音用 zhuyin-vertical-text（教育部讀音）、情境圖用老師預設的 web-image-gen 管道（不用 Muse）、跨平台字型、互動網頁滿版加注音開關。 2026-12-21 加入「一課全套平時作業學習單」字音字形階段（預設會做），全套時語詞、錯字（改錯字以同音字為主）、短文文體和相近學習單錯開。",
    "status": "啟用",
    "updated": "2026-12-21"
   }
  ],
- "savedAt": "2026-12-21T06:40:00.000Z"
+ "savedAt": "2026-12-21T07:45:00.000Z"
 }
