@@ -3,6 +3,15 @@
     {
       "date": "2026-12-21",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "guoyu-readalong-comic-animation"
+      ],
+      "summary": "國語課文互動繪本動畫：語音預設改為多角色配音技能（老師指定才用課本音檔）。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "guoyu-readalong-comic-animation"
