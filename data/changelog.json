@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "新增",
       "skills": [
+        "guoyu-readalong-comic-animation"
+      ],
+      "summary": "新增國語課文互動繪本動畫（螢光筆念讀，from陳東甫老師）：漫畫分格鏡頭、注音字幕螢光筆逐字跟讀、0.5～2 倍速不變聲；可接多角色配音技能。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
         "lesson-multirole-voice-gemini"
       ],
       "summary": "新增課文故事多角色情緒配音（Gemini 語音，各科通用）：多角色不同聲音、逐句語氣、試音音高檢查；API 金鑰（Google AI Pro 雲端額度）與 AI Studio 網頁兩種路線。"
