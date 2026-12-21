@@ -7,6 +7,15 @@
       "skills": [
         "guoyu-readalong-comic-animation"
       ],
+      "summary": "國語課文互動繪本動畫：先做角色、場景定裝圖維持一致（不用 NotebookLM）；新增選用的圖上對話框螢光筆與圖上文字螢光筆；收錄陳老師原始提示詞。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "guoyu-readalong-comic-animation"
+      ],
       "summary": "國語課文互動繪本動畫：語音預設改為多角色配音技能（老師指定才用課本音檔）。"
     },
     {
