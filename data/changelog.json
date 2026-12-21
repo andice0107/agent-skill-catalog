@@ -7,6 +7,15 @@
       "skills": [
         "guoyu-readalong-comic-animation"
       ],
+      "summary": "國語課文互動繪本動畫：首次完整實作四上第十一課；新增注音預設開關、注音關閉時字幕緊排、版面不超出畫面，收錄生圖與讀音實作經驗。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "guoyu-readalong-comic-animation"
+      ],
       "summary": "國語課文互動繪本動畫：先做角色、場景定裝圖維持一致（不用 NotebookLM）；新增選用的圖上對話框螢光筆與圖上文字螢光筆；收錄陳老師原始提示詞。"
     },
     {
