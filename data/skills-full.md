@@ -1,15 +1,15 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：3d8625ed9d1494bb1c9f9212e50f060cf8c32b19
-- 產生時間：2026-12-21 09:40
-- 目錄技能數：98 筆
-- 全文收錄：108 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 來源版本：a8532d3d49fccf9c2962ebacb9912e230c6ff1ad
+- 產生時間：2026-12-21 11:06
+- 目錄技能數：99 筆
+- 全文收錄：109 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
 
-# 第一部分：技能目錄（98 筆）
+# 第一部分：技能目錄（99 筆）
 
 | # | 中文名稱 | 分類 | 有版本的 Agent | 英文／識別名 |
 |---|---|---|---|---|
@@ -111,6 +111,7 @@
 | 96 | 國語作文訓練（三年級到國三） | 造句教學 | shared | chinese-composition-training |
 | 97 | 國語生字書寫練習單（所有agent通用版，from陳東甫老師） | 國語生字與語詞學習單 | shared | guoyu-shengzi-writing-worksheet |
 | 98 | 國語成語語詞真人情境教學影片（以Muse為主，from陳東甫老師） | 成語教學 | shared、muse | guoyu-idiom-live-action-video |
+| 99 | 課文故事多角色情緒配音（Gemini語音，各科通用） | 圖片生成 | shared | lesson-multirole-voice-gemini |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -194,7 +195,7 @@
 - 寫完要告訴使用者「已記入待更新清單」；有寫入權限的 agent 會依 `UPDATE_RULES.md` 補登，你不要自行修改網站資料。
 - 動之前先查目錄是否已有該技能，避免重複新增。
 
-## 尚未標記 gemini 的 83 筆（候選，需你自己判斷）
+## 尚未標記 gemini 的 84 筆（候選，需你自己判斷）
 
 「初步判斷」依 SKILL.md 內容自動標記，是參考值，**你仍要自己複核**：標「本機檔案／PowerShell／Python／Node」代表步驟需要本機環境，通常不適合 Gemini；標「可用文字作業」代表看起來能靠文字與檔案上傳完成。
 
@@ -283,10 +284,11 @@
 | 國語作文訓練（三年級到國三） | 造句教學 | Python、本機檔案 |  |
 | 國語生字書寫練習單（所有agent通用版，from陳東甫老師） | 國語生字與語詞學習單 | Python、Node、本機檔案 |  |
 | 國語成語語詞真人情境教學影片（以Muse為主，from陳東甫老師） | 成語教學 | PowerShell、Python、本機檔案 |  |
+| 課文故事多角色情緒配音（Gemini語音，各科通用） | 圖片生成 | PowerShell、Python、本機檔案 |  |
 
 ---
 
-# 第三部分：SKILL.md 全文（108 份）
+# 第三部分：SKILL.md 全文（109 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -10837,7 +10839,108 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 93. 部首部件動畫遊戲
+### 93. 課文故事多角色情緒配音-Gemini語音
+
+> 檔案：`skills/課文故事多角色情緒配音-Gemini語音/SKILL.md`
+
+---
+name: lesson-multirole-voice-gemini
+description: 【課文故事多角色情緒配音（Gemini 語音，各科通用）】要把課文、故事、繪本、社會技巧情境等做成有旁白和不同角色（小孩、大人、老人，男女）的配音檔，而且每句要配合情境和角色心情時使用：從老師教材庫取原文，寫角色與語氣配音稿，先試音確認角色分得出來，再用 Gemini 語音生成整課 wav／mp3 與每句時間表。路線 A 用 API 金鑰（Google AI Pro 每月送的雲端額度，全自動）；路線 B 用 AI Studio 網頁逐段生成（額度沒了或沒設帳單時）。提到課文配音、多角色配音、有情緒的朗讀、角色語音時使用。
+---
+
+# 課文故事多角色情緒配音（Gemini 語音）
+
+andice 2026-12-21 試作五上第十一課〈耶誕禮物〉後定下的做法。
+她要的不只是「念出來」，而是**旁白＋各角色不同聲音、每一句配合劇情和角色心情的語氣**，角色可能有小男孩、小女孩、男人、女人、老先生、老太太。
+
+**適用：各科都可以**（國語課文、閱讀故事、社會技巧情境、繪本）。只要是有角色、有對話的文字都適用。
+其他技能需要多角色配音時，例如 `國語課文互動繪本動畫-from陳東甫老師`、`lesson-video-production`、`social-scenario-story-video`，都呼叫本技能產生音檔，再接回原技能。
+只有一個人念、不分角色的朗讀，仍照全域原則用 Google 台灣國語語音（make_voice_google.ps1），不用本技能。
+
+## 固定規則（andice）
+1. **文字以老師教材為準**：先找她的教材庫，例如小晴五上教材庫的「國語5上_115備課資源／基本備課／01_課文word檔」。課文一字不改，教材庫沒有才查教育部資料（全域原則第二十五節）。
+   不可以開「115學年授課學生資料」等學生個資資料夾。
+2. 臺灣國語口音、正體中文，讀音照教育部辭典。多音字或模型容易念錯的字，在該句加 `tts_text` 換成同音字讓它念對，畫面顯示的 `text` 不變。剩下的「下」固定念ㄒㄧㄚˋ。
+3. **角色一定要聽得出不同**（andice 糾正過：旁白與黛拉原本都是年輕女聲，聽起來像同一人）。正式生成前一定先跑 `--audition` 試音，程式會量各角色音高，太接近就換聲音。
+4. 語氣寫在每一句的 `style`，要具體，例如「委屈、快哭了、急著解釋」，不要只寫「開心」。年齡、性別這種固定特質用「選哪個聲音」決定，不要寫進 style。
+5. 金鑰只放在老師電腦的環境變數 `GEMINI_API_KEY`。agent 不可以要她貼金鑰、不可以印出或寫進檔案。
+6. 交付時給完整路徑和每個檔名。成品先給她聽，她說可以才算完成。
+
+## 流程
+1. **先問老師（一次問完）**：哪一課或哪個故事、教材來源、用途（給哪個技能用）、要不要先只做一段試聽。
+2. **寫配音稿**：複製 `templates/voice_script_template.json`。
+   - 照原文切句：旁白一句一行。對話前面的「某某說：」歸旁白，引號裡的話歸角色。
+   - 每句寫 `who`、`style`、`text`，必要時加 `tts_text`。
+   - 範例：`examples/五上L11_耶誕禮物/voice_script.json`，共 40 句、4 個角色。
+3. **把角色表給老師確認**：列出每個角色、選的聲音、聲音特色，以及幾句代表性的語氣。她確認後才生成。
+4. **試音**：`python make_voice_gemini.py 稿.json --out 輸出 --audition`。每個角色只念一句，存在「輸出/試音」。請老師聽，同時看程式有沒有出現「音高太接近」的警告。
+5. **生成**（路線 A 或 B，見下）。
+6. **檢查**：
+   - 程式會自動重做「念太長」的句子。結尾是冒號的句子，模型容易自己接著往下念，曾經念出 37 秒。
+   - agent 抽聽或看長度，再把有問題的句號用 `--only` 重做。
+7. **交付**：
+   - 課文配音_全課.wav（有 ffmpeg 時另有 .mp3）。
+   - timing.json：每句起訖秒數＋角色。給互動繪本動畫的螢光筆對時用。用兩角色模式做的是依字數估計，要準就再跑該技能的 align.py。
+
+## 路線 A：API 金鑰（建議，全自動）
+- 老師有訂 Google AI Pro（Google One Pro），每月送 10 美元 Google Cloud 額度。設定方式：
+  1. AI Studio 金鑰頁替金鑰的專案設定帳單，信用卡由老師自己填。
+  2. 到 https://me.developers.google.com/benefits 把 Google Cloud credit 套到那個帳單帳戶。
+- 付費金鑰額度大。一整課約 1,200 字，用逐句模式 40 次請求，估計不到 0.1 美元。
+- 免費金鑰一天大約只能 10 次請求。andice 12-21 試作時做到第 13 句就停了。
+- 指令：
+  - 逐句模式（對時最準，建議付費金鑰用）：`python make_voice_gemini.py 稿.json --out 輸出`
+  - 兩角色模式（請求次數少，一課約 9 次，免費金鑰用）：加 `--batch`
+  - 額度用完時程式會停下，並說明是每日上限。隔天跑同一個指令，做好的句子或段落會自動跳過。
+- 在哪台電腦跑：
+  - 雲端 agent 沒有金鑰，要用 Remote Control 在老師電腦上跑。
+  - 學校 Windows「個學乙1」的資料夾是 `G:\我的雲端硬碟\Agents\claude-classb\…`，已設好使用者環境變數，沒有 ffmpeg。
+  - Mac 要在 `~/.zshrc` 加 `export GEMINI_API_KEY=…`，再完全重開 Claude。
+- 只用 Python 標準函式庫，Windows 執行前先設 `$env:PYTHONIOENCODING='utf-8'`。
+
+## 路線 B：AI Studio 網頁逐段生成（備案）
+- 用在：還沒設帳單、API 額度用完，或老師想自己在網頁上邊聽邊調。Google AI Pro 帳號在網頁上的每日額度比免費帳號高。
+- 步驟：
+  1. `python make_voice_gemini.py 稿.json --out 輸出 --web-plan` 產生「AI Studio 網頁逐段操作單.md」。每段最多兩個角色，內容包括每段的 Speaker 設定、Voice、風格說明、逐字稿和檔名。
+  2. 有瀏覽器工具的本機 agent（或老師自己）照操作單在 https://aistudio.google.com/generate-speech 逐段操作：
+     - 選 Multi-speaker 模式，設定兩個 Speaker 與 Voice。
+     - 貼上風格說明和逐字稿，按 Run，聽一次再下載。
+     - **下載前先徵得老師同意，可以一次同意整課的下載。**
+     - 檔名改成「段01.wav…」，放進「輸出/段」資料夾。
+  3. `python make_voice_gemini.py 稿.json --out 輸出 --join-web` 接成整課，同時產生 timing.json。
+- 網頁介面的按鈕名稱可能會改。照當下畫面找相同功能，找不到就截圖問老師，不要亂按。
+
+## 聲音挑選參考（Gemini 內建 30 種，正式用前一定要試音）
+| 角色 | 先試這些 | 備註 |
+|---|---|---|
+| 旁白 | Gacrux（成熟女）、Sulafat（溫暖女）、Charon（男，說明感） | 要跟主角聲音差最多 |
+| 年輕女性、媽媽 | Leda（年輕）、Aoede、Kore（堅定） | |
+| 年輕男性、爸爸 | Achird（友善）、Orus（堅定）、Iapetus（清楚） | |
+| 小女孩 | Leda、Laomedeia（活潑） | 內建聲音都是成人聲，只能選比較年輕的。要真的童聲，就用 AI Studio 的 Voice design 描述一個童聲，或從 Extended Voice Library 挑，再試音 |
+| 小男孩 | Puck（活潑）、Fenrir（興奮） | 同上 |
+| 老太太 | Gacrux、Vindemiatrix（溫柔） | 可在 style 加「說話慢一點、帶一點氣音」 |
+| 老先生 | Algenib（沙啞）、Rasalgethi | |
+
+- 一個故事裡，同性別、同年齡層的角色要選不同聲音，試音時聽得出差別。
+- 角色超過兩個沒關係。程式逐句換聲音，兩角色模式則會自動分段，每段最多兩個角色。
+
+## 檔案
+- `tools/make_voice_gemini.py`：試音、逐句模式、兩角色模式、網頁操作單、網頁檔接成整課。
+- `templates/voice_script_template.json`：配音稿範本。
+- `examples/五上L11_耶誕禮物/voice_script.json`：五上第十一課〈耶誕禮物〉，有旁白、黛拉、吉姆、蘇菲夫人四個角色。
+
+## 已知限制
+- 官方沒有寫明 Gemini 有沒有臺灣腔。andice 聽過試作後的評語是「很接近台灣國語」，換課或換聲音後仍要聽過才算數。
+- 免費額度在 2026-11 調降過，可能再變。以 AI Studio 額度頁為準。
+- openai.fm 不建議用：只能一段一段手動做，聲音以英文為主，背後的模型 2027-01-06 停用。
+- 這些替代方案也都不建議（12-21 查過）：
+  - ElevenLabs：情緒最強，但免費額度一個月大約只夠做一課。
+  - MiniMax：大陸腔。
+  - TTSMaker 等工具：沒有小孩和老人的聲音，也不能調語氣。
+
+---
+
+### 94. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -10953,7 +11056,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 94. context-compact
+### 95. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -11009,7 +11112,7 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 95. family-pet-sticker-generator-OPENCODE版-v1
+### 96. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -11177,7 +11280,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 96. chengyu-four-panel-comic
+### 97. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -11298,7 +11401,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 97. exam-board-html
+### 98. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -11372,7 +11475,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 98. zhuyin-hanzi-tracing-pdf
+### 99. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -11438,7 +11541,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 99. 國小國語期中期末複習學習單生成技能
+### 100. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -11517,7 +11620,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 100. 國小國語期中期末試卷命題技能
+### 101. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -11716,7 +11819,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 101. 國小國語生字語詞習寫單技能
+### 102. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -11781,7 +11884,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 102. chinese-word-card-data
+### 103. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -11852,7 +11955,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 103. cross-device-worklog
+### 104. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -11909,7 +12012,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 104. idiom-layered-teaching-presentation
+### 105. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -11997,7 +12100,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 105. kahoot-quiz-creator
+### 106. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -12052,7 +12155,7 @@ metadata:
 
 ---
 
-### 106. kahoot-cli
+### 107. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -12137,7 +12240,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 107. shutdown-sync
+### 108. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -12170,7 +12273,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 108. startup-sync
+### 109. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 

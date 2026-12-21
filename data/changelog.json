@@ -3,6 +3,15 @@
     {
       "date": "2026-12-21",
       "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "lesson-multirole-voice-gemini"
+      ],
+      "summary": "新增課文故事多角色情緒配音（Gemini 語音，各科通用）：多角色不同聲音、逐句語氣、試音音高檢查；API 金鑰（Google AI Pro 雲端額度）與 AI Studio 網頁兩種路線。"
+    },
+    {
+      "date": "2026-12-21",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "guoyu-idiom-live-action-video"

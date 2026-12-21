@@ -4094,7 +4094,53 @@
    "notes": "以陳東甫老師請 Muse 反生的「野心勃勃」成語教學影片提示詞為骨架（原文保留），補可換成語範本、A/B/C 路線與組片腳本；教學文字對照教育部成語典、正體字、台灣場景（新臺幣）、每次換人物。 2026-12-21：依全域原則第二十五節，教學文字先照老師教材庫、沒有才依教育部；不可有簡體字或人民幣、中國國旗等中國大陸圖騰。",
    "status": "啟用",
    "updated": "2026-12-21"
+  },
+  {
+   "id": "lesson-multirole-voice-gemini",
+   "zh": "課文故事多角色情緒配音（Gemini語音，各科通用）",
+   "en": "lesson-multirole-voice-gemini",
+   "category": "圖片生成",
+   "functions": [
+    "旁白＋多角色（小孩、大人、老人，男女）不同聲音",
+    "每句依情境與角色心情寫語氣",
+    "試音量音高，角色太像會警告",
+    "API 自動生成整課 wav／mp3＋每句時間表",
+    "AI Studio 網頁逐段操作單（備案）"
+   ],
+   "scenarios": [
+    "課文朗讀",
+    "故事配音",
+    "互動繪本動畫",
+    "社會技巧情境影片"
+   ],
+   "purpose": "把課文、故事做成有旁白和不同角色聲音、語氣跟著劇情走的配音檔，給動畫、影片、點讀網頁使用。",
+   "when": "要多角色、有情緒的課文或故事配音時；文字照老師教材庫一字不改，先給老師確認角色表與試音，再生成。路線 A 用 Google AI Pro 每月雲端額度＋API 金鑰全自動；路線 B 在 AI Studio 網頁逐段生成。只有一人念的朗讀仍用 Google 台灣國語語音。",
+   "effect": "課文配音_全課.wav／mp3、timing.json（每句起訖秒數與角色）、每句或每段音檔。",
+   "audience": "國小教師製作教材使用；成品給學生聽",
+   "triggers": [
+    "課文配音",
+    "多角色配音",
+    "有情緒的朗讀",
+    "角色語音",
+    "Gemini 語音"
+   ],
+   "agents": [
+    {
+     "agent": "shared",
+     "name": "lesson-multirole-voice-gemini",
+     "status": "啟用"
+    }
+   ],
+   "related": [
+    "lesson-video-production",
+    "social-scenario-story-video",
+    "illustrated-story-animation",
+    "zhuyin-vertical-text"
+   ],
+   "notes": "2026-12-21 試作五上第十一課〈耶誕禮物〉（旁白、黛拉、吉姆、蘇菲夫人）：口音接近台灣國語、情緒聽得出來；原本旁白與黛拉聲音太像，已改選聲音並加試音音高檢查。免費金鑰一天約 10 次請求。",
+   "status": "啟用",
+   "updated": "2026-12-21"
   }
  ],
- "savedAt": "2026-12-21T09:45:00.000Z"
+ "savedAt": "2026-12-21T11:10:00.000Z"
 }
