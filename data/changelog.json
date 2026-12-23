@@ -3,6 +3,15 @@
     {
       "date": "2026-12-23",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "mic-communication-game"
+      ],
+      "summary": "依使用者要求，中文名稱改為「溝通訓練-麥克風溝通訓練遊戲」。"
+    },
+    {
+      "date": "2026-12-23",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "mic-communication-game"
