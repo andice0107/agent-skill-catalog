@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：0c1ca5159b1be327d7fe62990333b0f25ee5809e
-- 產生時間：2026-12-23 14:31
+- 來源版本：362b6b5b97202252fb0d4d031bec91f6546bf6bf
+- 產生時間：2026-12-23 14:39
 - 目錄技能數：101 筆
 - 全文收錄：111 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -113,7 +113,7 @@
 | 98 | 國語成語語詞真人情境教學影片（以Muse為主，from陳東甫老師） | 成語教學 | shared、muse | guoyu-idiom-live-action-video |
 | 99 | 課文故事多角色情緒配音（Gemini語音，各科通用） | 圖片生成 | shared | lesson-multirole-voice-gemini |
 | 100 | 國語課文互動繪本動畫（螢光筆念讀，from陳東甫老師） | 簡報製作 | shared | guoyu-readalong-comic-animation |
-| 101 | 麥克風溝通訓練遊戲 | 特教：社會技巧、溝通訓練與 IEP | shared | mic-communication-game |
+| 101 | 溝通訓練-麥克風溝通訓練遊戲 | 特教：社會技巧、溝通訓練與 IEP | shared | mic-communication-game |
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
@@ -288,7 +288,7 @@
 | 國語成語語詞真人情境教學影片（以Muse為主，from陳東甫老師） | 成語教學 | PowerShell、Python、本機檔案 |  |
 | 課文故事多角色情緒配音（Gemini語音，各科通用） | 圖片生成 | PowerShell、Python、本機檔案 |  |
 | 國語課文互動繪本動畫（螢光筆念讀，from陳東甫老師） | 簡報製作 | Python、Node、本機檔案 |  |
-| 麥克風溝通訓練遊戲 | 特教：社會技巧、溝通訓練與 IEP | Python、Node、本機檔案 |  |
+| 溝通訓練-麥克風溝通訓練遊戲 | 特教：社會技巧、溝通訓練與 IEP | Python、Node、本機檔案 |  |
 
 ---
 
@@ -3922,10 +3922,10 @@ const r = await page.$$eval('.cell,.page', xs => xs
 
 ---
 name: mic-communication-game
-description: 用麥克風玩的溝通訓練遊戲網頁，老師可指定只做哪幾關，共八關可選：音量、輪流對話、問清楚、情緒語氣、語速、語暢、先叫名字再說、聽步驟說一次。老師要做麥克風說話遊戲、換題目重出、或想加新題型時使用；每次出題前先依溝通訓練學習重點提出新玩法構想，讓老師選要不要加。
+description: 【溝通訓練-麥克風溝通訓練遊戲】用麥克風玩的溝通訓練遊戲網頁，老師可指定只做哪幾關，共八關可選：音量、輪流對話、問清楚、情緒語氣、語速、語暢、先叫名字再說、聽步驟說一次。老師要做麥克風說話遊戲、換題目重出、或想加新題型時使用；每次出題前先依溝通訓練學習重點提出新玩法構想，讓老師選要不要加。
 ---
 
-# 麥克風溝通訓練遊戲（通用版，Claude／Codex／其他 agent 都能用）
+# 溝通訓練-麥克風溝通訓練遊戲（通用版，Claude／Codex／其他 agent 都能用）
 
 使用者是國小資源班老師（非技術背景），一律用繁體中文、白話回覆。老師給主題，agent 交回**一個 HTML 檔**：玩法和畫面不變，題目、注音、聲音全部換新。
 
@@ -3933,7 +3933,7 @@ description: 用麥克風玩的溝通訓練遊戲網頁，老師可指定只做�
 
 ## 觸發詞
 
-「麥克風遊戲」「麥克風說話遊戲」「溝通訓練麥克風」「幫麥克風遊戲換題目」「麥克風遊戲重出」「加語速關／語暢關」。只要題組文字、不用麥克風網頁時，改用 `special-education-communication-training-interactive-generator`；要一整堂課的課程網頁，用 `communication-training-unit-lesson-page`。
+「溝通訓練-麥克風溝通訓練遊戲」「麥克風溝通訓練遊戲」「麥克風遊戲」「麥克風說話遊戲」「溝通訓練麥克風」「幫麥克風遊戲換題目」「麥克風遊戲重出」「加語速關／語暢關」。只要題組文字、不用麥克風網頁時，改用 `special-education-communication-training-interactive-generator`；要一整堂課的課程網頁，用 `communication-training-unit-lesson-page`。
 
 ## 流程（照順序，不可跳過第 2 步和第 4 步）
 
