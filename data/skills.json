@@ -4230,7 +4230,7 @@
     },
     {
       "id": "mic-communication-game",
-      "zh": "麥克風溝通訓練遊戲",
+      "zh": "溝通訓練-麥克風溝通訓練遊戲",
       "en": "mic-communication-game",
       "category": "特教：社會技巧、溝通訓練與 IEP",
       "functions": [
@@ -4252,6 +4252,7 @@
       "effect": "單檔 HTML 遊戲、題庫檔、注音核對表。",
       "audience": "國小中高年級特殊需求學生（資源班）；教師上課使用",
       "triggers": [
+        "麥克風溝通訓練遊戲",
         "麥克風遊戲",
         "麥克風說話遊戲",
         "幫麥克風遊戲換題目",
