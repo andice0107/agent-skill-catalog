@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-23",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "mic-communication-game"
+      ],
+      "summary": "新增麥克風溝通訓練遊戲：八關，換題庫就能重出，出題前先提新玩法構想給老師選。"
+    },
+    {
       "date": "2026-12-21",
       "agent": "claude-cloud",
       "action": "更新",
