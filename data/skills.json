@@ -1024,9 +1024,48 @@
         }
       ],
       "notes": "牽涉學生個資，產出與資料不上 GitHub。",
-      "related": [],
+      "related": [
+        "iep-meeting-record"
+      ],
       "status": "啟用",
-      "updated": "2026-11-10"
+      "updated": "2026-12-23"
+    },
+    {
+      "id": "iep-meeting-record",
+      "zh": "IEP 會議記錄",
+      "en": "iep-meeting-record",
+      "category": "特教：社會技巧、溝通訓練與 IEP",
+      "functions": [
+        "Word 文件",
+        "會議記錄"
+      ],
+      "scenarios": [
+        "IEP 會議",
+        "校務文件"
+      ],
+      "purpose": "為資源班學生擬定 IEP 會議記錄：核對前次決議、學期目標與本學期紀錄，依固定版面寫出現況、支持策略、行為介入與轉銜的決議。",
+      "when": "一學年三次 IEP 會議前後：上學期期初擬定、上學期期末檢討、下學期期末檢討（六年級含轉銜國中）。",
+      "effect": "可編輯的 Word 會議記錄草稿與會後定稿，附資料來源對照與待確認清單。",
+      "audience": "特教教師；IEP 會議成員",
+      "triggers": [
+        "IEP 會議記錄",
+        "期初會議",
+        "期末會議",
+        "擬會議決議"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "iep-meeting-record",
+          "status": "啟用"
+        }
+      ],
+      "notes": "由老師的《IEP會議記錄擬定原則》改成技能。牽涉學生個資，產出與資料不上 GitHub。",
+      "related": [
+        "generate-iep"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-23"
     },
     {
       "id": "teacher-ppt-zh-tw",

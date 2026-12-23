@@ -14,6 +14,16 @@
       "agent": "claude-cloud",
       "action": "新增",
       "skills": [
+        "iep-meeting-record",
+        "generate-iep"
+      ],
+      "summary": "新增 IEP 會議記錄技能：期初擬定、上下學期期末檢討共三次會議，附空白樣版與檢查；IEP 生成加上互相指引。兩者都寫明：下學期目標由上學期目標延伸，行為契約依社會技巧目標設計並納入家長期待。"
+    },
+    {
+      "date": "2026-12-23",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
         "mic-communication-game"
       ],
       "summary": "新增麥克風溝通訓練遊戲：八關，換題庫就能重出，出題前先提新玩法構想給老師選。"
