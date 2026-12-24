@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-25",
+      "agent": "claude-setup-msi",
+      "action": "更新",
+      "skills": [
+        "whiteboard-material-common"
+      ],
+      "summary": "共用畫板教材生成通則補入簡報專案不重複原則與版型庫；重產技能全文檔。"
+    },
+    {
       "date": "2026-12-24",
       "agent": "claude-cloud",
       "action": "新增",
