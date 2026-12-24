@@ -2,7 +2,7 @@
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
 - 來源版本：4f34ec0e0d5073f943ebec74eab26fdba61e2a3c
-- 產生時間：2026-12-24 20:15
+- 產生時間：2026-12-24 20:19
 - 目錄技能數：104 筆
 - 全文收錄：114 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
@@ -22,7 +22,7 @@
 | 7 | 國語語詞卡資料檔 | 國語生字與語詞學習單 | shared、gemini | chinese-word-card-data |
 | 8 | 國語生字形近字多音字教材整理 | 國語生字與語詞學習單 | shared | hanzi-similar-polyphone-material |
 | 9 | 國字注音描寫字 PDF（一年級寫「注音」描寫字） | 國語生字與語詞學習單 | shared、claude-cloud、gemini | zhuyin-hanzi-tracing-pdf |
-| 10 | guoyu-review-worksheet | 考試與題庫 | shared、claude-cloud | guoyu-review-worksheet |
+| 10 | 國語期中、期末複習學習單 | 考試與題庫 | shared、claude-cloud | guoyu-review-worksheet |
 | 11 | 國小國語期中期末試卷命題 | 考試與題庫 | claude-cloud | guoyu-exam-paper |
 | 12 | 考試資訊看板網頁 | 考試與題庫 | shared、claude-cloud | exam-board-html |
 | 13 | 書商題庫分析與轉換 | 考試與題庫 | shared、codex-local | publisher-question-bank-converter |
@@ -211,7 +211,7 @@
 | 填入正確的語詞學習單 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 填入正確的成語學習單 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 國語生字形近字多音字教材整理 | 國語生字與語詞學習單 | PowerShell、Python、本機檔案 |  |
-| guoyu-review-worksheet | 考試與題庫 | Python、本機檔案 |  |
+| 國語期中、期末複習學習單 | 考試與題庫 | Python、本機檔案 |  |
 | 國小國語期中期末試卷命題 | 考試與題庫 | （無共用庫檔案，見缺口清單） |  |
 | 考試資訊看板網頁 | 考試與題庫 | Node、本機檔案 |  |
 | 書商題庫分析與轉換 | 考試與題庫 | 本機檔案 |  |

@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "guoyu-review-worksheet"
+      ],
+      "summary": "目錄顯示名稱由英文改為中文「國語期中、期末複習學習單」，技能內容不變。"
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "family-pet-sticker-generator-pro-v2",
         "line-sticker-creator-publisher"
       ],
