@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能補上家庭角色的身形規則與只改一位角色的做法，去背更乾淨；重產技能全文檔。"
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能補上七位家庭角色大合照寫法，修正白邊小洞；重產技能全文檔。"
     },
     {
