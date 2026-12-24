@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-25",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "生成並上架 LINE 貼圖技能加入第六種「原創家庭貼圖風格」；重產技能全文檔。"
+    },
+    {
+      "date": "2026-12-25",
       "agent": "claude-setup-msi",
       "action": "新增",
       "skills": [
