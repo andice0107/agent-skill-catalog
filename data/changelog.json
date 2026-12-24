@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能補上家庭角色臉部年齡感的寫法。"
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能補上家庭角色的體型與身高規則，身高微調改用影像編輯。"
     },
     {
