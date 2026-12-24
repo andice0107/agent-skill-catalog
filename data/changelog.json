@@ -3,6 +3,15 @@
     {
       "date": "2026-12-24",
       "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "新增生成並上架 LINE 貼圖（組合技）：選五種風格之一，套用到指定人物，做成整組貼圖並帶到上架；家庭貼圖技能不變。"
+    },
+    {
+      "date": "2026-12-24",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "family-pet-sticker-generator-pro-v2",

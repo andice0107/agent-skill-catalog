@@ -4322,6 +4322,50 @@
       "notes": "2026-12-23 建立，2026-12-24 擴充為十二關。說的內容由老師判斷。第 12 關玩法參考雄網站（顏國雄老師 HTML5 FUN）。新關卡只用模擬麥克風測過，待老師上課試用。需要有終端機的 agent 才能產生網頁。",
       "status": "啟用",
       "updated": "2026-12-24"
+    },
+    {
+      "id": "line-sticker-creator-publisher",
+      "zh": "生成並上架 LINE 貼圖（組合技）",
+      "en": "line-sticker-creator-publisher",
+      "category": "貼圖與生活",
+      "functions": [
+        "圖片／漫畫生成",
+        "貼圖",
+        "五種風格任選：手繪繪本、Q 版粗框、吉祥物、像素、活力貼紙",
+        "自動去背、疊繁體中文字",
+        "檢查 LINE 規格並打包 ZIP",
+        "帶著一步一步送審上架"
+      ],
+      "scenarios": [
+        "家庭生活",
+        "班級經營"
+      ],
+      "purpose": "選一種風格，套用到指定的人物角色，做成一整組可以上架的 LINE 貼圖。",
+      "when": "要把貼圖上架到 LINE，或想把家庭貼圖的人物換成別種畫風時。只要單張聊天用的家庭貼圖，請用家庭與寵物貼圖生成器。",
+      "effect": "整組透明背景貼圖、主圖、標籤圖、上架 ZIP、預覽圖與上架填寫內容。",
+      "audience": "使用者本人、家人或班級",
+      "triggers": [
+        "LINE 貼圖",
+        "做 LINE 貼圖",
+        "上架貼圖",
+        "把家庭貼圖做成 LINE 貼圖",
+        "用某風格做貼圖"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "line-sticker-creator-publisher",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "family-pet-sticker-generator-pro-v2",
+        "original-theme-sticker-designer",
+        "web-image-gen"
+      ],
+      "notes": "2026-12-24 建立。人物一定由使用者指定；家庭貼圖技能維持原樣，只引用不修改。送審與開賣前都會先問。打包需要有終端機的 agent。尚未用家庭人物實跑，也尚未實際送審。",
+      "status": "啟用",
+      "updated": "2026-12-24"
     }
   ]
 }
