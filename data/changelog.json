@@ -5,6 +5,16 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "family-pet-sticker-generator-pro-v2",
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "家庭貼圖與 LINE 貼圖技能：改以使用者確認過的全家福標準圖作為第一參考圖。"
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "line-sticker-creator-publisher"
       ],
       "summary": "LINE 貼圖技能更正家庭角色眼睛與頭部比例的寫法。"
