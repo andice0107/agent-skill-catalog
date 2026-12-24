@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "agents": {
     "shared": {
       "label": "共用庫（Codex／OpenCode）",
@@ -1315,14 +1315,15 @@
           "agent": "opencode",
           "name": "family-pet-sticker-generator-opencode（OpenCode 專用版 v1）",
           "status": "啟用",
-          "note": "執行方式不同：agent 全程代做生圖（Gemini 3.1 Flash、1:1、皮克斯風格、每次重掛參考圖並勾選優先使用）；圖上文字走無字底圖＋Pillow 疊字，字型取自使用者本機字型池並依情緒換字（缺字檢查→候選對照表→視覺模型排序→agent 定稿）；交付前依 agents/opencode/視覺驗收原則.md 跑 L1 程式檢查＋L2 免費視覺模型交叉驗收。角色與隱私規則與共享版相同。"
+          "note": "執行方式不同：agent 全程代做生圖（Gemini 3.1 Flash、1:1、皮克斯風格、每次重掛參考圖並勾選優先使用）；圖上文字走無字底圖＋Pillow 疊字，字型取自使用者本機字型池並依情緒換字（缺字檢查→候選對照表→視覺模型排序→agent 定稿）；交付前依 agents/opencode/視覺驗收原則.md 跑 L1 程式檢查＋L2 免費視覺模型交叉驗收。角色與隱私規則與共享版相同。 2026-12-24：生成前強制閘門與共享版一致，重生一次只改一處，真動作 GIF 必須走影片模型。"
         }
       ],
       "related": [
         "original-theme-sticker-designer"
       ],
       "status": "啟用",
-      "updated": "2026-11-12"
+      "updated": "2026-12-24",
+      "notes": "2026-12-24：加入「生成前強制閘門」六關（參考圖縮圖數量、優先使用勾選、12 秒回讀、輔助圖目視檢查、GIF 類型與額度、視覺驗收探活），一律無字底圖再疊字，並統一角色設定。"
     },
     {
       "id": "original-theme-sticker-designer",
@@ -1714,8 +1715,8 @@
         "yaml-image-deck"
       ],
       "status": "啟用",
-      "updated": "2026-12-17",
-      "notes": "2026-12-17：驗收項新增「動作與方向和文字敘述一致」（codex-worklogs PR 421）。 2026-12-17：驗收再補動作空間關係（誰在誰前面、力往哪）、人體姿勢自然、重畫單格要帶第一格當場景參考（codex-worklogs PR 422）。"
+      "updated": "2026-12-24",
+      "notes": "2026-12-17：驗收項新增「動作與方向和文字敘述一致」（codex-worklogs PR 421）。 2026-12-17：驗收再補動作空間關係（誰在誰前面、力往哪）、人體姿勢自然、重畫單格要帶第一格當場景參考（codex-worklogs PR 422）。 2026-12-24：新增「生成前強制閘門」，gemini_batch.py 會檢查參考圖縮圖數量、勾選與瀏覽器讀檔，不過關不按生成。"
     },
     {
       "id": "colab-video-gen",

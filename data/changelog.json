@@ -5,6 +5,16 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "family-pet-sticker-generator-pro-v2",
+        "web-image-gen"
+      ],
+      "summary": "加入生成前強制閘門：參考圖沒真的送進網頁、設定不符時不可按生成；統一貼圖角色設定與無字底圖做法。"
+    },
+    {
+      "date": "2026-12-24",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "mic-communication-game"
       ],
       "summary": "問清楚關卡加上答案音量調整，被蓋住的那一段可以調大聲。"
