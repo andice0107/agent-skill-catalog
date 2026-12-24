@@ -1500,6 +1500,47 @@
       "updated": "2026-11-16"
     },
     {
+      "id": "two-ends-sync",
+      "zh": "兩端同步",
+      "en": "two-ends-sync",
+      "category": "工作流程與電腦維護",
+      "functions": [
+        "日誌同步",
+        "兩端比對"
+      ],
+      "scenarios": [
+        "兩端同步",
+        "換電腦"
+      ],
+      "purpose": "把 GitHub 與使用者私人帳號 Google Drive 的所有技能、原則、規範、資源、日誌逐檔比對，更新到最新。",
+      "when": "說「同步兩端」「兩端一致」「檢查兩端」時；只整理當日工作用收工同步，只接續工作用開工同步。",
+      "effect": "兩端內容一致；列出未合併的 PR、GitHub 漏收的內容與需要使用者決定的項目。附自動比對程式，更新前先備份，不刪除檔案。",
+      "audience": "所有 agent；使用者",
+      "triggers": [
+        "同步兩端",
+        "同步兩端內容",
+        "兩端同步",
+        "兩端一致",
+        "兩端比對",
+        "檢查兩端"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "two-ends-sync",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "shutdown-sync",
+        "startup-sync",
+        "skill-catalog-update"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-25",
+      "notes": "Drive 一律依使用者私人帳號尋找，不寫死磁碟代號；找不到就停下來。Windows 已實測，Mac 尚未實機測試（codex-worklogs PR 465）。"
+    },
+    {
       "id": "wrap-up",
       "zh": "封存交接摘要",
       "en": "wrap-up",

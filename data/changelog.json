@@ -3,6 +3,15 @@
     {
       "date": "2026-12-25",
       "agent": "claude-setup-msi",
+      "action": "新增",
+      "skills": [
+        "two-ends-sync"
+      ],
+      "summary": "新增兩端同步技能：比對並更新 GitHub 與私人帳號 Google Drive 的技能、原則、規範、資源、日誌；重產技能全文檔。"
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "claude-setup-msi",
       "action": "更新",
       "skills": [
         "whiteboard-material-common"
