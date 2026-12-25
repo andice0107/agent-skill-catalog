@@ -3,6 +3,15 @@
     {
       "date": "2026-12-25",
       "agent": "claude-cloud",
+      "action": "新增版本",
+      "skills": [
+        "shared-travel-calendar-sync"
+      ],
+      "summary": "旅遊行程日曆同步：原本只有 Gemini 版，新增完整的共用版，並補充用途與產出說明。"
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "guoyu-review-worksheet"
