@@ -1371,15 +1371,20 @@
         "家庭生活",
         "旅遊規劃"
       ],
-      "purpose": "解析旅遊行程表、住宿與費用備忘，排進指定的共用 Google 日曆。",
+      "purpose": "把旅遊行程的文字、截圖或照片，整理成每天的景點、三餐、住宿與費用備忘，排進指定的共用 Google 日曆。",
       "when": "有旅遊行程要排進家人共用日曆時。",
-      "effect": "Google 日曆上的行程事件。",
+      "effect": "指定的共用日曆上，每天一則全天活動；沒提供的餐食標「自理」，不虛構內容。",
       "audience": "家人",
       "triggers": [
         "行程排進日曆",
         "旅遊日曆"
       ],
       "agents": [
+        {
+          "agent": "shared",
+          "name": "shared-travel-calendar-sync",
+          "status": "啟用"
+        },
         {
           "agent": "gemini",
           "name": "shared-travel-calendar-sync",
@@ -1388,7 +1393,7 @@
       ],
       "related": [],
       "status": "啟用",
-      "updated": "2026-11-10"
+      "updated": "2026-12-25"
     },
     {
       "id": "match-my-writing-style",
