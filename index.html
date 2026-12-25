@@ -78,6 +78,7 @@ button,select{font:inherit;color:inherit}
 .sec h3.sub-h span,.sec>summary span{color:var(--muted);font-weight:normal;font-size:.95rem}
 .star{border:0;background:none;cursor:pointer;font-size:1.35rem;line-height:1;color:var(--muted);padding:2px 4px}
 .star[aria-pressed="true"]{color:#d99000}
+.card-en{color:var(--muted);font-size:.95rem;overflow-wrap:anywhere;margin-top:2px}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 mark{background:#ffe48a;color:#1f2328;border-radius:3px}
 .rows{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
@@ -347,7 +348,7 @@ import { indexSkill, makeSearch } from "./lib/search.mjs";
 
   function card(s){
     return `<article class="card" data-skill="${esc(s.id)}" tabindex="0">
-      <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><h3>${hi(s.zh)}</h3><span style="flex:none">${s.status === "啟用" ? "" : badge(s.status)}${star(s)}</span></div>
+      <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><div style="min-width:0"><h3>${hi(s.zh)}</h3>${s.en ? `<div class="card-en" lang="en">${hi(s.en)}</div>` : ""}</div><span style="flex:none">${s.status === "啟用" ? "" : badge(s.status)}${star(s)}</span></div>
       <p class="clamp">${hi(s.purpose)}</p>
       <p class="muted clamp"><b>什麼時候用：</b>${hi(s.when)}</p>
       <div style="margin-top:auto">${tagChips(s, ["topic","form"])}</div>
