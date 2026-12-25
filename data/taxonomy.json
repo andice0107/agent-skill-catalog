@@ -1196,6 +1196,52 @@
    "topic": [
     "成語"
    ]
+  },
+  "environment-storage-accounting": {
+   "topic": [
+    "電腦更新與清理"
+   ],
+   "form": [
+    "流程與設定"
+   ],
+   "timing": [
+    "電腦與技能維護"
+   ]
+  },
+  "reference-anchored-visual-generation": {
+   "topic": [
+    "生圖與插圖",
+    "影片與動畫製作"
+   ],
+   "form": [
+    "漫畫與圖卡",
+    "動畫與影片"
+   ],
+   "timing": [
+    "備課與整理教材"
+   ]
+  },
+  "shopping-source-provenance": {
+   "topic": [
+    "信件與文書"
+   ],
+   "form": [
+    "教材與文件"
+   ],
+   "timing": [
+    "家庭與生活"
+   ]
+  },
+  "vocal-removal-accompaniment": {
+   "topic": [
+    "配音"
+   ],
+   "form": [
+    "語音"
+   ],
+   "timing": [
+    "備課與整理教材"
+   ]
   }
  },
  "synonyms": [
