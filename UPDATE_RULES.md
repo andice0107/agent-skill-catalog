@@ -32,8 +32,9 @@
    - 新條目必填：`id`（小寫英數與連字號）、`zh`、`en`、`category`（要在 `categories` 清單內）、`functions`、`scenarios`、`purpose`、`when`、`effect`、`audience`、`triggers`、`agents`、`status`、`updated`。
    - 沒有中文名稱的技能補中文名稱；沒有英文名稱的補建議英文名，並加 `"enNote": "原無英文名，此為建議英文名"`。
    - `agents` 代號：`shared`（共用庫 Codex／OpenCode）、`claude-cloud`、`claude-local`、`gemini`、`codex-local`。新增 agent 或分類時，同時改最上方的 `agents` 或 `categories`。
+   - 標籤（主題、成品、使用時機、特色）不寫在條目裡，網站會依 `data/taxonomy.json` 自動判斷，見第五節。
 3. 在 `data/changelog.json` 加一筆：`date`、`agent`（識別名）、`action`（新增／更新／暫停／恢復／移除／新增版本）、`skills`（技能 id）、`summary`（一句話）。
-4. 執行 `node scripts/validate.mjs`，必須通過。有 clone 共用庫（預設與本 repo 同層的 `../codex-worklogs`，或用參數／環境變數 `CODEX_WORKLOGS` 指定）時，再執行 `node scripts/check_sync.mjs`，確認共用庫的技能都已登錄；有缺漏就一併補登。只收「技能」，`tools/`、`backups/` 底下的工具與備份不算。
+4. 執行 `node scripts/validate.mjs`，必須通過；出現「判斷不出標籤」的提醒時，同一輪補好。有 clone 共用庫（預設與本 repo 同層的 `../codex-worklogs`，或用參數／環境變數 `CODEX_WORKLOGS` 指定）時，再執行 `node scripts/check_sync.mjs`，確認共用庫的技能都已登錄；有缺漏就一併補登。只收「技能」，`tools/`、`backups/` 底下的工具與備份不算。
 5. 開分支 `update/<agent識別名>/<YYYYMMDD>-<簡述>`，提交並開 PR。
 6. 向使用者回報改了哪些技能與 PR 連結，請使用者合併；使用者在對話中同意後，agent 才可以代為合併。
 7. 合併後 GitHub Pages 約 1～2 分鐘更新。
@@ -58,7 +59,18 @@
 - **不含**：`scripts/`、素材檔、教材原檔、學生資料。
 - **網址**：只能提供 raw 連結 `https://raw.githubusercontent.com/andice0107/agent-skill-catalog/main/data/skills-full.md`；GitHub Pages 不服務 `.md`（會 404）。
 
-## 五、注意事項
+## 五、標籤與排序 `data/taxonomy.json`
+
+網站的分區、篩選、排序與搜尋同義詞都由這份檔案決定，新增或改版技能時**通常不用動它**。
+
+- **自動判斷**：技能的名稱、觸發詞、功能等欄位出現某個標籤的關鍵字（`kw`），就會貼上該標籤。分數最高的主題是「主要主題」，決定它排在哪一區。
+- **固定排序**：領域 → 主題 → 成品 → 名稱筆畫；領域、主題、成品的先後就是檔案裡的先後。
+- **判斷錯了**：在 `overrides` 用技能 id 指定正確標籤，第一個是主要標籤。
+- **現有標籤都不適合**：才在 `facets` 新增標籤；至少會有兩個技能用到再加，避免標籤越來越碎。標籤的 `id` 定了就不要改，要改顯示名稱只改 `name`。
+- **搜尋不到**：使用者慣用的說法和技能寫法不同時，加進 `synonyms`。
+- 使用者在網站上自己調的標籤與常用星號存在 `data/my-version.json`（`tags`、`taxo`、`pins`），優先於本檔，agent 不可改。
+
+## 六、注意事項
 
 - 這是公開網站：不寫學生姓名、家人姓名、學校名稱、帳密、Token、Google Drive 連結或檔案 ID、私人照片位置。
 - 不刪除條目或更新紀錄；移除技能用「已移除」狀態。

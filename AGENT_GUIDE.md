@@ -7,8 +7,8 @@
 
 - 網站：https://andice0107.github.io/agent-skill-catalog/
 - 原始碼：https://github.com/andice0107/agent-skill-catalog（公開）
-- 目前收錄約 50 個技能，每個技能有中英文名稱、分類、功能、使用情境、用途、使用時機、產出、對象、觸發詞，以及各 agent 的版本與狀態（啟用／暫停／已移除／待確認）。
-- 網頁可搜尋，也能依分類、功能、情境、對象、agent、狀態篩選；另有「我想要…」快速查找、Agent 對照表、中英名稱對照、更新紀錄。
+- 目前收錄 100 多個技能，每個技能有中英文名稱、分類、功能、使用情境、用途、使用時機、產出、對象、觸發詞，以及各 agent 的版本與狀態（啟用／暫停／已移除／待確認）。
+- 網頁預設依「領域 → 主題 → 成品 → 名稱筆畫」分區排列；可用口語搜尋，也能點選主題、成品、使用時機、特色、分類、agent、狀態篩選（可多選）；另有「我想要…」快速查找、★ 常用、Agent 對照表、中英名稱對照、更新紀錄。
 
 ## 二、agent 怎麼讀（不必開網頁）
 
@@ -20,6 +20,7 @@
 | 最近誰改了什麼 | https://raw.githubusercontent.com/andice0107/agent-skill-catalog/main/data/changelog.json |
 | 使用者自己改過的版本 | `data/my-version.json`（同一個 repo；**只讀，不要改**） |
 | 完整技能內容（各技能的 SKILL.md 全文） | `data/skills-full.md`（raw 連結：`https://raw.githubusercontent.com/andice0107/agent-skill-catalog/main/data/skills-full.md`） |
+| 標籤規則（主題、成品、使用時機、特色怎麼自動判斷、怎麼排序） | `data/taxonomy.json`（同一個 repo） |
 | 更新規則 | `UPDATE_RULES.md`（同一個 repo） |
 
 `skills.json` 結構：最上方 `agents`（各 agent 代號與位置）、`categories`（分類清單）、`skills`（技能陣列）。技能欄位：`id`、`zh`、`en`、`category`、`functions`、`scenarios`、`purpose`、`when`、`effect`、`audience`、`triggers`、`agents`、`related`、`status`、`updated`。
@@ -35,7 +36,7 @@ agent 代號：`shared`（共用庫 Codex／OpenCode）、`opencode`、`claude-c
 1. **先啟動共用技能 `skill-catalog-update`**（共用庫 `skills/skill-catalog-update/SKILL.md`），未啟動不可編輯目錄；與規則衝突時以技能為準。
 2. 先讀最新的 `data/my-version.json`，保護使用者自己改過的內容；非改不可要先說明並取得使用者確認。
 3. 只改 `data/skills.json` 與 `data/changelog.json` 中要變動的條目，不動別的 agent 的版本列；不刪除條目，移除用狀態「已移除」。
-4. 執行 `node scripts/validate.mjs` 必須通過。
+4. 執行 `node scripts/validate.mjs` 必須通過。新技能會自動貼標籤、排進對應的區；若提醒「判斷不出標籤」或分錯區，依 `UPDATE_RULES.md` 第五節修正 `data/taxonomy.json`。
 5. 開分支 `update/<agent識別名>/<YYYYMMDD>-<簡述>`、開 PR，向使用者回報並請使用者合併；使用者在對話中同意後才可代為合併。
 6. 修改 `index.html`、`scripts/`、`.github/` 或規則本身，要先跟使用者討論。
 7. 沒有 GitHub 寫入權限的 agent（例如 Gemini）：把變動寫進 Google Drive「Agent技能總覽目錄」資料夾的 `待更新清單.md`，並告訴使用者。
