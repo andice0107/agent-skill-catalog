@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：a26ae8abcc3bdad673a5cbe976005dbf2c923ca2
-- 產生時間：2026-12-25 16:11
+- 來源版本：1fa4d42f8ddba2087f58f2e63053a082113346cf
+- 產生時間：2026-12-25 16:12
 - 目錄技能數：108 筆
 - 全文收錄：120 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱、帳號路徑與校名已遮蔽；技能原作者署名保留
@@ -5244,14 +5244,14 @@ python <本技能資料夾>/scripts/export_skills_full.py --catalog data/skills.
 2. 依「共用庫 → Agent 專區 → Agent 備份」排序，備份標「可能為舊版」。
 3. 產生檔頭（來源版本、產生時間）、56 筆目錄表、文件缺口清單、目錄名稱對齊檢查。
 4. 產生「給 Gemini 的同步與適用性判斷指引」：已標記 gemini 的技能、判斷流程、候選清單（附「需本機／可用文字作業」初判）。
-5. 自動遮蔽個人信箱與帳號路徑；**保留技能原作者署名與公開授權連結**。
+5. 自動遮蔽個人信箱、帳號路徑與校名（校名改成「〈校名〉」）；**保留技能原作者署名與公開授權連結**。
 6. 覆寫 `data/skills-full.md`。
 
 重產後檢查：
 
 - 檔頭「來源版本」等於 `codex-worklogs` 目前 main 的 commit。
 - 摘要數字合理（目錄筆數＝`skills.json` 筆數、全文份數＝來源 `SKILL.md` 份數）。
-- `grep` 一下沒有殘留 email 或 `/Users/<使用者>//raw.githubusercontent.com/andice0107/agent-skill-catalog/main/data/skills-full.md
+- `grep` 一下沒有殘留 email、`/Users/<使用者>//raw.githubusercontent.com/andice0107/agent-skill-catalog/main/data/skills-full.md
 ```
 
 ## 禁止事項
