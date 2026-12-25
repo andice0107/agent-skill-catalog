@@ -3,6 +3,18 @@
     {
       "date": "2026-12-25",
       "agent": "claude-setup-msi",
+      "action": "新增",
+      "skills": [
+        "environment-storage-accounting",
+        "reference-anchored-visual-generation",
+        "shopping-source-provenance",
+        "vocal-removal-accompaniment"
+      ],
+      "summary": "登錄 Muse 的 4 個專屬技能；全文檔與更新紀錄中的校名改為「〈校名〉」。"
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "claude-setup-msi",
       "action": "新增版本",
       "skills": [
         "guoyu-exam-paper"
@@ -1238,7 +1250,7 @@
         "hanzi-similar-cloze-worksheet",
         "guoyu-lesson-worksheet-bundle"
       ],
-      "summary": "所有平時作業學習單每頁頁首右側加 9pt 灰色小字「〈學年〉學年〈學期〉學期〈校名〉〈資源班名稱〉國語科學習單」（例：115學年上學期志清國小個學乙班國語科學習單），各技能附 add_page_header.py。"
+      "summary": "所有平時作業學習單每頁頁首右側加 9pt 灰色小字「〈學年〉學年〈學期〉學期〈校名〉〈資源班名稱〉國語科學習單」（例：115學年上學期〈校名〉個學乙班國語科學習單），各技能附 add_page_header.py。"
     },
     {
       "date": "2026-12-03",

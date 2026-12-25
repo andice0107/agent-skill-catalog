@@ -4418,6 +4418,153 @@
       "notes": "2026-12-24 建立，2026-12-25 加入原創家庭貼圖風格。人物一定由使用者指定；家庭貼圖技能維持原樣，只引用不修改。送審與開賣前都會先問。打包需要有終端機的 agent。家庭風格七位角色同框已試作，尚未實際送審。",
       "status": "啟用",
       "updated": "2026-12-25"
+    },
+    {
+      "id": "environment-storage-accounting",
+      "zh": "Muse 環境容量盤點與檔案管理 App",
+      "en": "environment-storage-accounting",
+      "category": "工作流程與電腦維護",
+      "functions": [
+        "容量盤點",
+        "清理空間",
+        "檔案管理 App 規格"
+      ],
+      "scenarios": [
+        "空間不足",
+        "整理產出檔案"
+      ],
+      "purpose": "盤點 Muse 環境的實際用量，說明空間被什麼占用，安全清理，並規劃檔案管理 App 的功能與可行性。",
+      "when": "想知道 Muse 環境還剩多少空間、哪些東西占空間、要清理，或要做檔案管理 App 時。",
+      "effect": "分項用量說明、清理前後的實測差異；做工具前先說明平台做不做得到。",
+      "audience": "使用者；Muse 專用",
+      "triggers": [
+        "Muse 容量盤點",
+        "Muse 空間不足",
+        "清理 Muse 空間",
+        "Muse 檔案管理"
+      ],
+      "agents": [
+        {
+          "agent": "muse",
+          "name": "environment-storage-accounting",
+          "status": "啟用"
+        }
+      ],
+      "related": [],
+      "status": "啟用",
+      "updated": "2026-12-25",
+      "notes": "Muse 專屬技能，步驟依 Muse 自己的環境與工具撰寫；其他 agent 可參考原則，不能直接照做。"
+    },
+    {
+      "id": "reference-anchored-visual-generation",
+      "zh": "參考圖定錨生圖與動畫",
+      "en": "reference-anchored-visual-generation",
+      "category": "圖片生成",
+      "functions": [
+        "依參考圖生圖",
+        "修圖前後比對",
+        "靜態圖做成動畫"
+      ],
+      "scenarios": [
+        "角色長相要一致",
+        "修改既有圖片"
+      ],
+      "purpose": "以參考圖鎖定人物長相與畫風，只改使用者指定的地方，並在交付前逐張比對。",
+      "when": "有參考圖、要維持同一角色或畫風來生圖、修圖、做動畫或分段影片時。",
+      "effect": "人物與畫風一致的圖片、動畫或分段影片；每次修改都另存新檔。",
+      "audience": "使用者；Muse 專用",
+      "triggers": [
+        "參考圖生圖",
+        "照參考圖畫",
+        "角色一致性",
+        "圖片做成動畫"
+      ],
+      "agents": [
+        {
+          "agent": "muse",
+          "name": "reference-anchored-visual-generation",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "web-image-gen",
+        "lesson-video-production"
+      ],
+      "status": "啟用",
+      "updated": "2026-12-25",
+      "notes": "Muse 專屬技能，步驟依 Muse 自己的環境與工具撰寫；其他 agent 可參考原則，不能直接照做。"
+    },
+    {
+      "id": "shopping-source-provenance",
+      "zh": "選物清單來源查證",
+      "en": "shopping-source-provenance",
+      "category": "貼圖與生活",
+      "functions": [
+        "來源查證",
+        "價格核對",
+        "選物清單"
+      ],
+      "scenarios": [
+        "挑禮物",
+        "家庭生活"
+      ],
+      "purpose": "使用者指定推薦來源時，只列真的查得到來源的商品，並逐項核對價格、規格與到貨時間。",
+      "when": "要找禮物或商品，且指定要來自某個平台、年份或貼文時。",
+      "effect": "每項都標明來源、日期與價格是否已查證的選物清單；找不到就少列，不湊數。",
+      "audience": "使用者；Muse 專用",
+      "triggers": [
+        "選物清單",
+        "禮物推薦",
+        "查證商品來源",
+        "比價"
+      ],
+      "agents": [
+        {
+          "agent": "muse",
+          "name": "shopping-source-provenance",
+          "status": "啟用"
+        }
+      ],
+      "related": [],
+      "status": "啟用",
+      "updated": "2026-12-25",
+      "notes": "Muse 專屬技能，步驟依 Muse 自己的環境與工具撰寫；其他 agent 可參考原則，不能直接照做。"
+    },
+    {
+      "id": "vocal-removal-accompaniment",
+      "zh": "去人聲伴奏製作",
+      "en": "vocal-removal-accompaniment",
+      "category": "圖片生成",
+      "functions": [
+        "去人聲",
+        "伴奏製作",
+        "音量調整"
+      ],
+      "scenarios": [
+        "唱歌練習",
+        "表演伴奏"
+      ],
+      "purpose": "把使用者合法持有的歌曲去除人聲做成伴奏，或改編成指定調性的伴奏。",
+      "when": "需要某首歌的伴奏，而找不到官方伴奏版時。",
+      "effect": "去人聲並調好音量的伴奏音檔，附長度、位元率與音量數據。",
+      "audience": "使用者；Muse 專用",
+      "triggers": [
+        "去人聲",
+        "做伴奏",
+        "伴奏音樂",
+        "卡拉OK伴奏"
+      ],
+      "agents": [
+        {
+          "agent": "muse",
+          "name": "vocal-removal-accompaniment",
+          "status": "啟用"
+        }
+      ],
+      "related": [],
+      "status": "啟用",
+      "updated": "2026-12-25",
+      "notes": "Muse 專屬技能，步驟依 Muse 自己的環境與工具撰寫；其他 agent 可參考原則，不能直接照做。 不從影音網站下載商業歌曲，需由使用者提供音檔。"
     }
   ]
 }
