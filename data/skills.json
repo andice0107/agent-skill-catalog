@@ -459,6 +459,11 @@
       ],
       "agents": [
         {
+          "agent": "shared",
+          "name": "國小國語期中期末試卷命題技能",
+          "status": "啟用"
+        },
+        {
           "agent": "claude-cloud",
           "name": "guoyu-exam-paper（國小國語期中期末試卷命題技能）",
           "status": "啟用"
@@ -469,7 +474,7 @@
         "publisher-question-bank-converter"
       ],
       "status": "啟用",
-      "updated": "2026-11-10"
+      "updated": "2026-12-25"
     },
     {
       "id": "exam-board-html",

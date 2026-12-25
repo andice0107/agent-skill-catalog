@@ -1,10 +1,10 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：ed72ee7759dd69bfb4c4d2367510ef3a4abea4e1
-- 產生時間：2026-12-25 04:57
+- 來源版本：a26ae8abcc3bdad673a5cbe976005dbf2c923ca2
+- 產生時間：2026-12-25 16:05
 - 目錄技能數：104 筆
-- 全文收錄：115 份 SKILL.md（共用庫＋Agent 專區＋備份）
+- 全文收錄：120 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱與帳號路徑已遮蔽；技能原作者署名保留
 
 ---
@@ -23,7 +23,7 @@
 | 8 | 國語生字形近字多音字教材整理 | 國語生字與語詞學習單 | shared | hanzi-similar-polyphone-material |
 | 9 | 國字注音描寫字 PDF（一年級寫「注音」描寫字） | 國語生字與語詞學習單 | shared、claude-cloud、gemini | zhuyin-hanzi-tracing-pdf |
 | 10 | 國語期中、期末複習學習單 | 考試與題庫 | shared、claude-cloud | guoyu-review-worksheet |
-| 11 | 國小國語期中期末試卷命題 | 考試與題庫 | claude-cloud | guoyu-exam-paper |
+| 11 | 國小國語期中期末試卷命題 | 考試與題庫 | shared、claude-cloud | guoyu-exam-paper |
 | 12 | 考試資訊看板網頁 | 考試與題庫 | shared、claude-cloud | exam-board-html |
 | 13 | 書商題庫分析與轉換 | 考試與題庫 | shared、codex-local | publisher-question-bank-converter |
 | 14 | 成語四格漫畫 | 成語教學 | shared、claude-cloud、gemini | chengyu-four-panel-comic |
@@ -120,11 +120,10 @@
 
 ## 只有特定 Agent 有、共用庫沒有檔案的技能（文件缺口）
 
-共 8 筆。這些技能的完整內容不在本檔，遇到時不可假裝讀過。
+共 7 筆。這些技能的完整內容不在本檔，遇到時不可假裝讀過。
 
 | 技能 | 持有 Agent |
 |---|---|
-| 國小國語期中期末試卷命題 | claude-cloud |
 | 成語資訊卡 | gemini |
 | 成語教學圖卡（資訊豐富版） | gemini |
 | 圖解成語學習卡（仙姑凱西版） | gemini |
@@ -211,7 +210,7 @@
 | 填入正確的成語學習單 | 國語生字與語詞學習單 | Python、本機檔案 |  |
 | 國語生字形近字多音字教材整理 | 國語生字與語詞學習單 | PowerShell、Python、本機檔案 |  |
 | 國語期中、期末複習學習單 | 考試與題庫 | Python、本機檔案 |  |
-| 國小國語期中期末試卷命題 | 考試與題庫 | （無共用庫檔案，見缺口清單） |  |
+| 國小國語期中期末試卷命題 | 考試與題庫 | Python、本機檔案 |  |
 | 考試資訊看板網頁 | 考試與題庫 | Node、本機檔案 |  |
 | 書商題庫分析與轉換 | 考試與題庫 | 本機檔案 |  |
 | 生字語詞文字雲學習單 | 國語生字與語詞學習單 | Python |  |
@@ -297,7 +296,7 @@
 
 ---
 
-# 第三部分：SKILL.md 全文（115 份）
+# 第三部分：SKILL.md 全文（120 份）
 
 依「共用庫 → Agent 專區 → 備份」排序；備份為歷史副本，內容可能較舊。
 
@@ -9117,7 +9116,206 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 80. 國小國語生字語詞習寫單技能
+### 80. 國小國語期中期末試卷命題技能
+
+> 檔案：`skills/國小國語期中期末試卷命題技能/SKILL.md`
+
+---
+name: guoyu-exam-paper
+description: 為國小國語資源班／個學學生出期中、期末評量試卷（直式 B4 Word）：先問範圍與學生程度、交命題規劃，再依老師出過的題型分程度出卷，附答案卷。
+---
+
+# 國小國語期中期末試卷命題技能
+
+依老師過去的原班試卷、個學調整卷、複習單、學習單與書商題庫，為識字、書寫或理解較弱的學生出期中／期末國語試卷。複習單另見 `國小國語期中期末複習學習單生成技能`，兩者共用部件表與注音核對流程。
+
+## 先讀：每次都是全新命題，嚴禁一成不變（老師 2026-11-06 強調）
+
+這份技能寫的是**原則**，不是模板。曾經有 agent 拿上一份 AI 生成的試卷幾乎原封不動再生一次，只改作答方式，這是**錯的**。
+
+1. **題目內容每次重新抓**：從這次範圍的教材與題庫重新選字、選詞、選句，重新寫短文、情境與選項。
+   - **不可以**拿任何舊試卷當題目來源：包括 agent 以前生成的卷（`待確認/`、`v1`、`v2`）、老師的終極版、同範圍以前出過的卷。這些只能拿來看「作答方式」和「原則」，不能抄題目、句子、短文、選項。
+   - 同一範圍重出時，寫國字、改錯字、選擇題的目標字詞要**大部分換掉**（至少一半以上不同），短文與情境全部重寫。
+2. **作答方式每次重新從範例卷挑**：每一大題都要打開 `範例卷/` 各資料夾（原班卷、個學卷、終極版、學習單、複習單、文字雲圖），從裡面找這個題型有哪些出法，再依學生狀況挑一種或組合。下面第 4 節的「作答方式選單」是整理過的清單，但還是要回去看範例卷。
+   - 和這幾位學生最近一份試卷相比，**至少一半的大題要換作答方式**（例：上次寫國字用 4×4 部件表格，這次改成短句情境＋部件選項，或亂數部件組字）。
+   - 大題順序、題型組合、提示方式、情境主題也要跟著變。
+3. **在命題規劃寫出依據**：每一大題寫「參考哪一份範例卷的哪一種出法」和「與上一份卷的不同」。
+4. **出卷後用程式比對**：用 `scripts/compare_papers.py 新卷.docx 舊卷1.docx 舊卷2.docx…`（舊卷放這幾位學生最近的卷，以及同範圍以前出過的卷），重複比例超過 30% 就重出相似的題目，並把比對結果寫進交付說明。
+5. 老師的範例不是放好玩的：出卷前一定要打開範例卷看過，在命題規劃裡寫出參考了哪幾份、借用了什麼做法。
+
+## 老師的核心原則（2026-11-05 老師確認）
+
+1. **寫字題型不刪，改成學生好寫的樣子**：寫國字、注音、造詞、造句都要保留，調整成「選出項目再寫」：部件選項、語詞池、文字雲、句子開頭、參考情境、摹寫小幫手等。
+2. **寫國字是重點**：寫國字約 16 題（給部件選項讓學生挑），寫注音約 4 題（**不給選項**，會就會、不會就不會），每字 1 分。
+3. **改錯字至少 8 題，每題 1 分**：提示只說明「正確的字為什麼是這個部首」（部首的意義），**提示文字裡不能出現部首本身**（水、氵、火、灬、手、扌、心、忄、足、犬、艸等都不行），也不給部件選項；不用提錯字的部首。
+4. **素養導向、生活化**：題目情境要貼近學生生活（運動會、夜市、放學路上、家裡吃飯……），帶入修辭與寫作手法的應用（摹寫、譬喻、擬人、誇飾、映襯、引用等），不要只考記憶，也不要無聊。
+5. **說明要清楚，但不冗長**：「不用很長的說明」不等於「不用說明」。每一大題的標題要寫清楚做法和配分；需要時加「參考情境」「說明」「範例」，讓學生一看就知道要做什麼。
+6. **配分規則**：選擇題一題 2 分；一格寫一個字的（寫國字、注音、改錯字、選字填寫、部首）一格 1 分；填語詞或成語的括號一格 2 分；照樣造句、照樣寫短語一題約 4～5 分；句型造句一題 5～8 分（用來湊滿 100）。
+7. **造句類題型（照樣寫短語、照樣造句、句型造句、接寫句子、造句）每份卷至少 3 題、最多 4 題**，都要附語詞池、句子開頭或參考情境。
+8. **各程度版本同一題號的題幹原意與答案相同**（全班一起檢討考卷），只調整問法、提示與作答方式。
+9. **整份試卷 5 頁以內（B4），盡量 4 頁**：用行距、段落間距、字級、表格去控制；書寫格、框、括號大小要剛好，不要太大也不要太小。
+10. **每份卷一定要有文字雲題型，但不能每大題都是文字雲**（老師 2026-11-06）：
+    - 「選字、選詞、選成語」三種作答方式**三種挑兩種**，每份卷都要有，字詞池做成**文字雲插圖**。
+    - 其他「選出再寫」的大題（寫國字、部首造詞、照樣寫短語、照樣造句、句型造句等）**不要全部也用文字雲**，改用部件選項、有框語詞列、代號配對、句子開頭、參考情境、圖片線索等其他方式，讓整份卷的作答方式有變化。全卷用文字雲的大題以 2～3 大題為上限。
+11. **每頁都要有頁次**：頁尾置中「第 X 頁，共 Y 頁」（老師 2026-11-06；範例卷的原班卷、五下個學卷頁尾都有頁碼，115四上原班卷寫「第一頁 共四頁」）。題目卷、答案卷都要。
+
+## 0. 開工前一定要問（一次問完，缺什麼問什麼）
+
+1. **命題範圍**：學年度、學期、年級、版本、期中或期末、第幾課到第幾課。
+2. **補充教材要不要出**：每次都要問「學習地圖、閱讀天地等補充單元要出嗎？」不可自行決定。
+3. **每位學生的特質（每次都要問，不沿用上次、不猜）**，老師沒回答的項目在交付說明標「未確認」：
+   - **識字能力**：大約能讀出幾成的字？
+   - **閱讀理解能力**：能不能自己讀懂題目與短文？
+   - **聽覺理解能力**：老師唸題時能不能理解？（決定是否需要報讀、題目可否較長）
+   - **書寫困難特質**、**對寫字的接受度**（願意寫多少？會不會抗拒長篇書寫？）
+   - **是否容易寫錯部件**：常見的錯法（部件左右顛倒、少一筆、形近部件混淆等）
+   - **ADHD、ASD、衝動型**等特質
+   - **學習障礙亞型**：已確認的亞型（識字型、書寫表達型、閱讀理解型等），或有哪種亞型的特質
+   - **上次考卷錯最多的題型**
+   - 學生姓名、特質只用在本次對話與交付檔名，不寫進 GitHub 或技能。
+4. **考試日期**（決定交件時間）。
+
+## 1. 資料來源（先盤點，再命題）
+
+- **技能與範例的共用位置**：Google Drive `我的雲端硬碟/Agents/共用技能庫/國小國語期中期末試卷命題技能/`（本檔、`references/`、`scripts/`、`範例卷/`）。`範例卷/` 下分：
+  - `原班試卷/`、`個學卷或是已調整過的原班試卷/`（含 `115上期中調整後終極版/`，老師親自修過的定稿，最重要的參考）
+  - `曾出過的學習單/`（文字雲、填入正確國字等學習單樣式）
+  - `文字池、語詞池、待選項目、文字雲圖/`（文字雲插圖、摹寫小幫手等圖片範例）
+- **教材與題庫**：老師每次指定的年級資料夾（例：Drive「★★★各課補充/115上/六上」或「Gemini規劃教材資料夾」）。內容通常有各課 `master_data.txt`（語詞＋注音＋例句）、`生字形近字語詞教材*.md`（干擾部件與改錯字來源）、`部件猜生字題庫.txt`、學習單、生字表、修辭分析、句型總表、課文，以及書商題庫 JSON（已依生字表整理過，抓題以這份為準）。
+- **漢字部件表**：GitHub `andice0107/hanzi-component-detective`（`hanzi_db.json`、`部件提示原則.md`）。新增部件拆分要先給老師審。
+- **注音**：一律對照課本〈本冊生字〉，不憑記憶（流程同複習單技能的 `references/zhuyin-verify.md`）；與辭典不同時照課本並標出。
+- `.doc` 用 LibreOffice 轉文字；直書 PDF 文字會亂序，改看 .doc 或轉圖。
+- 範例重點整理見 `references/題型與配分範例.md`、`references/115上期中終極版重點.md`。
+- `scripts/`（`wordcloud.py` 文字雲、`page_footer.py` 頁次、`compare_papers.py` 比對舊卷）放在 Drive 共用位置和 GitHub 備份；拿不到時照本檔說明自己寫同樣功能。
+
+## 2. 先交「命題規劃」，老師確認後才出卷
+
+| 大題 | 題型 | 作答方式 | 命題形式 | 題數 | 配分 | 涵蓋課次 | 依學生特質的調整 | 參考的範例卷與出法 | 與上一份卷的不同 |
+|---|---|---|---|---|---|---|---|---|---|
+
+- **作答方式**：例如「4×4 部件表格」「短句情境＋部件選項」「文字雲＋短文【】」「代號配對」「有框語詞列」「參考情境＋摹寫小幫手」。
+- 規劃表下面另列：本卷哪幾大題用文字雲（2～3 大題、一定包含選字／選詞／選成語中的兩種）、預估頁數。
+
+- **命題形式**：抓題庫原題／改題庫／改學習單或複習卷／agent 自出（說明依據）。
+- **總分必須剛好 100**，每個版本各自加總給老師看。
+- 每一課都要考到。
+- 配分參考（不是固定）：寫國字＋注音約 20、改錯字 8～10、選擇題 30～40、其餘寫字題 4～12；造句類 3～4 題。過去個學卷的配分見 `references/題型與配分範例.md`。
+
+## 3. 試卷格式
+
+- **標題（固定格式，只換學年度、學期、年級、期中／期末）**：
+  `志清國小115學年度上學期六年級國語期中評量個學試卷`（標楷體、粗體、置中）
+  下一行：`六年＿＿班　座號：＿＿＿　姓名：＿＿＿＿＿＿＿＿　得分：＿＿＿＿＿`
+- **B4 直向**：Word `w:w="14572" w:h="20639"`，邊界上下 720、左 567、右 425（twips），橫式書寫。
+- **頁次（每份都要）**：頁尾置中「第 X 頁，共 Y 頁」，標楷體 12 pt，用 Word 的 PAGE／NUMPAGES 功能變數（不要手打數字），Word 開啟會自動算總頁數。python-docx 用 `scripts/page_footer.py` 的 `add_page_footer(doc)`。題目卷、答案卷都要加；頁尾高度算進 5 頁的版面裡。
+- **字型**：
+  - 全卷文字用 **標楷體**。
+  - **生僻、非生字的字**才改用 `書法中楷（注音一）` 讓學生能讀（例：熹、廬、掀、漿、黏、壺、籠、醬、襯）。破音字的其他讀音用 `書法中楷（破音二）`、`書法中楷（破音三）`；不確定時先用（注音一），列給老師確認。
+  - 純注音（不顯示國字）：`文鼎注音寬字`。①②③④ 可用 MS Mincho 或微軟正黑體。
+  - 寫國字的格子：`書法空白加框（注音一）`（顯示注音＋空格；框內打的字決定注音，可打同音字代替，答案卷改回正確字）；寫注音的格子：`書法中楷加框（注音填空）`（顯示國字＋空注音格）。
+  - 照樣寫短語、照樣造句的**範例句**可放大一點（老師用較大的斜體），讓學生看得出這是範例。
+  - 字型名稱對照見 `references/字型名稱對照表.html`。
+- **大題標題**：`一、寫出國字：看注音，從括號裡選出兩個部件，組合成國字寫在格子裡（每字1分，共16分）`，標題粗體、配分小一號。
+- **版面工具**（依這次選的作答方式決定，不固定）：表格式題目（例如寫國字部件表格、部首造詞）用有框線的表格；選擇題選項依長度排成一行四個、一行兩個或一行一個。
+- **書寫空間剛好就好**：改錯字括號約一個字寬；語詞括號約語詞字數＋1 個字寬；造句一行約半行到一行寬。B4 印出來太大的框也要縮。
+
+## 4. 寫字題型與作答方式選單（依每次需要挑選、組合，每次都要換）
+
+下面是從老師範例卷整理出來的出法，**不是全部**；每次還是要回去翻 `範例卷/` 找新的出法。同一題型上次用了哪一種，這次優先換另一種。
+
+| 題型 | 可以換著用的作答方式（括號是出處） |
+|---|---|
+| 寫國字 | 有框表格＋部件選項（終極版）／一題一句完整短句＋部件提示（五下、114下）／依解釋拼出生字（114上）／亂數部件組成國字、依線索找組件（五下）／生活短文裡挖空寫字（填入正確國字學習單） |
+| 寫注音 | 注音填空框單詞（終極版）／放進短句裡（五下）／先寫注音再造詞（114下） |
+| 改錯字 | 單句找錯字＋部首意義說明（終極版）／一段生活短文裡藏錯字（錯別字偵探類學習單，題數、說明規則不變） |
+| 部首／部件 | 先寫部首再造詞（114下、終極版）／漢字部件大偵探、生字躲貓貓學習單的找部件出法 |
+| 選字／選詞／選成語（三挑二，必用文字雲） | 文字雲＋短文【】＋意思提示（終極版、成語文字雲學習單）／文字雲＋分開的生活句子／拆字文字雲自己組詞 |
+| 其他選詞 | 代號配對：給ㄅㄆㄇㄈ代號、每句填代號（114上）／有框語詞列 |
+| 照樣寫短語、照樣造句 | 有框語詞池＋放大範例（終極版）／兩張圖選一張寫（五下）／拆字文字雲（終極版理解較好版） |
+| 接寫句子、造句、句型造句 | 句子開頭接寫（114下）／指定修辭＋情境開頭（五下「好像／彷彿」）／參考情境＋摹寫小幫手（終極版）／四格漫畫看圖接寫（連結四格漫畫造句學習單） |
+| 選擇題 | 字音字形、詞義、成語填空、修辭（先給定義）、課文文意（題幹寫課名）；可加一題短文閱讀題組（原班卷「根據前文回答」） |
+
+1. **寫出國字**（約 16 題）：課文語詞，目標字用 `書法空白加框（注音一）`。下面括號列部件選項：**正確的 2 個部件＋至少 2 個長得很像的干擾部件**（形近部件，例：扌／才、巨／臣、氵／冫、旬／句），順序打亂，**不分左右上下**。各版本寫國字能力相近時提示一樣。
+2. **寫出注音**（約 4 題）：`書法中楷加框（注音填空）`，不給選項。
+3. **改錯字**（至少 8 題）：錯字加粗底線標出，前面放（　）。下一行小字「說明：這個字的部首和……有關」。錯字以形近字、同音字為主（來源：各課形近字教材、題庫改錯字題）。
+   - 例：「猛」→「這個字的部首和動物有關，動物很有力量，所以有『很用力、很強』的意思」；「培」→「這個字的部首和泥巴、地面有關：在植物根部加泥巴，好好照顧它長大」。
+   - 錯字和正確字**不能同部首**，不然說明分不出來（例：「恩惠」不用「慧」當錯字，改用「蕙」）。
+   - 錯字不能是本卷其他題的答案字。
+4. **寫出部首並造詞**、**先寫注音再造詞**：可用一組形近字（例：玻、波、坡、破／咀、摘、抹、沫），用有框表格排；造詞可自由寫或給語詞池，依學生書寫能力決定。
+5. **亂數部件組成國字**、**依解釋拼出生字**（老師五下、114上範例）。
+6. **選字／選詞／選成語填寫**（每份必有，用文字雲）：**三種挑兩種出**。上面放字詞池（做成文字雲插圖，見第 5 節），下面一篇生活化短文，空格用【　】，每格後面用小字括號附白話意思提示；提示不能含答案字（例：「平衡」的提示不寫「平」）。成語只選具體好懂的課文延伸成語。也可用老師的代號式「選詞配對填入代號」。
+7. **照樣寫短語／照樣造句**：給範例（放大），附語詞池（有框或文字雲圖），學生選了再寫。理解較好的學生可用「拆成單字的文字雲」，自己組出語詞（例：「香、甜、酥、脆、乾、氣」）。
+8. **句型造句**：用範圍內課文的句型（例：「只要……就一定……」），加**參考情境**（例：「放學回家路上經過雞排攤，上了一天課已經疲累不堪的你，會有什麼想法呢？」），要求**用到 2 種摹寫手法**，附「摹寫小幫手」插圖（視覺、聽覺、嗅覺、味覺、觸覺的句型與語詞）。可給兩行「☞ 只要（　），我就一定（　）。」
+9. **接寫句子**：給前半句（用課文句型），依情境接寫，可要求使用指定修辭或摹寫。
+
+## 5. 字詞池、文字池一定要有框；選字／選詞／選成語用文字雲插圖
+
+- 只要有「語詞池」「文字池」「成語池」「待選項目」，就一定要**加框**。
+- **選字、選詞、選成語**（三挑二）的字詞池一定做成**文字雲插圖**放進試卷（不要用打字排）。其他大題的字詞池可用有框語詞列、代號表、表格等，不要每一大題都是文字雲（全卷文字雲 2～3 大題為上限）。
+- 文字雲做法：
+  - 參考 `scripts/wordcloud.py`（老師提供）：圓角細框、暖色漸層底、每個字詞一種顏色、字有大小與小角度旋轉、彼此不重疊、平均散開。
+  - 可選「整個語詞」或「拆成單字」兩種模式：拆成單字較難（學生要自己組詞），給理解較好的學生；較弱的學生用整個語詞，或用有框的文字列。
+  - 字型用楷體或正黑體粗體，印出來要清楚。
+- 範例見 `範例卷/文字池、語詞池、待選項目、文字雲圖/`。
+
+## 6. 選擇題
+
+- 一題 2 分，選項 ①②③④，題號前留（　）。
+- 題型：字音字形、字詞義、成語、課文文意（題幹寫課名）、修辭（題前附一行定義）。
+- **不可照抄老師複習單或練習卷的選項**：老師出過的題目要換句話說；字形題保留「有錯字或正確的語詞」，整句改寫成新的生活句子。
+- **錯誤選項的設計**：較弱版跟正解差異大、容易排除；較強版要合理、容易混淆（例：「泡沫綠茶／泡沫奶茶／泡沫青茶／泡沫紅茶」「朱熹／朱柏廬／朱自清」）。
+- 理解較好的學生題幹可以長一點、接近原題，用換句話說；語詞選項維持語詞。
+- **否定題的關鍵字一定加粗底線**（不是／沒有／錯誤／相反）。
+- 全卷是標楷體時，字音題不會洩漏答案；如果有用注音字型的字，考字音前先確認不會直接顯示答案。
+
+## 7. 防止抄答案（絕對規則）
+
+- 寫國字、寫注音、改錯字、選字填寫的**答案目標字，不可以在其他任何題目、選項、提示、文字雲中出現**。
+- 一定要出現時改用純注音字型（`文鼎注音寬字`）。
+- 出卷後用程式逐字檢查整份題目卷。
+
+## 8. 分程度出卷
+
+- 理解能力（閱讀、聽覺）決定題幹長短、選項干擾程度、造句提示多寡。
+- 書寫能力決定寫字題的提示方式；兩人書寫表現相當時，寫字題提示可以完全一樣。
+- 改錯字一律用部首意義說明，不分程度。
+
+| 項目 | 理解較弱 | 理解較好 |
+|---|---|---|
+| 選擇題題幹 | 短、關鍵詞加粗 | 較長、接近原題，換句話說 |
+| 錯誤選項 | 差異大、明顯不合理 | 合理、容易混淆 |
+| 字詞池 | 整個語詞，有框文字列或文字雲 | 可用拆字文字雲 |
+| 造句 | 情境＋摹寫小幫手＋句子開頭 | 情境＋摹寫小幫手，開頭較少 |
+
+- 命題規劃表與答案卷要看得出同一題在各版本的對應；出卷後逐題比對各版本，確認原意一致。
+
+**依特質調整的參考做法**（實際怎麼調以老師說的為準，有疑問就問）：
+
+| 特質 | 可調整的地方 |
+|---|---|
+| 識字較弱 | 題幹與選項用字簡單、句子短；生僻非生字用注音字型 |
+| 閱讀理解較弱、聽覺理解較好 | 題幹寫短、一題只問一件事；交付說明建議報讀；文意題以直接找得到答案的為主 |
+| 聽覺理解也較弱 | 題目更短、加範例或圖示；避免多步驟指令 |
+| 書寫困難／寫字接受度低 | 寫字題保留，改成選出再寫：部件選項、語詞池、文字雲、句子開頭、參考情境 |
+| 容易寫錯部件 | 干擾部件以該生常混淆的形近部件為主；選項間距清楚 |
+| ADHD／衝動型 | 分段清楚、留白適中；否定詞加粗底線；同類題放在一起 |
+| ASD | 指示字面明確、格式前後一致；避免反諷或太抽象的比喻；新題型先給範例 |
+| 學障亞型或特質 | 依亞型加重對應提示（識字型多注音與部件提示；書寫表達型多用選填與句子開頭） |
+
+老師要第三種程度或別的調整方式時照老師說的做。
+
+## 9. 交付
+
+1. 每個版本各一份**題目卷**與**答案卷**（答案紅字）。新建 Word 檔，不從帶答案的舊檔複製。
+2. 交付說明：每份總分（必須 100）、預估頁數、和舊卷的重複比對結果、各大題用了哪種作答方式、破音字與生僻字清單、自出或改編的題目、雲端預覽沒有老師字型（版面請在 Word 確認）。
+3. 出卷前檢查：標題格式／**每頁有「第 X 頁，共 Y 頁」**／總分 100／頁數 ≤5／**和舊卷重複比例 ≤30%（compare_papers.py）**／**至少一半大題換了作答方式**／**有選字選詞選成語其中兩種的文字雲，但文字雲不超過 3 大題**／每課都有考到／各版本同題號原意一致／目標字沒外洩／否定詞有底線／字詞池有框／書寫空間大小適中／注音與課本一致。
+4. 未確認前放暫存或新版本資料夾，不覆蓋確認版。
+5. 學生姓名、IEP、教材原檔、題庫原檔不進 GitHub。
+6. 技能有調整時：更新共用位置（Drive `Agents/共用技能庫/國小國語期中期末試卷命題技能/`），並在做調整的 agent 自己的區另存一份（GitHub `codex-worklogs` 的 `agents/<agent 識別名>/backups/skills/`，走分支＋PR）。
+
+---
+
+### 81. 國小國語生字語詞習寫單技能
 
 > 檔案：`skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -9186,7 +9384,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ---
 
-### 81. 國語作文訓練三年級到國三
+### 82. 國語作文訓練三年級到國三
 
 > 檔案：`skills/國語作文訓練三年級到國三/SKILL.md`
 
@@ -9284,7 +9482,7 @@ python3 scripts/build_worksheet.py --config examples/example_config.json --type 
 
 ---
 
-### 82. 國語成語語詞真人情境教學影片-from陳東甫老師
+### 83. 國語成語語詞真人情境教學影片-from陳東甫老師
 
 > 檔案：`skills/國語成語語詞真人情境教學影片-from陳東甫老師/SKILL.md`
 
@@ -9380,7 +9578,7 @@ python3 $SK/scripts/assemble.py --config $W/scenes.json --slow 0.9
 
 ---
 
-### 83. 國語教材轉互動點讀選擇題-from陳東甫老師
+### 84. 國語教材轉互動點讀選擇題-from陳東甫老師
 
 > 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/ORIGINAL_SKILL.md`
 
@@ -9463,7 +9661,7 @@ Convert any uploaded teaching worksheet or text into a self-contained, single-fi
 
 ---
 
-### 84. 國語教材轉互動點讀選擇題-from陳東甫老師
+### 85. 國語教材轉互動點讀選擇題-from陳東甫老師
 
 > 檔案：`skills/國語教材轉互動點讀選擇題-from陳東甫老師/SKILL.md`
 
@@ -9528,7 +9726,7 @@ description: 【國語教材轉互動點讀選擇題（andice調整版，from陳
 
 ---
 
-### 85. 國語數學考卷改寫資源班版-from陳東甫老師
+### 86. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/ORIGINAL_SKILL.md`
 
@@ -9760,7 +9958,7 @@ id: '8d9a80697c3142179f1d031b57c77ef6'
 
 ---
 
-### 86. 國語數學考卷改寫資源班版-from陳東甫老師
+### 87. 國語數學考卷改寫資源班版-from陳東甫老師
 
 > 檔案：`skills/國語數學考卷改寫資源班版-from陳東甫老師/SKILL.md`
 
@@ -10003,7 +10201,7 @@ description: 【國語數學考卷改寫資源班版（andice調整版，from陳
 
 ---
 
-### 87. 國語生字形近字多音字教材整理
+### 88. 國語生字形近字多音字教材整理
 
 > 檔案：`skills/國語生字形近字多音字教材整理/SKILL.md`
 
@@ -10266,7 +10464,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 88. 國語生字書寫練習單-from陳東甫老師
+### 89. 國語生字書寫練習單-from陳東甫老師
 
 > 檔案：`skills/國語生字書寫練習單-from陳東甫老師/SKILL.md`
 
@@ -10354,7 +10552,7 @@ python3 $SK/tools/pack.py $W            # 快速綜合列印.pdf（改錯字學�
 
 ---
 
-### 89. original
+### 90. original
 
 > 檔案：`skills/國語生字書寫練習單-from陳東甫老師/original/SKILL.md`
 
@@ -10425,7 +10623,7 @@ description: 生字書寫練習單：給生字後先詢問勾選要做哪些類�
 
 ---
 
-### 90. 國語課文互動繪本動畫-from陳東甫老師
+### 91. 國語課文互動繪本動畫-from陳東甫老師
 
 > 檔案：`skills/國語課文互動繪本動畫-from陳東甫老師/SKILL.md`
 
@@ -10545,7 +10743,7 @@ description: 【國語課文互動繪本動畫（螢光筆念讀，from陳東甫
 
 ---
 
-### 91. 情境圖示成語語詞拖曳填空遊戲與學習單
+### 92. 情境圖示成語語詞拖曳填空遊戲與學習單
 
 > 檔案：`skills/情境圖示成語語詞拖曳填空遊戲與學習單/SKILL.md`
 
@@ -10637,7 +10835,7 @@ python3 $S/build.py 題庫.json 輸出資料夾 [--font 標楷體_fixed.ttf]
 
 ---
 
-### 92. 成語造句教材整理
+### 93. 成語造句教材整理
 
 > 檔案：`skills/成語造句教材整理/SKILL.md`
 
@@ -10868,7 +11066,7 @@ $env:USERPROFILE\.venvs\guoyu-docx\Scripts\python -c "import docx; print(docx.__
 
 ---
 
-### 93. 書商題庫分析與轉換
+### 94. 書商題庫分析與轉換
 
 > 檔案：`skills/書商題庫分析與轉換/SKILL.md`
 
@@ -10910,7 +11108,7 @@ description: 分析書商命題光碟匯出的 Word、Excel、CSV 或題庫檔�
 
 ---
 
-### 94. 特需溝通訓練互動遊戲題組生成器
+### 95. 特需溝通訓練互動遊戲題組生成器
 
 > 檔案：`skills/特需溝通訓練互動遊戲題組生成器/SKILL.md`
 
@@ -10977,7 +11175,7 @@ description: 為國小特殊需求學生生成溝通訓練互動遊戲題組（�
 
 ---
 
-### 95. 特需社會技巧互動遊戲題組生成器
+### 96. 特需社會技巧互動遊戲題組生成器
 
 > 檔案：`skills/特需社會技巧互動遊戲題組生成器/SKILL.md`
 
@@ -11049,7 +11247,7 @@ description: 為國小特殊需求學生（ASD、ADHD、情障等）生成社會
 
 ---
 
-### 96. 生字形近字習寫及短文選字學習單
+### 97. 生字形近字習寫及短文選字學習單
 
 > 檔案：`skills/生字形近字習寫及短文選字學習單/SKILL.md`
 
@@ -11123,7 +11321,7 @@ node    $S/render_pdf.js 解答.html 短文填字_115上六年級第8課_教師�
 
 ---
 
-### 97. 米克師的數學簡化學習單
+### 98. 米克師的數學簡化學習單
 
 > 檔案：`skills/米克師的數學簡化學習單/SKILL.md`
 
@@ -11560,7 +11758,7 @@ description: 米克師分享的「數學簡化學習單」技能：把老師貼�
 
 ---
 
-### 98. 試卷雙欄圖解-from陳東甫老師
+### 99. 試卷雙欄圖解-from陳東甫老師
 
 > 檔案：`skills/試卷雙欄圖解-from陳東甫老師/SKILL.md`
 
@@ -11663,7 +11861,7 @@ python3 $SK/tools/build.py <試卷資料夾> --draft --out 預覽.html     # 先
 
 ---
 
-### 99. 課文故事多角色情緒配音-Gemini語音
+### 100. 課文故事多角色情緒配音-Gemini語音
 
 > 檔案：`skills/課文故事多角色情緒配音-Gemini語音/SKILL.md`
 
@@ -11764,7 +11962,7 @@ andice 2026-12-21 試作五上第十一課〈耶誕禮物〉後定下的做法�
 
 ---
 
-### 100. 部首部件動畫遊戲
+### 101. 部首部件動畫遊戲
 
 > 檔案：`skills/部首部件動畫遊戲/SKILL.md`
 
@@ -11880,7 +12078,7 @@ python3 build.py 題庫.json 部首遊戲_<範圍>.html
 
 ## 【Agent 專區】
 
-### 101. context-compact
+### 102. context-compact
 
 > 檔案：`agents/antigravity/skills/context-compact/SKILL.md`
 
@@ -11936,7 +12134,355 @@ description: 當對話或討論串過長、回應變慢、準備切換新對話�
 
 ---
 
-### 102. family-pet-sticker-generator-OPENCODE版-v1
+### 103. environment-storage-accounting
+
+> 檔案：`agents/muse/skills/environment-storage-accounting/SKILL.md`
+
+# Environment Storage and File App
+
+## Check platform feasibility before building
+
+- Verify the platform prerequisites for the exact form the user asked for before planning or building a tool or feature. Public link publishing and content review, a system share sheet reachable from inside the host app, operating system drag events reaching the page, and recipient side access are platform facts to establish first, not details to discover after delivery.
+
+- Give the feasibility verdict before spending build time. Say plainly what can be done, what cannot, and what can only be done in a downgraded form, with the evidence for each, and let the user decide whether the downgraded form is worth building.
+
+- Treat a fallback that changes the form as a different feature, never as the requested one delivered. Downloading a file to attach it manually in a chat app is not sharing into that chat, and copying share text is not a share link, so name the downgrade and get the user decision before building it.
+
+- Leave no unusable entry in the interface. When a built feature proves impossible in the form the user wanted, remove its entries, dialogs, backend actions, stored state and help text, invalidate anything it issued, and update the shareable specification, instead of keeping a placeholder that occupies space and invites another failed test.
+
+## Separate the three capacity figures
+
+- Measure the real filesystem before offering any capacity display, using `muse.exec` with a filesystem stat or `df` on the home directory, and report total, used and available from that measurement with its time.
+
+- Keep three figures distinct in every answer and interface. User files inside one app, the whole shared environment disk, and a documented guaranteed quota are different numbers and none may be presented as another.
+
+- State plainly when no documented quota exists. A measured disk total is the current shared environment size, it is shared with the workspace, memory, other apps and task tools, and it can change, so never call it an official allowance or promise it stays fixed.
+
+- Never hardcode a measured total into an app and never offer a user set total as a substitute for real capacity. A custom reference limit is acceptable only when the user asks for one after hearing the measured figures, and the interface must label it as a reference limit that does not limit uploads.
+
+- Read capacity at runtime from the backend where the environment allows it. When an app backend cannot scan outside its own folder, store an agent run scan with its timestamp and a refresh action, label how current it is, and never fill the gap with simulated numbers.
+
+## Explain what occupies the disk
+
+- Break occupancy down by software and purpose before raw paths, such as tools installed for a task with their model files and download caches, working files, apps and the user files themselves, and let the user drill into the components of the largest item.
+
+- Reconcile logical size against actual disk used before presenting either. Compression, shared or deduplicated storage, hard links and sparse files can make the sum of file sizes far larger than the space actually consumed, and the interface should say which figure it shows.
+
+- Keep units consistent within one answer and say whether figures are GB or GiB when the difference could confuse the comparison.
+
+- Exclude sensitive directories and individual filenames from any user facing occupancy view. Aggregate sizes by category are enough for the user to audit the total.
+
+## Clean up with verified results
+
+- Classify each cleanup candidate before deleting anything. Regenerable caches are safe to clear, tool bodies and models trade space against reinstall time, and user files are never deleted without the user naming them.
+
+- State the expected footprint before installing a large tool when it is known, and report the retained size and the cache cleanup option when the task finishes, so occupancy never arrives as a surprise.
+
+- Get the user choice before clearing a large cache or removing a retained tool, and say what keeping it saves later, such as avoiding a long reinstall.
+
+- Verify actual disk used again after a cleanup and report the measured change, not the logical size deleted. Release can be delayed or shared with retained files, so recheck before concluding that little was freed, and correct the earlier figure proactively when the number moves later.
+
+## Present capacity in a file app
+
+- Show total, used, remaining, percentage and a progress bar from the latest measurement, together with the app file and folder counts, usage by type, system and other usage, the measurement time and a manual refresh.
+
+- Present environment occupancy as a read only view subdivided by software, separate from the user files. Nothing in that view may be deleted, moved, renamed or downloaded, so auditing space cannot destroy a tool or system data.
+
+- Preserve existing user files when upgrading the app to add capacity features. Record file counts and sizes before the change, verify the same files afterward, and never rebuild an empty app over one that holds data.
+
+- Report which capacity and file features were actually tested and which were not, such as a file picker upload, a browser ZIP save or video seeking. A passing build audit is not proof those paths work for the user.
+
+## Keep scans recoverable and honestly dated
+
+- Bound every occupancy scan with a timeout that releases the scanning state on its own. A scan that never finishes must not leave the refresh control disabled with no error and no way to retry.
+
+- Keep the last completed breakdown visible while a rescan runs or after it times out, labeled with its completion time. Never present a stale breakdown beside a live capacity total as if both were current, and explain the gap when the two disagree.
+
+- Recheck the live scan state immediately before reporting a scan as stuck or asking the user to approve a repair. If the state has moved on since the earlier observation, report the current state and correct the earlier claim instead of building the request on it.
+
+## Keep the main view for operating
+
+- Put explanations, teaching text and capacity background in an overflow menu or help view, keeping the main view to the numbers and controls the user acts on. Long explanatory paragraphs do not belong above the file list.
+
+- Put secondary panels such as original and generated comparisons behind a toggle that starts hidden, and remember the choice. Show the panel only when the user turns it on instead of always occupying screen space.
+
+- Give each function one entry point. A large home card or banner that repeats a sidebar destination, a click to upload zone beside an upload button, or a status panel on the home view is clutter the user will ask to remove, so keep the home view for the files themselves.
+
+- Put status summaries on their navigation button as a small live indicator, such as used over total with a mini bar or ring, and show the full detail only when the user opens that view. Keep click to upload as a small toolbar button when drag and paste already cover the window.
+
+- Verify the collapsed layout on a phone sized view, where occupying panels cost the most, and confirm the toggle and overflow menu are reachable there.
+
+## Organize task generated files in a tree
+
+- Inventory the tasks that actually produced files before proposing a folder tree, and organize by task domain, then project, then production stage. Create stage folders only where a project has stages worth separating.
+
+- Give no folders to inquiry only work such as research, shopping questions, system or account checks unless the user asks to archive it. A drive for generated outputs fills with empty categories when every topic the user asked about becomes a folder.
+
+- Show the proposed tree before creating it and flag any conflict with routing rules the user already set, such as a class of files that must live elsewhere or be saved in two places, so the user decides the routing change rather than discovering it afterward.
+
+- Verify folder and file counts after creating the tree and after any move, keep paired originals and results together, and move existing files into new folders only after the user approves. Put a file whose category is unclear in an unclassified folder and tell the user instead of guessing a home for it.
+
+## Handle gestures the test environment cannot simulate
+
+- Name the untested part before the user tests it. Pinch zoom, swipe to change image, touch drag in an editor and dragging files in from the operating system often cannot be simulated in the build environment, so say which part was verified by code inspection or buttons and which part only the user device can prove, and never report such a fix as done.
+
+- Ask one diagnostic question at the first failure that splits the layers, instead of shipping another version. For drag upload ask whether any drop prompt appears on drag in, since no prompt means the event never reached the page while a prompt with no upload means the upload path failed. Paste upload working proves the upload pipeline, and the same app working in a browser but not in a host app points at the host window intercepting the event.
+
+- Preserve the requested scope while diagnosing. A fallback such as paste or click to select is an equal route to the same folder, not a reason to shrink a whole window drop area to a dashed box or to add a second upload entry.
+
+- Stop iterating blind after two failed user tests of the same gesture. Lay out what each version changed and what the evidence shows, say plainly when the remaining layer is outside the app code, and offer the browser route plus a report to the host team with user approval instead of asking the user to retest a further guess.
+
+## Make editors save safely under concurrent change
+
+- Base the save conflict check on the content version actually loaded, not on a file modification time. Renames, moves and description edits must not block a normal save.
+
+- Give a real conflict an exit instead of a dead end. Offer save as a copy, reload the newer version, or overwrite after explicit confirmation, and keep the user edits intact until they choose.
+
+- Test the save path after an external change to the same file, not only a clean edit and reopen. The assistant updating a file the user is editing is exactly the case that must not strand the user.
+
+- State format limits in the interface before overwrite, such as a document format losing complex layout on save back or plain text keeping no formatting, and offer save as a copy beside overwrite.
+
+## Share files only in a form the platform proves
+
+- Establish which sharing form the user means before building anything. A share address the recipient clicks to download, and a file delivered into a chat conversation for the recipient to tap, are the forms users expect from a network drive, and each depends on a platform capability outside the app code.
+
+- Prove the recipient path end to end before building the sharing interface. For a share address that means the space can actually publish a public link without a content review block, the published copy stays in sync with newly created share records, and an external open reaches the file and downloads it. For chat delivery that means the system share sheet actually opens from inside the host app on the user device. Internal link creation, expiry and cancellation tests prove none of this.
+
+- Say so before building when neither form works, and offer a route outside the app only as a separate choice, such as generating a download link for a named file through file hosting. Do not substitute download then attach manually, copy share text, or similar workarounds and present them as the sharing feature fixed.
+
+- Build sharing controls only after the recipient path is proven. Then let the user share one file, several files or a folder through a link that shows recipients only what was shared, with a chosen expiry or no expiry, cancellation that invalidates the link, and a management view of links, expiry and download counts, and disclose any first use step the platform requires.
+
+## Keep a shareable specification generic and current
+
+- When the user wants a prompt or specification describing their app to share with others, strip every personal element before delivery. Their folder tree, task and project names, account paths and routing destinations stay out, and only the generic principles remain, such as organizing by domain then project then stage.
+
+- Scan the finished text for the personal names and paths it must not contain, and file it in its own folder rather than loose in the root.
+
+- Update that specification in place after each feature change, only with behavior that has been verified, and remove the superseded version so one current copy remains. Write host limitations honestly, such as a host app intercepting drag events while a browser accepts them, instead of promising the feature everywhere.
+
+## Available connectors
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Alternatives for better results
+
+- Offer an export of all user files before any cleanup or app rebuild that touches stored data, so the user holds a copy outside the environment.
+
+- Suggest a periodic occupancy summary only when the user asks for one, since capacity changes slowly and unasked reports become noise.
+
+---
+
+### 104. reference-anchored-visual-generation
+
+> 檔案：`agents/muse/skills/reference-anchored-visual-generation/SKILL.md`
+
+# Reference Anchored Visual Generation
+
+## Anchor identity and composition
+
+- Read the reference images and any standing visual baselines in memory before generating, and treat those baselines as constraints rather than suggestions.
+
+- Write a short lock list before each generation covering identity features, art style, aspect ratio, relative sizes, text, background and the spatial relationship between subjects and key objects.
+
+- Change only the attribute the user asked to change and keep every locked feature unchanged, especially when adjusting age, build, maturity or stylization.
+
+- Treat percentage requests as a direction and a rough magnitude, then choose a sane composition first so the result stays physically plausible and recognizable.
+
+- Check spatial logic before delivery, including what each subject faces, where screens and props sit, whether feet and bodies are grounded, and whether relative heights read naturally.
+
+## Verify every revision before preview
+
+- Compare the revised image side by side with the previous version and the reference before sending it.
+
+- Confirm the requested change is clearly visible at normal viewing size and that no locked feature drifted. Regenerate when either check fails instead of claiming an adjustment that barely shows.
+
+- Give every preview and revision a new filename and never overwrite a file already sent, so the user cannot be shown a cached older version.
+
+- Report briefly what changed and what you checked, and name any remaining mismatch plainly instead of asking the user to find it.
+
+## Animate without style or motion drift
+
+- Start animation from the approved static image as the first frame and state the style lock explicitly in the generation prompt, including rendering style, eye and face proportions, surface finish and lighting.
+
+- Keep the camera, background, composition and text fixed unless the user asked them to move, and add no new objects during the motion.
+
+- Require real articulated movement driven through the relevant joints, such as a wrist and arm carrying a waving hand, and reject local warping or jelly distortion that only imitates movement.
+
+- Inspect frames at the start, the motion peak and the return to the start, checking faces, animals, hands, text and background for drift toward another style.
+
+- Trim the clip to the segment before drift begins when the opening is clean, and remove any opening frames that flash the reference sheet.
+
+- Loop with forward playback and a short fade back to the first frame, and never reverse one-way phenomena such as fireworks, falling objects or splashing water to fake a loop.
+
+## Build segmented narrated video
+
+- Judge whether the chosen format can hold character consistency for the whole piece, and switch to a more consistent format when live action or another style keeps replacing the characters.
+
+- Make one character sheet and re-anchor every segment to that same sheet, because continuing from the previous segment compounds drift across segments.
+
+- Lock the aspect ratio in both the reference canvas shape and the prompt, and confirm subtitle and narration language and accent requirements before generating the full set.
+
+- Check each segment seam for character identity, framing, subtitles and reference sheet flashes before assembling the final video.
+
+## Save and clean up
+
+- Save finished files to the destination in the user's standing instructions, which outrank any generic path named in an imported skill document.
+
+- Resolve a destination the user names in their own words against spaces, apps and folders already established in the conversation and standing instructions before mapping it to a well known external service with a similar name. Ask one question when two established destinations still fit, rather than saving to the guessed one and moving the files afterward.
+
+- When restyling a photo the user supplied, save a copy of the original photo in the same destination folder as the styled result, with paired names that make the match obvious, unless the standing instructions for that task say otherwise.
+
+- Verify the saved files by listing or searching the destination after writing, checking the original and the result are both there when they were saved as a pair. Only then remove temporary working copies when the standing instructions say to keep a single copy, and never remove the paired original as part of that cleanup.
+
+## Available connectors
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Alternatives for better results
+
+- Generate one approved still first and get its composition right before spending effort on animation or a full segment set.
+
+- Ask one clarifying question when a correction could target more than one version or variant, instead of editing the wrong artifact.
+
+- Offer a textless variant when baked in text keeps drifting, so text can be added as a fixed overlay afterward.
+
+---
+
+### 105. shopping-source-provenance
+
+> 檔案：`agents/muse/skills/shopping-source-provenance/SKILL.md`
+
+# Shopping Source Provenance
+
+## Treat a named source as a constraint
+
+- Apply this correction when the user names where recommendations must come from, such as posts on named platforms in a given year, for a named audience or occasion. The base shopping skill supplies everything else.
+
+- Read a named source as a hard constraint, not as inspiration. Gift planning guidance to make most suggestions your own applies only when the user has not constrained the source.
+
+- Carry the source constraint through every refinement batch. A new budget, style, category or count narrows the sourced set and never silently replaces it with your own swaps.
+
+- Say so before presenting a batch when the sourced set cannot fill it, and return fewer items rather than padding the list. Add your own suggestions only in a clearly separated, labeled section, and let the user choose whether to widen the source.
+
+- Label every item with its source status in the item itself, such as the platform, post date and link for a verified post, or own suggestion with no source post found. A disclaimer at the top of the list does not cover items that read as sourced.
+
+- State when a post targets a different audience than the user asked for, instead of letting inclusion in the list imply it was shared for that audience.
+
+## Verify every numbered item
+
+- Verify the price, size, stock and delivery timing of every item in a numbered list the user will choose from by number, not only the top five. A hard budget makes an unverified price a wrong recommendation, not a detail.
+
+- Take each price from the product page or catalog record for that exact variant. Never carry a price from a search snippet, a price comparison listing or a sibling variant into the list as fact.
+
+- Mark any price you could not verify on the product page as unverified in that item, and do not rank or recommend the item on that price. Drop the item when its only claim to fit the budget is the unverified price.
+
+- Recheck the full list against the budget and deadline before sending it, so a correction does not have to follow the recommendation.
+
+## Show matching images inline
+
+- Attach each image directly in the chat when the user asks to see pictures outside a shopping widget. Do not send external image URLs as markdown and assume they render.
+
+- Check each staged image against its item before sending, covering product type, character or variant and whether it duplicates another item's image. Replace a mismatch instead of captioning around it.
+
+- Label an image as illustrative in its own caption when it is not the exact listing being priced, and never let an illustrative image imply a size, color or variant the listing does not confirm.
+
+## Available connectors
+
+- [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) for reading Facebook posts.
+
+- [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) for reading Instagram posts.
+
+- [Threads](/opt/hatch/connectors/threads/CONNECTOR.md) for reading Threads posts.
+
+- [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) for product records with prices and images to verify a sourced item against.
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Alternatives for better results
+
+- Search each named platform separately and note the post date and target audience for every candidate before building a batch, so a later refinement filters a known sourced set instead of starting from memory.
+
+---
+
+### 106. vocal-removal-accompaniment
+
+> 檔案：`agents/muse/skills/vocal-removal-accompaniment/SKILL.md`
+
+# Vocal Removal and Accompaniment
+
+## Pin down the version and the source
+
+- Confirm which recording, language version and arrangement the user means before making anything, because one song title often covers several versions in different keys.
+
+- Turn a vague key request such as a female key into a named key with the user, and state the original key and the shift in semitones when you can verify them.
+
+- Search for an official instrumental or karaoke release first, since it beats any separation result.
+
+- Ask the user to upload a recording they legitimately have when no official accompaniment exists, and offer a newly arranged backing track in the target key as the other route.
+
+- Decline to download a commercial recording from a streaming or video site for separation, and give the upload route and the new arrangement route instead of a long explanation.
+
+## Compare supplied sources by measurement
+
+- Measure every candidate file with `ffprobe` for duration, bitrate and sample rate, and with an `ffmpeg` loudness pass for integrated LUFS and true peak, before recommending one.
+
+- Check the spectrum cutoff when bitrates differ a lot, because a high bitrate file with nothing above about 15 to 16 kHz is likely an upconverted copy of a lower quality source.
+
+- Prefer the source with less compression damage for separation even when its loudness is nearly the same, since artifacts turn into watery residue after separation.
+
+- Attenuate a source whose true peak is above 0 dBTP by about 3 dB before separation so clipping is not amplified, then restore loudness at the end.
+
+- Present the measured numbers and one clear recommendation, then let the user pick the source before the long run starts.
+
+## Set the time expectation before starting
+
+- Check for an already installed separator and downloaded model in the workspace before installing anything, and reuse them when they exist.
+
+- Before any first time download or install, tell the user the tool or model name, its source, what it is for, that it goes only in the Muse workspace, and how long setup should take, then wait for their go-ahead. Never install anything on the user's own device or account without explicit consent for that install.
+
+- Tell the user the expected duration in the message that starts the work, separating first time setup from the separation itself.
+
+- Warn that a first time install of a separation tool plus model download can take tens of minutes on a slow connection, and that CPU separation of one song takes roughly twice the song length, about 9 minutes for a song under 5 minutes.
+
+- Send one short update when the work passes the estimate you gave, naming what stage it is in, instead of waiting for the user to ask.
+
+- Keep small progress silent otherwise when the user has asked for that, since the estimate and the overrun update already cover the wait.
+
+## Separate and normalize
+
+- Use a maintained stem separation tool with an instrumental model, and treat `audio-separator` with the `UVR-MDX-NET-Inst_HQ_3.onnx` model and its single stem instrumental option as one verified route rather than the only route.
+
+- Run the separation in the background with `muse.exec` and keep the input, model and output paths under the workspace so an interrupted run can resume without reinstalling.
+
+- Normalize the separated accompaniment to about -14 LUFS with true peak near -1 dBTP, because removing the vocal usually leaves the track far too quiet, around -21 LUFS in one measured case.
+
+- Verify the finished file for duration, bitrate and loudness before delivery, and report those numbers with the file.
+
+- Name the residue tradeoff when delivering, and offer a more aggressive model rerun only as a choice, since it can leave the accompaniment sounding duller.
+
+## Available connectors
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Alternatives for better results
+
+- Arrange a fresh backing track in the exact target key when the user mainly needs a singable key and no clean source exists.
+
+- Try a more aggressive separation model on a short chorus excerpt first when residue matters, and compare before rerunning the whole song.
+
+- Ask for a lossless or CD rip source when both supplied files show a low spectrum cutoff, since source quality caps the result.
+
+---
+
+### 107. family-pet-sticker-generator-OPENCODE版-v1
 
 > 檔案：`agents/opencode/skills/family-pet-sticker-generator-OPENCODE版-v1/SKILL.md`
 
@@ -12117,7 +12663,7 @@ Start-Process $exe -ArgumentList @(
 
 ## 【Agent 備份（可能為舊版）】
 
-### 103. chengyu-four-panel-comic
+### 108. chengyu-four-panel-comic
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/chengyu-four-panel-comic/SKILL.md`
 
@@ -12238,7 +12784,7 @@ python assets/build_sheet.py comic.json --pdf
 
 ---
 
-### 104. exam-board-html
+### 109. exam-board-html
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/exam-board-html/SKILL.md`
 
@@ -12312,7 +12858,7 @@ description: 使用者上傳學校的考試資訊／考程公告（定期評量�
 
 ---
 
-### 105. zhuyin-hanzi-tracing-pdf
+### 110. zhuyin-hanzi-tracing-pdf
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/zhuyin-hanzi-tracing-pdf/SKILL.md`
 
@@ -12378,7 +12924,7 @@ description: 把國字／注音習作（PDF、JPG、PNG）指定的頁數或檔�
 
 ---
 
-### 106. 國小國語期中期末複習學習單生成技能
+### 111. 國小國語期中期末複習學習單生成技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末複習學習單生成技能/SKILL.md`
 
@@ -12457,7 +13003,7 @@ description: 為國小（特別是資源班、識字與理解較弱的學生）�
 
 ---
 
-### 107. 國小國語期中期末試卷命題技能
+### 112. 國小國語期中期末試卷命題技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語期中期末試卷命題技能/SKILL.md`
 
@@ -12656,7 +13202,7 @@ description: 為國小國語資源班／個學學生出期中、期末評量試�
 
 ---
 
-### 108. 國小國語生字語詞習寫單技能
+### 113. 國小國語生字語詞習寫單技能
 
 > 檔案：`agents/claude-cloud-teaching-tools/backups/skills/國小國語生字語詞習寫單技能/SKILL.md`
 
@@ -12721,7 +13267,7 @@ description: 依指定課次的生字與語詞，產生國小國語「生字語�
 
 ## 【其他】
 
-### 109. chinese-word-card-data
+### 114. chinese-word-card-data
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/chinese-word-card-data/SKILL.md`
 
@@ -12792,7 +13338,7 @@ description: "Create fixed-format Traditional Chinese word-card data files from 
 
 ---
 
-### 110. cross-device-worklog
+### 115. cross-device-worklog
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/cross-device-worklog/SKILL.md`
 
@@ -12849,7 +13395,7 @@ With the account-level custom instruction enabled, the full remote skill collect
 
 ---
 
-### 111. idiom-layered-teaching-presentation
+### 116. idiom-layered-teaching-presentation
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/idiom-layered-teaching-presentation/SKILL.md`
 
@@ -12937,7 +13483,7 @@ description: 為國小國語成語製作大型圖像、逐字釋義配圖與三�
 
 ---
 
-### 112. kahoot-quiz-creator
+### 117. kahoot-quiz-creator
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/SKILL.md`
 
@@ -12992,7 +13538,7 @@ metadata:
 
 ---
 
-### 113. kahoot-cli
+### 118. kahoot-cli
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/kahoot-quiz-creator/tools/kahoot-cli/SKILL.md`
 
@@ -13077,7 +13623,7 @@ description: 當使用者要求「到 Kahoot 出題」、「建立 Kahoot 遊戲
 
 ---
 
-### 114. shutdown-sync
+### 119. shutdown-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/shutdown-sync/SKILL.md`
 
@@ -13110,7 +13656,7 @@ description: 整理、備份並推送工作日誌，準備安全交接。使用�
 
 ---
 
-### 115. startup-sync
+### 120. startup-sync
 
 > 檔案：`backups/20260915-before-full-skill-sync/skills/startup-sync/SKILL.md`
 
