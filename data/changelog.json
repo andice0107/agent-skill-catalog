@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-25",
+      "agent": "claude-setup-msi",
+      "action": "新增版本",
+      "skills": [
+        "guoyu-exam-paper"
+      ],
+      "summary": "國小國語期中期末試卷命題：原本只有 Claude 雲端版，新增共用版，所有 agent 都能使用。"
+    },
+    {
+      "date": "2026-12-25",
       "agent": "claude-cloud",
       "action": "新增版本",
       "skills": [
