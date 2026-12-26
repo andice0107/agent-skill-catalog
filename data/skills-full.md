@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：fc9248f8827bd0eec4361f08a98ab9feac3f4550
-- 產生時間：2026-12-26 17:50
+- 來源版本：81f90dbe4ae128fb7608ae3705802a10c512f7c7
+- 產生時間：2026-12-26 18:01
 - 目錄技能數：109 筆
 - 全文收錄：121 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱、帳號路徑與校名已遮蔽；技能原作者署名保留
@@ -4517,7 +4517,7 @@ description: 【多風格教學動畫影片（andice調整版，用 Lemo-Opuscar
 
 - 這是「寫程式畫動畫」，不花生圖額度，但會花比較多 AI 用量。原作估計一支片約 30～60 分鐘、用量不小；要做得快，就選「推薦風格」裡標「容易」的。
 - 要能執行程式的 agent（Claude Code、Codex、OpenCode、Antigravity 等）。只能聊天的 agent 做不了，請改寫交接說明給能做的 agent。
-- 第一次要下載工具：基本約 350 MB。**旁白照規定用 Google 台灣國語，要在老師的電腦上產生**，雲端連不到。
+- 第一次要下載工具：基本約 350 MB。旁白用 Google 台灣國語，雲端就能產生。
 
 ## 流程
 
@@ -4545,9 +4545,10 @@ sh scripts/get_library.sh demo whiteboard # 要參考某個風格的範例程式
 - 白板風格寫中文用 `scripts/wb-zh.js`（原作只有英文單線字）。完整例子在 `examples/qing-family/`，照著改最快。
 
 ### 6. 旁白
-1. 句子寫在 `lines.json`（`text` 是字幕，`say` 是要唸的，多音字在 `say` 換同音字），用 `python3 scripts/voice.py tsv <專案>` 轉成 `voice_tts.tsv`。
-2. 在老師的電腦跑 `skills/interactive-teaching-video/scripts/make_voice_google.ps1`，得到每句一個 mp3，放進專案的 `voices/`。
+1. 句子寫在 `lines.json`：`text` 是字幕，`say` 是要唸的，多音字在 `say` 換同音字。
+2. `python3 scripts/voice.py google <專案>`：直接產生 Google 台灣國語，每句一個 mp3，放在 `voices/`。雲端也能跑，**不必開老師的電腦**（2026-12-27 實測）。要重做某一句，先刪掉那個 mp3。
 3. `python3 scripts/voice.py dur <專案>` 量出每句長度，再重新匯出事件、混音、算圖，畫面會自動對上旁白。
+   （連不到 Google 時才用備案：`voice.py tsv` 轉稿，在老師電腦跑 `skills/interactive-teaching-video/scripts/make_voice_google.ps1`。）
 4. 還沒有旁白時可以先做「無旁白試看版」給老師看畫面，**要明說沒有旁白**，不可以用大陸口音或瀏覽器語音頂替。
 
 ### 7. 算圖、混音、包成播放網頁
@@ -4597,7 +4598,7 @@ python3 <本技能>/scripts/build_player.py <專案>/out/film.mp4 <專案>/event
 | `references/styles-zh.md` | 推薦風格（中文名、適合教什麼、難易） |
 | `scripts/get_library.sh` | 下載並固定風格庫版本 |
 | `scripts/wb-zh.js` | 白板風格的正體字與注音書寫外掛 |
-| `scripts/voice.py` | 產生旁白稿、量旁白長度 |
+| `scripts/voice.py` | 產生 Google 台灣國語旁白、量旁白長度 |
 | `scripts/build_player.py`、`template/player.html` | 把 mp4 包成播放網頁 |
 | `examples/qing-family/` | 〈青家族〉完整範例（部首＋青） |
 

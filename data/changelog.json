@@ -3,6 +3,16 @@
     {
       "date": "2026-12-27",
       "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "multi-style-teaching-animation",
+        "interactive-teaching-video"
+      ],
+      "summary": "Google 台灣國語旁白改為雲端就能產生，不必開老師的電腦。"
+    },
+    {
+      "date": "2026-12-27",
+      "agent": "claude-cloud",
       "action": "新增",
       "skills": [
         "multi-style-teaching-animation"
