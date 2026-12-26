@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-27",
+      "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "multi-style-teaching-animation"
+      ],
+      "summary": "新增「多風格教學動畫影片」：陳東甫老師分享的 Lemo-Opuscar 風格庫的 andice 調整版，做成可暫停、變速、注音開關的播放網頁。"
+    },
+    {
       "date": "2026-12-25",
       "agent": "claude-setup-msi",
       "action": "新增",
