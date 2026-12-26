@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "agents": {
     "shared": {
       "label": "共用庫（Codex／OpenCode）",
@@ -3241,6 +3241,58 @@
       "notes": "做法參考陳東甫老師分享的文章與示範作品；引擎與遊戲為本技能自寫。配音預設用 Google 台灣國語（在老師電腦上產生），也可用 Mac 美佳、Windows Hanhan 或老師的配音工具；多音字給電腦唸時換同音字。遊戲樂園的 🔊 題目只唸「紅色的字怎麼唸？」，不唸出答案詞語。遊戲樂園也能出數學、一般分類題（不限多音字），可用 build_park.py 單獨產生遊戲頁或塞進其他影片網頁。",
       "status": "啟用",
       "updated": "2026-12-08"
+    },
+    {
+      "id": "multi-style-teaching-animation",
+      "zh": "多風格教學動畫影片（andice調整版，Lemo-Opuscar，陳東甫老師分享）",
+      "en": "multi-style-teaching-animation",
+      "category": "簡報製作",
+      "functions": [
+        "從 99 種畫面風格挑一種做教學短片（白板手寫、黑板粉筆、火柴人、說明書插畫、蠟筆繪本、視覺筆記等）",
+        "附 16 種適合教學的推薦風格表",
+        "用程式畫動畫，不花生圖額度",
+        "白板風格可書寫正體字與注音",
+        "播放網頁：暫停接續、速度 0.5x～2x 不變聲、段落跳轉、字幕與注音可開關、全螢幕",
+        "考考你自動停下來，老師按了才公布答案",
+        "另附 mp4 影片檔"
+      ],
+      "scenarios": [
+        "國語部件與形近字講解",
+        "數學解題步驟講解",
+        "自然與社會概念講解",
+        "社會技巧、生活管理的步驟與規則",
+        "資源班課堂播放或學生自學"
+      ],
+      "purpose": "把一個教學重點做成指定畫面風格的 30～90 秒教學短片，並包成老師上課好操作的播放網頁。",
+      "when": "老師想要某一種畫面風格的教學影片時，例如白板動畫、黑板動畫、火柴人講解。先一次問完科目、單元、教學重點、年級與要不要降年段、風格、要不要注音，企劃與樣張確認後才做整支。影片後面要接遊戲關卡時改用「互動網頁教學影片」。",
+      "effect": "單檔播放網頁（滿版、可離線播放）＋ mp4 ＋注音核對表。",
+      "audience": "國小資源班與一般班學生；教師製作教材使用",
+      "triggers": [
+        "白板動畫",
+        "黑板動畫",
+        "手繪講解影片",
+        "火柴人動畫",
+        "換一種動畫風格",
+        "教學動畫影片",
+        "Opuscar",
+        "Lemo-Opuscar"
+      ],
+      "agents": [
+        {
+          "agent": "shared",
+          "name": "multi-style-teaching-animation",
+          "status": "啟用"
+        }
+      ],
+      "related": [
+        "interactive-teaching-video",
+        "illustrated-story-animation",
+        "social-scenario-story-video",
+        "zhuyin-vertical-text"
+      ],
+      "notes": "底層是 Lemo-Opuscar 風格庫（作者 Lemomo／LemoLab，陳東甫老師分享），原作不改、固定在檢查過的版本；說明文件為 CC BY-NC 4.0，自己做的影片不必標註。改成台灣正體字、Google 台灣國語旁白與教育部讀音，不採用原作的地圖規定、大陸口音旁白與簡體字型。需能執行程式的 agent；旁白要在老師電腦上產生。目前只實測過白板風格。",
+      "status": "啟用",
+      "updated": "2026-12-27"
     },
     {
       "id": "math-simplified-worksheet",
