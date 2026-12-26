@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：81f90dbe4ae128fb7608ae3705802a10c512f7c7
-- 產生時間：2026-12-26 18:01
+- 來源版本：a49cb4e0100c3c5bc0c31ec3c4231072f6d36278
+- 產生時間：2026-12-26 18:15
 - 目錄技能數：109 筆
 - 全文收錄：121 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱、帳號路徑與校名已遮蔽；技能原作者署名保留
@@ -4540,7 +4540,7 @@ sh scripts/get_library.sh demo whiteboard # 要參考某個風格的範例程式
 
 ### 5. 做動畫
 - 專案放在自己的資料夾，不要寫進 `$LIB`。每支片都是一個 `index.html`，提供 `window.render(t)`、`window.DUR`、`window.READY`。
-- **影片裡不要燒字幕**（原作預設會燒）。字幕交給播放網頁，注音才開得起來、關得掉。畫面下方 18% 留空。
+- **影片裡不要燒字幕**（原作預設會燒）。字幕交給播放網頁，注音才開得起來、關得掉。**畫面最下面 12% 不可以放任何教學內容**，那是字幕的位置（`build_player.py` 會抽格檢查並提醒）。
 - 所有時間由旁白長度推算，不要寫死；換上真的旁白時畫面會自動跟上。
 - 白板風格寫中文用 `scripts/wb-zh.js`（原作只有英文單線字）。完整例子在 `examples/qing-family/`，照著改最快。
 
@@ -4560,8 +4560,9 @@ node core/render/video.mjs <專案> --fps 24 --workers 4   # 44 秒的白板片�
 sh core/render/mux.sh <專案>/out/video.mp4 <專案>/mix.wav <專案>/out/film.mp4   # 需要 ffmpeg 7 以上
 python3 <本技能>/scripts/build_player.py <專案>/out/film.mp4 <專案>/events.json <輸出>.html --title "片名"
 ```
+- 播放網頁的版面（andice 2026-12-27 指定，不要改回去）：字幕**固定一行**、不擋教學內容，一句最多 20 字，超過就拆成兩句；影片撐滿螢幕高度，全部操作集中在右邊窄欄，下面不另外放一排；段落是小按鈕，速度用下拉選單；右欄不可留一大片空白。
 - `build_player.py` 吃 mp4，所以 **99 種風格都能用**同一個播放網頁。注音由 `zhuyin-vertical-text` 產生，會另存 `_注音核對表.md`。
-- ffmpeg 是 6 版時 `mux.sh` 會停下來；改用 `ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -crf 21 -pix_fmt yuv420p -c:a aac -movflags +faststart -shortest film.mp4`。
+- ffmpeg 是 6 版時 `mux.sh` 會停下來；改用 `ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -crf 21 -g 24 -pix_fmt yuv420p -c:a aac -movflags +faststart -shortest film.mp4`。
 - 在 Claude 的雲端環境，瀏覽器已裝好：設 `PLAYWRIGHT_CHROME` 指向它，不要再下載一次。
 
 ### 8. 交付前檢查
@@ -4569,7 +4570,7 @@ python3 <本技能>/scripts/build_player.py <專案>/out/film.mp4 <專案>/event
 - [ ] 考考你停下來時，**畫面和字幕都還沒露出答案**，按鈕沒蓋住題目。
 - [ ] 注音核對表從頭到尾看過，不只看多音字；拿不準的列給老師。
 - [ ] 實際按過：暫停後再按從同一個地方接、0.5 倍和 2 倍聲音不變調、注音開關、上一段下一段、全螢幕。
-- [ ] 1366×768、1920×1080 和平板直式都沒有左右大片空白、按鈕沒有擠掉。
+- [ ] 1366×768、1920×1080 和平板直式都沒有左右大片空白、按鈕上的字沒有斷成兩行；每一句字幕都是一行，而且沒有蓋到圖或字。
 - [ ] 旁白從頭聽一遍。
 
 ### 9. 交付

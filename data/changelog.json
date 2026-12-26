@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "multi-style-teaching-animation"
+      ],
+      "summary": "播放網頁改版：字幕固定一行不擋教學內容、操作集中在右側窄欄、速度改下拉選單。"
+    },
+    {
+      "date": "2026-12-27",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "multi-style-teaching-animation",
         "interactive-teaching-video"
       ],
