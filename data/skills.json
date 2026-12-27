@@ -1695,9 +1695,9 @@
         "電腦整理",
         "軟體更新"
       ],
-      "purpose": "盤點電腦上可更新的軟體，分成建議更新、需人工確認、不建議、已最新；macOS 查 brew／pip／npm／appcast，Windows 查 winget／scoop／Chocolatey／pip／npm／登錄檔。沒特別說不要的建議更新項目直接更新，只有發現需確認的項目才詢問；更新時回報進度，最後清理安裝檔。",
+      "purpose": "盤點電腦上可更新的軟體，分成建議更新、需人工確認、不建議、已最新；macOS 查 brew／pip／npm／appcast，Windows 查 winget／scoop／Chocolatey／pip／npm／登錄檔。沒特別說不要的建議更新項目直接更新，只有發現需確認的項目才詢問；更新時回報進度，最後清理安裝檔。macOS 更新 App 前會先存壓縮備份，每個 App 只留前一版，可換回舊版。",
       "when": "說「檢查有沒有更新」「把軟體更新到最新」「更新檔清一清」時；在 Windows 上要盤點已安裝軟體時也適用。 只處理第三方軟體；Windows 系統更新請用 windows-system-update，macOS 系統更新請用 macos-system-update。",
-      "effect": "更新清單（版本未知者標「需人工確認」）、使用者排除的項目列在「已排除」、更新進度回報與清理結果。",
+      "effect": "更新清單（版本未知者標「需人工確認」）、使用者排除的項目列在「已排除」、更新進度回報、App 前一版備份（macOS）與清理結果。",
       "audience": "使用者",
       "triggers": [
         "檢查更新",
@@ -1719,8 +1719,8 @@
         "macos-system-optimize"
       ],
       "status": "啟用",
-      "updated": "2026-12-19",
-      "notes": "2026-11-16 新增排除名單機制（Uninstall Tool 固定不更新，可用 --exclude 臨時排除）與「預設授權」原則；Windows 系統更新分出為 windows-system-update。 2026-12-19 補 macOS：Homebrew 升級後跑 brew linkage --test 並實測 ffmpeg 等工具、清理回報分開寫垃圾桶未釋放的量、可選 mas 盤點。"
+      "updated": "2026-12-27",
+      "notes": "2026-11-16 新增排除名單機制（Uninstall Tool 固定不更新，可用 --exclude 臨時排除）與「預設授權」原則；Windows 系統更新分出為 windows-system-update。 2026-12-19 補 macOS：Homebrew 升級後跑 brew linkage --test 並實測 ffmpeg 等工具、清理回報分開寫垃圾桶未釋放的量、可選 mas 盤點。 2026-12-27 macOS：App 備份改存 zip，每個 App 只留前一版，更舊的自動刪除；.app 不再移到垃圾桶，避免 Pearcleaner 連帶移走使用中 App 的設定。"
     },
     {
       "id": "web-image-gen",
