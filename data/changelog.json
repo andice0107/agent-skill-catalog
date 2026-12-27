@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：把角色改成半身時，手肘和披風不會再被切掉，旁邊的星星、花瓣也會留著。"
+    },
+    {
+      "date": "2026-12-27",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：加入像素風動態貼圖，角色的表情和動作真的會動，並補上送審前要檢查的項目。"
     },
     {
