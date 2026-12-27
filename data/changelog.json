@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：加入像素風動態貼圖，角色的表情和動作真的會動，並補上送審前要檢查的項目。"
+    },
+    {
+      "date": "2026-12-27",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：角色不可以太小，打包時自動檢查並擋下太小的圖，可改成半身。"
     },
     {
