@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "agent": "claude-mac",
+      "action": "更新",
+      "skills": [
+        "third-party-software-update"
+      ],
+      "summary": "第三方軟體更新：Mac 更新 App 前改存壓縮備份，每個 App 只留前一版，更舊的自動刪除；清理時不再把 App 丟進垃圾桶，避免使用中的設定被一起移走。"
+    },
+    {
+      "date": "2026-12-27",
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [

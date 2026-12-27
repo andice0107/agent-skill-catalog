@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：018a10df9672904ed61cc025427d09977c4588e2
-- 產生時間：2026-12-27 13:04
+- 來源版本：27c1f34dcbb8119cb403d3c4fe870be9d316e1fa
+- 產生時間：2026-12-27 23:28
 - 目錄技能數：109 筆
 - 全文收錄：121 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱、帳號路徑與校名已遮蔽；技能原作者署名保留
@@ -5927,7 +5927,9 @@ metadata:
    - 單一工具呼叫可能超過 2 分鐘時，先送一行「仍在處理〈項目〉，預計〈時間〉」，再繼續
 3. **不得批次做完才一次報告。** 一次更新 10 項就要有 10 組「開始／完成」紀錄。
 4. **使用者沒說不要的「建議更新」項目直接處理，不必再問。** 「需人工確認」須使用者逐項回覆才處理；「不建議」「可延後」依規則 6 略過並告知，除非使用者逐項指名。
-5. **刪除一定先問。** 先列清單、等明確確認（「刪」「可以」「1,3,5」），才執行；一律先移垃圾桶。
+5. **刪除一定先問。** 先列清單、等明確確認（「刪」「可以」「1,3,5」），才執行；先移垃圾桶。
+   - **唯一不用問的例外（使用者 2026-12-27 指示）**：舊版 App 備份每個 App 只留前一個版本，更舊的備份由 `scripts/app_backup.py` 自動直接刪除，刪了哪一版要回報。
+   - **macOS 的 `.app` 絕不移到垃圾桶。** Pearcleaner 等工具會監看垃圾桶，把 `.app` 進垃圾桶當成解除安裝，連同使用中 App 的設定與資料一起移走（2026-12-19、12-27 實際發生過）。
 6. **不降版、不硬裝、不裝測試版。** 來源版本比已安裝舊就跳過並說明；只有 beta 就延後；分批推送的版本等官方推送。
 7. **不動系統與個人資料。** 不刪 `/Applications`、文件、桌面、專案資料；不代登入、不索取帳密。
 8. **需要系統管理員權限時停下來請使用者授權**，不要默默 `sudo`。
@@ -6099,7 +6101,7 @@ A 表直接做；B 表（需人工確認）只在使用者逐項回覆後才做�
 - Homebrew 升級前確認 `brew outdated` 顯示的方向是「舊→新」，若反過來就是降版陷阱，跳過。
 - pip 用該環境自己的 Python：`<venv>/bin/python -m pip install -U <套件>`，不要用系統 pip。
 - npm 全域套件用 `npm install -g <套件>@latest`；出現 install-scripts 警告時如實回報，不自行放寬。
-- 更新前把舊版 App 備份到 `~/Downloads/app-backups/<App>-<舊版>.app`（`ditto`），供退回。
+- macOS 更新 App 前，用 `scripts/app_backup.py backup "<App>"` 把現在的版本存成 `~/Downloads/app-backups/<App>-<版本>.zip`，供退回。腳本會先檢查壓縮檔完整，再自動刪掉同一個 App 更舊的備份，**每個 App 只留前一版**。不要自己用 `ditto` 複製 `.app` 當備份。
 - 更新前確認磁碟空間足夠（至少留 5GB）。
 - **macOS Homebrew 升完整批後一定要跑 `brew linkage --test`**，並實際執行常用工具（`ffmpeg -version`、`magick -version` 等）。函式庫改名（例如 x265 升版後 `libx265` 版號改變）時，Homebrew 不一定會連帶重裝相依套件，工具會直接打不開；發現斷線就 `brew reinstall <該套件>`，再驗證一次。
 
@@ -6129,7 +6131,7 @@ A 表直接做；B 表（需人工確認）只在使用者逐項回覆後才做�
 | 項目 | 原因 |
 ...
 
-備份位置：~/Downloads/app-backups/（AppCleaner-3.6.8.app）
+備份位置：~/Downloads/app-backups/（AppCleaner-3.6.8.zip，只留前一版；已刪除更舊的 3.6.7）
 ```
 
 ## 第 6 步：清理盤點（只列不刪）
@@ -6143,9 +6145,9 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 
 呈現時分成三類，並標明建議：
 
-- **建議刪除**：本次下載的安裝檔、已確認新版可用的舊版備份。
+- **建議刪除**：本次下載的安裝檔、舊做法留下的 `.app` 備份（也可改用 `app_backup.py tidy` 轉成 zip）。
 - **可刪但非必要**：套件快取（刪了下次會重新下載）。
-- **建議保留**：設定備份（例如輸入法、系統設定 plist）、授權檔、還在觀察的舊版。
+- **建議保留**：設定備份（例如輸入法、系統設定 plist）、授權檔、每個 App 的前一版備份 zip（使用者要更多空間時才刪）。
 
 結尾固定問：「要刪哪幾個編號？也可以說『全部建議刪除的』。」
 
@@ -6157,7 +6159,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py --delete 1,3,5
 ```
 
-腳本會把檔案移到系統垃圾桶（可救回），套件快取改用官方清理指令。
+腳本會把檔案移到系統垃圾桶（可救回），套件快取改用官方清理指令；舊做法留下的 `.app` 備份會直接刪除、無法救回，詢問時要先說明。
 刪完立刻回報：
 
 ```
@@ -6166,16 +6168,16 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 | # | 項目 | 大小 | 結果 |
 |---|---|---|---|
 | 1 | Obsidian-1.15.0.dmg | 222 MB | 已移至垃圾桶 |
-| 3 | AppCleaner-3.6.8.app | 9 MB | 已移至垃圾桶 |
+| 3 | AppCleaner-3.6.8.app | 9 MB | 已直接刪除 |
 
-合計釋放約 231 MB。垃圾桶尚未清空，要徹底刪除再跟我說。
+已釋放約 9 MB；另有 222 MB 在垃圾桶，清空後才會釋放。
 失敗：無。
 ```
 
 若有失敗，逐項寫原因（權限、檔案使用中、路徑不存在），不要籠統寫「部分失敗」。
 最後補一句垃圾桶目前是否清空，以及哪些是刻意保留的。
 
-**macOS 要特別講清楚**：移到垃圾桶的檔案仍占用系統碟，清空垃圾桶後才會真的釋放；回報「實際增加的可用空間」時要把「在垃圾桶裡、尚未釋放」的量分開寫。使用者要清空垃圾桶時，用 `macos-system-optimize` 的 `EmptyTrash`（需使用者確認）。
+**macOS 要特別講清楚**：移到垃圾桶的檔案仍占用系統碟，清空垃圾桶後才會真的釋放；回報「實際增加的可用空間」時要把「在垃圾桶裡、尚未釋放」的量分開寫。使用者要清空垃圾桶時，用 `macos-system-optimize` 的 `EmptyTrash`（需使用者確認）。清空前先看垃圾桶有沒有 `<App 名稱>_<日期時間>` 這種資料夾；有的話可能是被 Pearcleaner 移走的 App 設定，先查 `~/Library/Application Support/Pearcleaner/UndoHistory.json` 並放回，再清空。
 
 ---
 
@@ -6192,7 +6194,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 | npm 全域套件安裝腳本被擋 | 如實回報套件名稱與原因，由使用者決定是否允許 |
 | 權限不足 | 停下說明需要管理員權限的指令，請使用者授權或自行執行 |
 | 磁碟空間不足 | 先做第 6 步清理，再繼續更新 |
-| 更新後開不起來 | 立即停止該批，從備份還原舊版，回報錯誤訊息 |
+| 更新後開不起來 | 立即停止該批，關閉該 App 後用 `scripts/app_backup.py restore "<App>"` 換回前一版，回報錯誤訊息 |
 | Homebrew 套件升級後其他工具打不開（函式庫斷線） | `brew linkage --test` 找出斷線套件，`brew reinstall <套件>`，再實際執行驗證 |
 
 ## 平台細節
@@ -6208,6 +6210,7 @@ python3 <工作庫>/skills/third-party-software-update/scripts/cleanup_scan.py -
 - [ ] 是否有項目被默默跳過而沒說明？
 - [ ] 刪除前是否取得明確確認？
 - [ ] 刪除後是否逐項回報結果與釋放空間？
+- [ ] macOS：App 備份是不是 zip、每個 App 只留前一版？有沒有任何 `.app` 被移到垃圾桶？（不得）
 - [ ] 有沒有把「無法確認」講成「已是最新」？
 - [ ] macOS：Homebrew 升級後有沒有跑 `brew linkage --test` 並實測常用工具？
 
