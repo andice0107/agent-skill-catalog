@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-29",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "whiteboard-guoyu-hanzi-idiom"
+      ],
+      "summary": "共用畫布的國語生字、字音字形、成語教材：成語改成一頁只教一個成語，配一張只畫這個成語的圖，學生比較容易看懂；教完 2～4 個成語再接一頁題目。生字、字音字形的做法沒有改。"
+    },
+    {
       "date": "2026-12-28",
       "agent": "claude-cloud",
       "action": "更新",
