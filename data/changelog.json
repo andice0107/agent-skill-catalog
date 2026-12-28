@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-28",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "生成並上架 LINE 貼圖：規劃新台詞前，會先和已經上架的貼圖比對，用語、情境和畫面都避開做過的；每次送審後把新的一組補進清單。"
+    },
+    {
       "date": "2026-12-27",
       "agent": "claude-mac",
       "action": "更新",
