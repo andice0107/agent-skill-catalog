@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "生成並上架 LINE 貼圖：加上人物像素動態貼圖的做法，用過的用語紀錄補到 18 組、480 張；上架時會把壓縮檔直接放進電腦的下載資料夾，方便上傳。"
+    },
+    {
+      "date": "2026-12-28",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "生成並上架 LINE 貼圖：加上一份依情境整理的「用過的用語紀錄」，列出做過的用語和還沒做過的情境，沒有終端機的 agent 也能直接對照。"
     },
     {
