@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "生成並上架 LINE 貼圖：試過把人物放大成只有頭和肩膀的近景，看過對照後決定維持原本的半身、全身構圖，動作和道具比較完整、也比較活潑有趣。技能記下這個決定，並補上 LINE 貼圖的尺寸上限說明；做法沒有改。"
+    },
+    {
+      "date": "2026-12-29",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "whiteboard-guoyu-hanzi-idiom"
       ],
       "summary": "共用畫布的國語生字、字音字形、成語教材：成語改成一頁只教一個成語，配一張只畫這個成語的圖，學生比較容易看懂；教完 2～4 個成語再接一頁題目。生字、字音字形的做法沒有改。"
