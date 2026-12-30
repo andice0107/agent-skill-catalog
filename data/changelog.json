@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-31",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "生成並上架 LINE 貼圖：以後只換你點名要換的句子，你要留的、沒說要換的都不動。想建議換掉的會先列成表，你說要換才換；你新給的句子會放進新的系列，不會拿去頂替別的句子。用台灣說法這一條，只管新想的句子。"
+    },
+    {
       "date": "2026-12-30",
       "agent": "claude-cloud",
       "action": "更新",
