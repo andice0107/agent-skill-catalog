@@ -8,6 +8,16 @@
         "line-sticker-creator-publisher",
         "web-image-gen"
       ],
+      "summary": "生成並上架 LINE 貼圖：多了一支修圖工具，嘴邊灰影、眼珠歪、毛上綠光這類小問題直接修，不用整張重畫；兩行手寫字的底線不會再蓋住頭頂，直排字的句號在深色聊天室也看得清楚。網頁生圖通用技能：同一張可以一次畫兩版來挑。"
+    },
+    {
+      "date": "2026-12-30",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher",
+        "web-image-gen"
+      ],
       "summary": "生成並上架 LINE 貼圖：以後只要說「提供所有範本給我看」，就會直接秀出三張總覽圖給你挑。第三張是新補畫的，收了以前的八種畫風、像素真動作、只有字會跳和八種文字排法，每一種都有代號。網頁生圖通用技能：不需要參考圖時，用你正在用的 Chrome 就能生圖，不必等 Mac 開機。"
     },
     {
