@@ -5,6 +5,16 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "line-sticker-creator-publisher",
+        "web-image-gen"
+      ],
+      "summary": "生成並上架 LINE 貼圖：以後只要說「提供所有範本給我看」，就會直接秀出三張總覽圖給你挑。第三張是新補畫的，收了以前的八種畫風、像素真動作、只有字會跳和八種文字排法，每一種都有代號。網頁生圖通用技能：不需要參考圖時，用你正在用的 Chrome 就能生圖，不必等 Mac 開機。"
+    },
+    {
+      "date": "2026-12-30",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "line-sticker-creator-publisher"
       ],
       "summary": "生成並上架 LINE 貼圖：以後每次規劃，第一步都會先依主題幫你設計風格（靜態或動態）和字型，附樣張給你確認，再寫台詞、畫圖。同時收進 8 種會動的做法、12 種文字樣式、字型授權說明和範例圖，指定代號就能直接套用。"
