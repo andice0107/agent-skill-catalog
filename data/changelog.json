@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：給使用者看的頁面要做成一個檔案，圖全部放在裡面，單獨打開也看得到；新增轉換工具。"
+    },
+    {
+      "date": "2027-01-02",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：人物設定直接寫進技能，提示詞由工具產生；每次生完圖，agent 要自己和參考圖並排看是不是同一個人，不像或有瑕疵就自己重畫。"
     },
     {
