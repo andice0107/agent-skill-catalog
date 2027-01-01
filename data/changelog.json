@@ -5,6 +5,15 @@
       "agent": "claude-cloud",
       "action": "更新",
       "skills": [
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "LINE 貼圖技能：可以做「表情包」了。只畫臉、表情誇張、字很少，有五種畫風可以選：3D 大臉、欠揍手繪、黑白漫畫、色塊五官、大鼻子貼鏡頭，總覽圖上都看得到。像照片的寫實畫法不收，因為很難每次都畫得準。"
+    },
+    {
+      "date": "2027-01-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
         "qr-code-maker"
       ],
       "summary": "QR Code 製作：手繪 QR 產生器上架成網站，手機、平板、電腦都能打開，不用登入，打的內容不會傳出去。網址寫在這個技能的備註裡。"
