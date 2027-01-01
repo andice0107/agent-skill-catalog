@@ -3,6 +3,15 @@
     {
       "date": "2027-01-01",
       "agent": "claude-cloud",
+      "action": "新增",
+      "skills": [
+        "qr-code-maker"
+      ],
+      "summary": "新增「QR Code 製作」：把網址、Wi-Fi、文字做成掃得出來的 QR Code，可加中文標題、整批拼成 A4 列印，每張自動讀回驗證；想要手繪塗鴉風單張時，附有 Doodle QR 網站的使用筆記。"
+    },
+    {
+      "date": "2027-01-01",
+      "agent": "claude-cloud",
       "action": "更新",
       "skills": [
         "two-ends-sync"
