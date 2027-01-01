@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：規定每個 agent 做完一組，都要整理成一個頁面給你檢視，裡面要有設計說明、文字樣式推薦和全部選項、整組貼圖、聊天室裡的大小和上架文字。"
+    },
+    {
+      "date": "2027-01-02",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：把你看過的整頁風格圖也存進私人雲端硬碟，技能寫上位置，其他 agent 規劃貼圖時可以直接打開看。"
     },
     {
