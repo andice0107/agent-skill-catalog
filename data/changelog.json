@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：表情包的五種畫風寫成固定做法。畫風、角色、40 種表情的句子，還有字放哪裡、放多大都固定了，也有檢查表，哪一個 agent 來做都要照同一套，同一種風格才會一樣。"
+    },
+    {
+      "date": "2027-01-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：可以做「表情包」了。只畫臉、表情誇張、字很少，有五種畫風可以選：3D 大臉、欠揍手繪、黑白漫畫、色塊五官、大鼻子貼鏡頭，總覽圖上都看得到。像照片的寫實畫法不收，因為很難每次都畫得準。"
     },
     {
