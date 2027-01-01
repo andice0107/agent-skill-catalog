@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：表情包實際做完一組 40 張，把學到的寫回去。多了去背工具，表情的固定句加強得更誇張，檢查表也補上這次遇過的錯。畫圖改用 agent 自己專用的瀏覽器，不會再占用你平常的 Chrome。"
+    },
+    {
+      "date": "2027-01-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：表情包的五種畫風寫成固定做法。畫風、角色、40 種表情的句子，還有字放哪裡、放多大都固定了，也有檢查表，哪一個 agent 來做都要照同一套，同一種風格才會一樣。"
     },
     {
