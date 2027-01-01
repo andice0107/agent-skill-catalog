@@ -1,8 +1,8 @@
 # 技能總覽：目錄 ＋ 全文合併
 
 - 來源庫：`andice0107/codex-worklogs`（私有）＋ `andice0107/agent-skill-catalog`（公開目錄）
-- 來源版本：624d8b6033e9fe9a8946e3cb5c9a957807b349fa
-- 產生時間：2027-01-01 13:22
+- 來源版本：bb46e8e7cc69aeac4a788dc6869c7ea2de196347
+- 產生時間：2027-01-01 13:47
 - 目錄技能數：110 筆
 - 全文收錄：122 份 SKILL.md（共用庫＋Agent 專區＋備份）
 - 注意：個人信箱、帳號路徑與校名已遮蔽；技能原作者署名保留
@@ -3533,7 +3533,7 @@ description: 生成並上架 LINE 貼圖（組合技）：每次規劃先依主�
 
 風格由本技能提供，人物由使用者指定。人物是誰、長什麼樣子，一律照「人物來源」的技能或參考圖，本技能不自己定義。
 
-> **開工先讀：**本檔、使用者的樣版〈貼圖、文字樣式.pdf〉（位置見第三節第一步，選文字樣式一定要用它）、[依主題設計風格與字型](references/style_plan.md)（每次規劃的第一步）、[規劃資料庫：所有動態、文字和以前的做法](references/style_library.md)、[各種畫風](references/styles.md)、共用技能 `web-image-gen`（含 §2.0 閘門）、以及下表對應的人物來源技能。規劃台詞前讀 [用過的用語紀錄](references/used_phrases.md)。要做只有臉的表情包時讀 [只有臉的表情包](references/face_pack.md)。台詞有 7 個字以上的句子時讀 [長句貼圖](references/long_text.md)。要做角色真的會動的貼圖時讀 [真動作動態貼圖](references/animated.md)；線條風的角色想整組用程式畫、不生圖時讀 [程式畫的動態貼圖](references/drawn_motion.md)。要上架時再讀 [上架步驟](references/listing.md)。
+> **開工先讀：**本檔、使用者的樣版〈貼圖、文字樣式.pdf〉（位置見第三節第一步，選文字樣式一定要用它）、[依主題設計風格與字型](references/style_plan.md)（每次規劃的第一步）、[規劃資料庫：所有動態、文字和以前的做法](references/style_library.md)、[各種畫風](references/styles.md)、共用技能 `web-image-gen`（含 §2.0 閘門）、以及下表對應的人物來源技能。規劃台詞前讀 [用過的用語紀錄](references/used_phrases.md)。要做只有臉的表情包時讀 [只有臉的表情包：固定做法](references/face_pack.md)，提示詞、五官、放字都用裡面的工具，不可自己改寫，不同 agent 做出來才會一樣。台詞有 7 個字以上的句子時讀 [長句貼圖](references/long_text.md)。要做角色真的會動的貼圖時讀 [真動作動態貼圖](references/animated.md)；線條風的角色想整組用程式畫、不生圖時讀 [程式畫的動態貼圖](references/drawn_motion.md)。要上架時再讀 [上架步驟](references/listing.md)。
 
 ## 使用者說「提供所有範本給我看」時
 
