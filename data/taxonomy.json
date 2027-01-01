@@ -657,7 +657,7 @@
   }
  ],
  "overrides": {
-    "qr-code-maker": {"topic": ["通用簡報與畫板"], "form": ["教材與文件"], "timing": ["備課與整理教材"], "feature": ["可列印 PDF"]},
+    "qr-code-maker": {"topic": ["通用簡報與畫板", "生圖與插圖"], "form": ["教材與文件", "漫畫與圖卡", "互動網頁"], "timing": ["備課與整理教材"], "feature": ["可列印 PDF", "可離線開啟"]},
   "guoyu-lesson-worksheet-bundle": {
    "topic": [
     "國語綜合",
