@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2027-01-02",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
+      "summary": "LINE 貼圖技能：把你看過的整頁風格圖也存進私人雲端硬碟，技能寫上位置，其他 agent 規劃貼圖時可以直接打開看。"
+    },
+    {
       "date": "2027-01-01",
       "agent": "claude-cloud",
       "action": "更新",
