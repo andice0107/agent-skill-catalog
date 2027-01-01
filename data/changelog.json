@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：用過的用語清單補上表情包 40 句（共 25 組、728 張）。上架也改用 agent 自己專用的瀏覽器，填資料、上傳壓縮檔都由 agent 做，你只要勾「同意」、按「OK」。"
+    },
+    {
+      "date": "2027-01-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：表情包實際做完一組 40 張，把學到的寫回去。多了去背工具，表情的固定句加強得更誇張，檢查表也補上這次遇過的錯。畫圖改用 agent 自己專用的瀏覽器，不會再占用你平常的 Chrome。"
     },
     {
