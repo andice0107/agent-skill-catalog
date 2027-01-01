@@ -17,6 +17,7 @@
 | `data/skills-full.md` | 各技能 `SKILL.md` 全文合併（供無法登入私有庫的 AI 讀取；個人信箱與帳號路徑已遮蔽） |
 | `data/taxonomy.json` | 標籤與排序規則、搜尋同義詞、「我想要…」按鈕 |
 | `index.html` | 網站本體 |
+| `qr/` | 手繪 QR 產生器網站（https://andice0107.github.io/agent-skill-catalog/qr/ ，2027-01-01 使用者要求上架），和目錄資料無關 |
 | `lib/tags.mjs`、`lib/search.mjs` | 標籤判斷與搜尋（網站和檢查腳本共用） |
 | `scripts/validate.mjs` | 格式檢查：`node scripts/validate.mjs` |
 | `scripts/check_sync.mjs` | 漏登檢查：比對共用庫（codex-worklogs）的技能資料夾與本目錄，有缺就報錯：`node scripts/check_sync.mjs [共用庫路徑]` |
