@@ -7,6 +7,15 @@
       "skills": [
         "qr-code-maker"
       ],
+      "summary": "QR Code 製作：給圖片、PDF、錄音、影片時，技能會照固定步驟做：先看能不能公開、問過你、只公開那一個檔案、確認別人打得開，再做成 QR。工具收到檔名會先停下來提醒，不會做出掃了打不開的 QR。"
+    },
+    {
+      "date": "2027-01-01",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "qr-code-maker"
+      ],
       "summary": "QR Code 製作：說明改寫成看了就能直接用，寫清楚要給什麼、會拿到什麼、可以怎麼說。圖片、PDF、錄音、影片也能做成 QR，會先問過你，放上你的 Google 雲端硬碟，再把連結做成 QR。"
     },
     {
