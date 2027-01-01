@@ -7,6 +7,15 @@
       "skills": [
         "line-sticker-creator-publisher"
       ],
+      "summary": "LINE 貼圖技能：表情包「色塊五官」改用生圖網站畫，不再用程式畫；剪報字、黑板字和表情包的字都不再壓到角色。"
+    },
+    {
+      "date": "2027-01-02",
+      "agent": "claude-cloud",
+      "action": "更新",
+      "skills": [
+        "line-sticker-creator-publisher"
+      ],
       "summary": "LINE 貼圖技能：給使用者看的頁面要做成一個檔案，圖全部放在裡面，單獨打開也看得到；新增轉換工具。"
     },
     {
